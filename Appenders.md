@@ -4,7 +4,7 @@ Appenders - это сценарий конфигурации для логгир
 ## ConsoleAppender
 Данный сценарий служит для вывода логов в консоль.
 
-*Пример*
+*Пример:*
 ```xml
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <layout class="ch.qos.logback.classic.PatternLayout">
@@ -16,7 +16,7 @@ Appenders - это сценарий конфигурации для логгир
 ## DBAppender
 Данный сценарий служит для сохранения логов в базу данных, до использования этого сценария должны быть созданы три таблицы. Пример скрипта для создания этих таблиц в БД можно посмотреть по пути *logback-classic/src/main/java/ch/qos/logback/classic/db/script folder*
 
-*Пример (в данном случае используются настройки соединения для PostgrSQL)*
+*Пример (в данном случае используются настройки соединения для PostgrSQL):*
 ```xml
     <appender name="DB" class="ch.qos.logback.classic.db.DBAppender">
         <connectionSource class="ch.qos.logback.core.db.DriverManagerConnectionSource">
