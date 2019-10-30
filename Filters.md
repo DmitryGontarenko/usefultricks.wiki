@@ -1,9 +1,38 @@
-Для сценария конфигурации (appender) можно задавать различного рода фильтры: 
+Для сценария конфигурации (appender) можно задавать различного рода фильтры.
+
+##  Custom Filter
+Можно создать собственный фильтр, для этого необходимо расширить свой класс абстрактным классом Filter.
+
+*Пример:*
+```java
+public class FilterLogback extends Filter<ILoggingEvent> {
+
+    @Override
+    public FilterReply decide(ILoggingEvent iLoggingEvent) {
+        if (iLoggingEvent.getMessage().contains("Custom error")) {
+            return FilterReply.ACCEPT;
+        } else {
+            return FilterReply.NEUTRAL;
+        }
+    }
+}
+```
+В данном примере метод decide вернет ACCEPT, если в сообщении события будет содержаться строка "Custom error" и NEUTRAL в остальных случаях.
+
+Далее необходимо подключить созданный фильтр к файлу конфигураций: 
+ 
+*Пример:*  
+ ```xml
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="com.accenture.usefultricks.logback.FilterLogback" />
+        ...
+    </appender>
+```
+
 ##  LevelFilter 
 Фильтрация происходит на основе точного соответствия уровня события логгирования.
 
-*Пример 1:*
-
+*Пример:*
 ```xml
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <filter class="ch.qos.logback.classic.filter.LevelFilter">
@@ -18,8 +47,7 @@
 ## ThresholdFilter
 Отфильтровывает все события которые равны или ниже указанного, все события выше по иерархии будут отклонены (DENY)
 
-*Пример 2:*
-
+*Пример:*
 ```xml
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
@@ -30,10 +58,9 @@
 ```
 
 ## EvaluatorFilter
-Принимает блок языка Java, который возвращает логическое значение. В примере 3, если выражение "return message.contains("Custom")" вернет true, то все записи, содержащие такое сообщение, будут удалены (DENY)
+Принимает блок языка Java, который возвращает логическое значение. В примере, если выражение "return message.contains("Custom")" вернет true, то все записи, содержащие такое сообщение, будут удалены (DENY)
 
-*Пример 3:*
-
+*Пример:*
 ```xml
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
@@ -49,4 +76,4 @@
 
 -------------------
 
-Для более подробного ознакомления с данном темой рекомендуется обратиться к [документации](http://logback.qos.ch/manual/filters.html)
+Для более подробного ознакомления с данном темой рекомендуется обратиться к [документации](http://logback.qos.ch/manual/filters.html).
