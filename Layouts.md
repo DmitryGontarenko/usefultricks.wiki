@@ -66,6 +66,11 @@ liquibase.executor.jvm.JdbcExecutor (2)
         </expression>
     </evaluator>
 ```
+`contextName` - наименование сценария конфигурации. По умолчанию default. Позволяет разлечить логгирование одних и тех же классов разными [сценариями](https://github.com/DmitryGontarenko/usefultricks/wiki/Appenders). Используется как слово преобразователь для паттерна: `%contextName`. Пример:
+```xml 
+<contextName>writeToFileApp</contextName> 
+``` 
+
 
 ***
 Для более подробного ознакомления с данном темой рекомендуется обратиться к [документации](http://logback.qos.ch/manual/layouts.html).
