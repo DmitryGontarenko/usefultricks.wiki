@@ -71,6 +71,40 @@ liquibase.executor.jvm.JdbcExecutor (2)
 <contextName>writeToFileApp</contextName> 
 ``` 
 
+`outputPatternAsHeader` - это свойство выводит используемый шаблон в начале журнала логов, по умолчанию _false_. Пример:
+```xml
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <outputPatternAsHeader>true</outputPatternAsHeader>
+        ...
+    </appender>
+```
+В начале логов будет выведено:
+`#logback.classic pattern: %d{HH:mm:ss.SSS} [%thread] %.-1level %logger{36} - %msg%n`
+
+Добавить свое слово-преобразователь `%nanos`:  
+```java
+public class CustomLogback extends ClassicConverter {
+
+    private long start = System.nanoTime();
+
+    /**
+     * Данными метод возвращает количество наносекунд, прошедших с
+     * момента его создания.
+     */
+    @Override
+    public String convert(ILoggingEvent iLoggingEvent) {
+        long nowInNanos = System.nanoTime();
+        return Long.toString(nowInNanos - start);
+    }
+}
+```
+Добавления в файл-конфигураций:
+```xml
+    <conversionRule conversionWord="nanos"
+                    converterClass="com.accenture.usefultricks.logback.CustomLogback" />
+```
+
 
 ***
 Для более подробного ознакомления с данном темой рекомендуется обратиться к [документации](http://logback.qos.ch/manual/layouts.html).
