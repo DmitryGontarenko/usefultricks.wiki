@@ -15,5 +15,16 @@
 
 В случае, если переменная не объявлена, можно указать значение по умолчанию с помощью оператора `:-`, например:
 ```xml
-        <file>${log_path:-DEFAULT_DIR}/report-print.log</file>
+        <file>${log_path:-DEFAULT_DIR}/log-file.log</file>
+```
+
+Возможно вынести переменные в отдельный файл  
+Для этого создадим файл `variables.properties`:
+```properties
+log_path=USER_VARIABLES
+```
+
+И подключим его в файле конфигураций `logback.xml`:
+```xml
+    <property resource="variables.properties" />
 ```
