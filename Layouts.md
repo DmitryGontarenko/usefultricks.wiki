@@ -34,6 +34,38 @@ liquibase.executor.jvm.JdbcExecutor (2)
 `%highlight(%level)`- автоматически устанавливает цвет для уровней логгирования error: bold-red, warn: red, info: blue.  
 `%cyan()` - цветовая группировка, позволят изменить цвет выбранного шаблона. Имеет несколько разных цветов.  
 
-***
+`<evaluator>` - при выполнении заданного условия выводит информацию о вызывающем классе на консоль.  
+`...%m$n%caller{depth, evaluator}` - применить evaluator для паттерна логгирования.  
+Так же можно подавить трасировку ислючений заданного типа:  
+`...%m%n%ex{depth, evaluator}` - применить evaluator для паттерна логирования.  
 
+```java
+    public void evaluators() {
+        LOGGER.info("Hello there");
+        for (int i = 0; i < 3; i++) {
+            if (i == 1) {
+                LOGGER.info("logging statement " + i, new CustomException("do not display"));
+            } else {
+                LOGGER.info("logging statement " + i, new Exception("display"));
+            }
+        }
+    }
+```
+
+```xml
+    <evaluator name="DISP_CALLER_EVAL">
+        <expression>
+            logger.contains("com.accenture") &amp;
+            message.contains("Hello there")
+        </expression>
+    </evaluator>
+    <evaluator name="DISP_EX_EVAL">
+        <expression>
+            throwable != null &amp; throwable instanceof
+            com.accenture.usefultricks.exception.CustomException
+        </expression>
+    </evaluator>
+```
+
+***
 Для более подробного ознакомления с данном темой рекомендуется обратиться к [документации](http://logback.qos.ch/manual/layouts.html).
