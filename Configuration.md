@@ -1,6 +1,7 @@
 ## Contents
  * [Variables](#Variables)
- * [Configuration file](#Configurationfile)
+ * [File inclusion](#File inclusion)
+ * [Configuration file](#Configuration file)
 
 ## [Variables](http://logback.qos.ch/manual/configuration.html#variableSubstitution)
 
@@ -33,7 +34,7 @@ log_path=LOG_DIR
     <property resource="variables.properties" />
 ```
 
-## [File inclusion](http://logback.qos.ch/manual/configuration.html#fileInclusion)
+## [File Inclusion](http://logback.qos.ch/manual/configuration.html#fileInclusion)
 Мы так же можем подключить конфигурацию из другого файла.
 Для этого создадим еще один файл-конфигураций `includedLogback.xml`. Его содержимое обязательно должно содержаться в тегах `<include>`:
 
