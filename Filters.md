@@ -1,6 +1,14 @@
+## Contents
+ * [Review](#Variables)
+ * [Custom Filter](#CustomFilter)
+ * [LevelFilter](#LevelFilter)
+ * [ThresholdFilter](#ThresholdFilter)
+ * [EvaluatorFilter](#EvaluatorFilter)
+
+## Review 
 Для сценария конфигурации (appender) можно задавать различного рода фильтры.
 
-##  Custom Filter
+## [CustomFilter](http://logback.qos.ch/manual/filters.html#yourOwnFilter)
 Можно создать собственный фильтр, для этого необходимо расширить свой класс абстрактным классом Filter.
 
 *Пример:*
@@ -29,7 +37,7 @@ public class FilterLogback extends Filter<ILoggingEvent> {
     </appender>
 ```
 
-##  LevelFilter 
+## [LevelFilter](http://logback.qos.ch/manual/filters.html#levelFilter) 
 Фильтрация происходит на основе точного соответствия уровня события логгирования.
 
 *Пример:*
@@ -44,7 +52,7 @@ public class FilterLogback extends Filter<ILoggingEvent> {
     </appender>
 ```
 
-## ThresholdFilter
+## [ThresholdFilter](http://logback.qos.ch/manual/filters.html#thresholdFilter)
 Отфильтровывает все события которые равны или ниже указанного, все события выше по иерархии будут отклонены (DENY)
 
 *Пример:*
@@ -57,7 +65,7 @@ public class FilterLogback extends Filter<ILoggingEvent> {
     </appender>
 ```
 
-## EvaluatorFilter
+## [EvaluatorFilter](http://logback.qos.ch/manual/filters.html#evalutatorFilter)
 Принимает блок языка Java, который возвращает логическое значение. В примере, если выражение "return message.contains("Custom")" вернет true, то все записи, содержащие такое сообщение, будут удалены (DENY)
 
 *Пример:*
