@@ -1,7 +1,7 @@
 ## Contents
  * [Variables](#Variables)
- * [File inclusion](#File inclusion)
- * [Configuration file](#Configuration file)
+ * [File inclusion](#FileInclusion)
+ * [Configuration file](#ConfigurationFile)
 
 ## [Variables](http://logback.qos.ch/manual/configuration.html#variableSubstitution)
 
@@ -34,7 +34,7 @@ log_path=LOG_DIR
     <property resource="variables.properties" />
 ```
 
-## [File Inclusion](http://logback.qos.ch/manual/configuration.html#fileInclusion)
+## [FileInclusion](http://logback.qos.ch/manual/configuration.html#fileInclusion)
 Мы так же можем подключить конфигурацию из другого файла.
 Для этого создадим еще один файл-конфигураций `includedLogback.xml`. Его содержимое обязательно должно содержаться в тегах `<include>`:
 
@@ -56,7 +56,7 @@ log_path=LOG_DIR
     <include resource="includedLogback.xml"/>
 ```
 
-## [Configuration file](http://logback.qos.ch/manual/configuration.html#syntax)
+## [ConfigurationFile](http://logback.qos.ch/manual/configuration.html#syntax)
 Базовая структура файла-конфигураций показана на рисунке:  
 ![configurationBasicSyntax](http://logback.qos.ch/manual/images/chapters/configuration/basicSyntax.png)  
 `Appender` уже описаны в [этом разделе](https://github.com/DmitryGontarenko/usefultricks/wiki/Appenders)  
