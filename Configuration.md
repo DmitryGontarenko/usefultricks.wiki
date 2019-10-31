@@ -1,4 +1,4 @@
-## Variables
+## [Variables](http://logback.qos.ch/manual/configuration.html#variableSubstitution)
 
 С помощью тэга `property` можно объявить переменную:
 ```xml
@@ -29,7 +29,7 @@ log_path=LOG_DIR
     <property resource="variables.properties" />
 ```
 
-## File inclusion
+## [File inclusion](http://logback.qos.ch/manual/configuration.html#fileInclusion)
 Мы так же можем подключить конфигурацию из другого файла.
 Для этого создадим еще один файл-конфигураций `includedLogback.xml`. Его содержимое обязательно должно содержаться в тегах `<include>`:
 
@@ -50,3 +50,18 @@ log_path=LOG_DIR
 ```xml
     <include resource="includedLogback.xml"/>
 ```
+
+## [Configuration file syntax](http://logback.qos.ch/manual/configuration.html#syntax)
+Базовая структура файла-конфигураций показана на рисунке:  
+![configurationBasicSyntax](http://logback.qos.ch/manual/images/chapters/configuration/basicSyntax.png)  
+`Appender` уже описаны в [этом разделе](https://github.com/DmitryGontarenko/usefultricks/wiki/Appenders)  
+С помощью `logger` можно настраивать логгирование конкретных пакетов/классов, вне зависимости от настроек "корневого" логгирования, пример:  
+```xml
+    <logger name="org.springframework" level="off"/>
+    <logger name="liquibase" level="info" additivity="false">
+        <appender-ref ref="FILE" />
+    </logger>
+```  
+В данном примере все логи с именем _org.springframework_ отключены.  
+При добавлении свойства `appender-ref` в консоль будет по прежнему выводиться все сообщения с уровнем _INFO_, но в файл по данному сценарию будут записываться только логи с именем пакета _liquibase_.  
+Свойство `addictivity=false` указывает на то, что логирование будет идти только по выбранному сценарию, отдельно от основного потока. В данном случае все логи, связанные с пакетом _liquibase_, будут записаны в файл, но в консоли выводиться не будут. 
