@@ -1,3 +1,7 @@
+## Contents
+ * [Variables](#Variables)
+ * [Configuration file](#Configurationfile)
+
 ## [Variables](http://logback.qos.ch/manual/configuration.html#variableSubstitution)
 
 С помощью тэга `property` можно объявить переменную:
@@ -51,7 +55,7 @@ log_path=LOG_DIR
     <include resource="includedLogback.xml"/>
 ```
 
-## [Configuration file syntax](http://logback.qos.ch/manual/configuration.html#syntax)
+## [Configuration file](http://logback.qos.ch/manual/configuration.html#syntax)
 Базовая структура файла-конфигураций показана на рисунке:  
 ![configurationBasicSyntax](http://logback.qos.ch/manual/images/chapters/configuration/basicSyntax.png)  
 `Appender` уже описаны в [этом разделе](https://github.com/DmitryGontarenko/usefultricks/wiki/Appenders)  
