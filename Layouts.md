@@ -10,7 +10,7 @@ Contents
 <property name="log_pattern_console" value="%-65(%d{HH:mm:ss.SSS} [%thread] %highlight(%.-1level) %cyan(%-36logger{36})) - %replace(%msg){'INTO [a-z_]+', 'xxxx'}%n"/>
 ```
 
-`d{pattern,timezone}` используется для вывода даты логгирования. Синтаксис шаблона совместим с форматом [java.text.SimpleDateFormat](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html). При отстутствии шаблона используется шаблон [ISO8601](https://yandex.ru/support/partnermarket/export/date-format.html#date-format__iso). Параметр `timezone` указывает часовой пояс. При отсутствии параметра будет указан часовой пояс по умолчанию для хост-платформы Java.  
+`d{pattern,timezone}` используется для вывода даты логгирования. Синтаксис шаблона совместим с форматом [java.text.SimpleDateFormat](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html). При отстутствии шаблона используется шаблон [ISO8601](https://yandex.ru/support/partnermarket/export/date-format.html#date-format__iso). Параметр `timezone` указывает [часовой пояс](http://tutorials.jenkov.com/java-date-time/java-util-timezone.html). При отсутствии параметра будет указан часовой пояс по умолчанию для хост-платформы Java.  
 `%relative` выводит количество миллисекунд, прошедших с момента запуска приложения дл создания события логгирования.  
 `%thread` - выводит имя логгируемого потока.  
 `%level` - выводит уровень события логгирования (_info/debug/error/trace/warn_).  
