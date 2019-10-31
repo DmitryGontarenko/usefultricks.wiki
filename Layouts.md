@@ -3,7 +3,7 @@ Contents
  * [Rewiew](#Rewiew)
 
 ## [PatternLayout](http://logback.qos.ch/manual/layouts.html#ClassicPatternLayout)
-`d{pattern,timezone}` используется для вывода даты логгирования. Синтаксис шаблона совместим с форматом [java.text.SimpleDateFormat](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html). При отстутствии шаблона используется шаблон [ISO8601](https://yandex.ru/support/partnermarket/export/date-format.html#date-format__iso). Параметр `timezone` указывает часовой пояс. При отсутствии параметра будет указан часовой пояс по умолчанию для хост-платформы Java  
+`d{pattern,timezone}` используется для вывода даты логгирования. Синтаксис шаблона совместим с форматом [java.text.SimpleDateFormat](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html). При отстутствии шаблона используется шаблон [ISO8601](https://yandex.ru/support/partnermarket/export/date-format.html#date-format__iso). Параметр `timezone` указывает часовой пояс. При отсутствии параметра будет указан часовой пояс по умолчанию для хост-платформы Java.  
 `%relative` выводит количество миллисекунд, прошедших с момента запуска приложения дл создания события логгирования.  
 `%thread` - выводит имя логгируемого потока.  
 `%level` - выводит уровень события логгирования (_info/debug/error/trace/warn_).  
@@ -17,6 +17,8 @@ l.e.j.JdbcExecutor (1)
 liquibase.executor.jvm.JdbcExecutor (2)
 ```
 
+`%-5logger` - выравнивание по ширине на указанное количество символов (включая символы самого уровня логгирования). _-5_ - выравнивание по правому краю, _5_ - по левому.  
+`%-1.logger` - усечение уровня логгирование до указанного количества символов. Т.е. в данном случае уровень логгирование будет сокращен до одного символа: _T, D, I, W, или E_.
 
 
 ***
