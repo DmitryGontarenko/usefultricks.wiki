@@ -92,7 +92,7 @@ SELECT * FROM tb_car WHERE name LIKE 'Ma%';
 Выражение `LIKE%` эквивалентно отсутствию оператора `WHERE`
 `_` - представляет собой один символ.  
 ```sql
-SELECT * FROM tb_product WHERE name LIKE 'b_ycle';
+SELECT * FROM tb_car WHERE name LIKE 'Ma_erati';
 ```
 
 ## Диалекты языка SQL (процедурное расширения языка SQL)  
