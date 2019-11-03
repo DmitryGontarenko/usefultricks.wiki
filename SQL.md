@@ -107,6 +107,14 @@ ORDER BY name ASC, age DESC;
 SELECT DISTINCT name
 FROM tb_employees;
 ```
+
+### Alias  
+В SQL для полей и таблиц можно определять псевдонимы, они задаются с помощью оператора `AS`, но его можно опустить. Такая возможность полезна, если имя источника данных слишком длинное.
+```sql
+SELECT a.id, a.first_name AS name
+FROM tb_author AS a
+```
+
 ### JOIN  
 `JOIN` оператор является реализацией операции соединения реляционных моделей. Входит в предложение `FROM`. Имеет несколько видов:  
 `(INNER) JOIN` - в результирующую таблицу попадают только те строки, которые удовлетворяют условиям соединения.   
@@ -118,8 +126,8 @@ FROM tb_employees;
 В большинстве СУБД слова `INNER` и `OUTER` можно опустить.
 ```sql
 SELECT a.id, a.name, b.id AS book_id, b.name AS book_name
-FROM author a
-RIGHT JOIN book b ON a.id = b.author_id
+FROM tb_author a
+RIGHT JOIN tb_book b ON a.id = b.author_id
 ```
 В данном примере результирующая таблица будет содержать данные из таблиц _author_ и _book_, причем результат будет содержать все строки из таблицы _book_, но если автор какой-либо книги не указан, то значением строки из таблицы _author_ будет _NULL_.
 
