@@ -74,6 +74,36 @@ ROLLBACK - откат транзакции в случае возникнове�
 SAVEPOINT - откат транзакционных точек внутри групп.  
 SET TRANSACTION - указать характеристики для транзакции.  
 
+### CREATE
+`CREATE` служит для создания объектов базы данных. Наиболее общими для большинства СУБД будут такие команды, как создание базы данных, создание таблицы или роли. Например:
+```sql
+CREATE DATABASE shop_db;
+CREATE ROLE user;
+CREATE TABLE tb_customer (
+ id int,
+ name varchar(255)
+);
+```
+### ALTER
+`ALTER` служит для добавления или изменений объектов базы данных. Наиболее часто применяется для изменений свойств таблицы или ролей.
+```sql
+ALTER TABLE tb_employees ADD address varchar(50);
+ALTER TABLE tb_employees DROP COLUMN address;
+ALTER TABLE tb_book ADD CONSTRAINT fk_book_author FOREIGN KEY (author_id) REFERENCES tb_author(id);
+ALTER TABLE tb_book DROP CONSTRAINT fk_book_author;
+```
+Изменения типа данных колонок таблицы более индивидуально для каждый БД, ниже будет представлен пример для PostgreSQL:
+```sql
+ALTER TABLE tb_employee
+ALTER COLUMN address TYPE int USING(age::integer);
+```
+### DROP
+`DROP` служит для удаления баз данных или ее объектов, таких как таблицы, ролей и т.д. Необязательным аргументом для данного оператора может служить `IF EXISTS`, с ним удаление произойдет только в том случае, если объект уже существует.  
+```sql
+DROP DATABASE shop;
+DROP TABLE IF EXISTS tb_employees;
+DROP ROLE user;
+```
 ### SELECT  
 `SELECT` возвращает строки из базы данных и позволяет делать выборку одной или нескольких строк или столбцов из одной или нескольких таблиц. Этот оператор имеет следующую структуру:
 ```sql
@@ -123,6 +153,14 @@ SELECT * FROM tb_car WHERE name LIKE 'Ma%';
 `_` - представляет собой один символ.  
 ```sql
 SELECT * FROM tb_car WHERE name LIKE 'Ma_erati';
+```
+### EXISTS
+`EXISTS` принимает значение _TRUE_, если подзапрос возвращает любое количество строк, иначе его значения равно _FALSE_. Для `NOT EXISTS` все наоборот.
+```sql
+SELECT * FROM tb_author
+WHERE id = 3 AND EXISTS (
+   SELECT name FROM tb_author
+   WHERE name = 'Charlotte Bronte');
 ```
 ### NULL  
 `IS` `[NOT]NULL` позволяет проверить отсутствие (наличие) значений в полях таблицы.  
