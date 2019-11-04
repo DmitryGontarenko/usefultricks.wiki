@@ -119,7 +119,7 @@ SELECT * FROM tb_employees WHERE age BETWEEN 20 AND 25;
 ```sql
 SELECT * FROM tb_car WHERE name LIKE 'Ma%';
 ```
-Выражение `LIKE%` эквивалентно отсутствию оператора `WHERE`
+Выражение `LIKE%` эквивалентно отсутствию оператора `WHERE`.  
 `_` - представляет собой один символ.  
 ```sql
 SELECT * FROM tb_car WHERE name LIKE 'Ma_erati';
@@ -171,9 +171,20 @@ RIGHT JOIN tb_book b ON a.id = b.author_id
 Если название столбцов, по которым происходит объединение таблиц, совпадают, то вместо `ON` можно использовать `USING`.
 ```sql
 SELECT a.id, a.name, b.id AS book_id, b.name AS book_name
-FROM author a
-JOIN book b 
+FROM tb_author a
+JOIN tb_book b 
 USING(id)
+```
+### UNION
+`UNION[ALL]` служит для объединения запросов. Оператор `UNION` объединяет выходные строки каждого из запросов в один результирующий набор. Если определен параметр `ALL`, то сохраняет все дубликаты входящих строк, в противном случае остаются только уникальные строки.  
+Запросы должны возвращать одинаковое количество столбцов и быть совместимы по типу данных. В результирующем наборе используются имена столбцов, заданные в первом запросе. Предложение `ORDER BY` применяется к результату соединения, поэтому оно может быть указано только в конце составного запроса.  
+```sql
+SELECT model, price
+FROM tb_pc
+UNION
+SELECT model, price
+FROM tb_laptop
+ORDER BY DESC
 ```
 
 ### Агрегатные функции  
