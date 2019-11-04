@@ -59,7 +59,7 @@ TRUNCATE - удалить все записи из таблицы, включа�
 `UPDATE` - обновляет существующие данные в таблице.  
 `DELETE` - удаление всех записей из таблицы базы данных.  
 Операция MERGE - UPSERT (вставка или обновление).  
-CALL - вызов подпрограммы PL/SQL или Java.  
+`CALL` - вызов подпрограммы PL/SQL или Java.  
 PLAN EXPLAIN - интерпретация пути доступа к данным.  
 LOCK TABLE - concurrency Контроль.  
 
@@ -89,8 +89,12 @@ CREATE TABLE tb_customer (
 ```sql
 ALTER TABLE tb_employees ADD address varchar(50);
 ALTER TABLE tb_employees DROP COLUMN address;
+
 ALTER TABLE tb_book ADD CONSTRAINT fk_book_author FOREIGN KEY (author_id) REFERENCES tb_author(id);
 ALTER TABLE tb_book DROP CONSTRAINT fk_book_author;
+
+ALTER TABLE tb_author ALTER COLUMN name SET NOT NULL;
+ALTER TABLE tb_author ALTER COLUMN name DROP NOT NULL;
 ```
 Изменения типа данных колонок таблицы более индивидуально для каждый БД, ниже будет представлен пример для PostgreSQL:
 ```sql
