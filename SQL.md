@@ -1,9 +1,33 @@
 + [Основные понятия](#Основные-понятия)
 + [Связи](#Связи)
-+ [Основные понятия](## Основные понятия)
-+ [Основные понятия](## Основные понятия)
-+ [Основные понятия](## Основные понятия)
-+ [Основные понятия](## Основные понятия)
++ [SQL-операторы](#SQL-операторы)
+  + [CREATE](#CREATE)
+  + [ALTER](#ALTER)
+  + [UPDATE](#UPDATE)
+  + [DELETE](#DELETE)
+  + [TRUNCATE](#TRUNCATE)
+  + [DROP](#DROP)
+  + [SELECT](#SELECT)
+  + [INSERT](#INSERT)
+  + [WHERE](#WHERE)
+  + [Предикаты](#Предикаты)
+  + [Предикаты сравнения](#Предикаты-сравнения)
+  + [IN](#IN)
+  + [BETWEEN](#BETWEEN)
+  + [EXISTS](#EXISTS)
+  + [NULL](#NULL)
+  + [USE](#USE)
+  + [COMMENT](#COMMENT)
+  + [ORDER BY](#ORDER-BY)
+  + [DISTINCT](#DISTINCT)
+  + [Alias](#Alias)
+  + [JOIN](#JOIN)
+  + [UNION](#UNION)
+  + [Агрегатные функции](#Агрегатные-функции)
+  + [GROUP BY](#GROUP-BY)
+  + [HAVING](#HAVING)
+  + [CASE](#CASE)
++ [Диалекты языка SQL](#Диалекты-языка-SQL)
 
 ## Основные понятия  
 **База данных** – совокупность данных, организованных по определенным правилам.  
@@ -96,6 +120,8 @@ CREATE TABLE tb_customer (
 ```sql
 ALTER TABLE tb_employees ADD address varchar(50);
 ALTER TABLE tb_employees DROP COLUMN address;
+
+ALTER TABLE tb_product RENAME COLUMN price TO car_price;
 
 ALTER TABLE tb_book ADD CONSTRAINT fk_book_author FOREIGN KEY (author_id) REFERENCES tb_author(id);
 ALTER TABLE tb_book DROP CONSTRAINT fk_book_author;
@@ -226,6 +252,12 @@ USE shop_db;
 CREATE TABLE tb_orders (
 ...
 ```
+### COMMENT
+С помощью `COMMENT` можно добавлять комментарии к таблицам и полям (столбцам) базы данных.
+```sql
+COMMENT ON TABLE tb_book IS 'таблица книг';
+COMMENT ON COLUMN tb_book.price IS 'поле цены';
+```
 ### ORDER BY
 `ORDER BY` сортирует данные, возвращенные запросом. `ASC` сортировка по возрастанию, используется по умолчанию.`DESC` сортировка по убыванию.  
 ```sql
@@ -315,7 +347,20 @@ HAVING MAX(age) > 23;
 ```
 Предложение `HAVING` подобно `WHERE`, но применимо только к результату операции (результирующему набору), тогда как `WHERE` применим к отдельным строчкам и выполняется до того, как будет получен результат операции. `HAVING` и `WHERE` можно использовать в одном запросе.  
 
-## Диалекты языка SQL (процедурное расширения языка SQL)  
+### CASE
+`CASE` представляет собой общее условное выражение, напоминающее операторы _if/else_ в других языках программирования.
+```sql
+SELECT name, age,
+CASE
+   WHEN age > 30 THEN 'too old'
+   WHEN age < 20 THEN 'too young'
+   ELSE 'acceptable age'
+END AS age_employee
+FROM tb_employees;
+```
+В результирующей таблицы этого примера будет 3 столбца: name, age и age_employee, т.к. `CASE` в данном случае является одним из элементов выборки, на равне с уже существующими таблицами name и age.
+
+## Диалекты языка SQL
 Язык SQL реализован во всех реляционных базах данных, но у некоторых СУБД есть расширение этого стандарта, собственный язык работы с данными, его называют диалектом SQL. Такой внутренний язык дает возможность получать системную информацию и упрощать SQL запросы.  
 
 Вот некоторые популярные диалекты языка SQL:  
