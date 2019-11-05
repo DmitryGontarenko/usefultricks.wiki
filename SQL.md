@@ -29,6 +29,7 @@
   + [HAVING](#HAVING)
   + [SEQUENCE](#SEQUENCE)
   + [CASE](#CASE)
++ [Schema](#Schema)
 + [Three-valued logic](#Three-valued-logic)
 + [Диалекты языка SQL](#Диалекты-языка-SQL)
 
@@ -383,7 +384,19 @@ END AS age_employee
 FROM tb_employees;
 ```
 В результирующей таблицы этого примера будет 3 столбца: name, age и age_employee, т.к. `CASE` в данном случае является одним из элементов выборки, на равне с уже существующими таблицами name и age.
-
+## Schema
+Схема данных содержит таблицы, поля для каждой таблицы и ограничения целостности.  
+```sql
+CREATE SCHEMA storage AUTHORIZATION admin;
+DROP SCHEMA storage;
+```
+При создании объекта базы данных схему можно указать явно, в ином случае объект будет создан для схемы _public_.  
+```sql
+CREATE TABLE storage.tb_product (
+id int,
+name varchar(50)
+);
+```
 ## Three-valued logic  
 Если в данных присутствует значение _NULL_, логические операторы и операторы сравнения могут возвращать, кроме _TRUE_ или 
  _FALSE_, также и третий результат - _UNKNOWN_. Это называется тройственная логика.  
