@@ -39,6 +39,7 @@
 + [Schema](#Schema)
 + [Three-valued logic](#Three-valued-logic)
 + [Диалекты языка SQL](#Диалекты-языка-SQL)
++ [PROCEDURE](#PROCEDURE)
 + [TRIGGER](#TRIGGER)
 
 ## Основные понятия  
@@ -514,7 +515,17 @@ name varchar(50)
 **Transact-SQL** (_сокращенно T-SQL_) – используется в Microsoft SQL Server;  
 **PL/SQL** (_procedural language/structured query language_) – используется в Oracle Database;  
 **PL/pgSQL** (_procedural language/postgres structured query language_) – используется в PostgreSQL.  
+## PROCEDURE
+**Хранимые процедуры** представляют собой набор инструкций, которые выполняются как единое целое. Тем самым хранимые процедуры позволяют упростить комплексные операции и вынести их в единый объект. Хранимые процедуры обычно выполняются быстрее, чем обычные SQL-инструкции. Так как код процедур компилируется один раз при первом ее запуске, а затем сохраняется в скомпилированной форме. Для более подробного ознакомления с работой процедур, рекомендуется обращаться к документации конкретной СУБД ([PostreSQL](https://postgrespro.ru/docs/postgresql/11/xfunc-sql)).
 
+Ниже представлен пример создания процедуры в СУБД PostgreSQL. Мы возвращаем результат функции в виде строки.
+```sql
+CREATE FUNCTION getProduct(int) tb_products AS $$
+  SELECT * FROM tb_products WHERE id = $1;
+$$ LANGUAGE SQL;
+
+SELECT * FROM getProduct(1);
+```
 ## TRIGGER  
 **Триггер** - хранимая процедура особого типа, которая будет вызываться при добавлении, изменении или удалении данных в определенно таблице. Для более подробного ознакомления с работой триггера, рекомендуется обращаться к документации конкретной СУБД ([PostgreSQL](https://postgrespro.ru/docs/postgresql/9.6/plpgsql-trigger)).  
 
