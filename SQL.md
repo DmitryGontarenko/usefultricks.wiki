@@ -433,6 +433,54 @@ CREATE TABLE tb_employee (
    UNIQUE (name, age)
 );
 ```
+### PRIMARY KEY
+Ограничение первичного ключа `PRIMARY KEY` означает, что образующий столбец или группа столбцов может быть уникальным идентификатором строк в таблице. Значения должны быть уникальны и отличными от _NULL_. При добавлении первичного ключа в столбец, данные помечаются как _NOT NULL_.
+```sql
+CREATE TABLE tb_products (
+   id int PRIMARY KEY,
+   name varchar(255)
+);
+```
+Первичные ключи могут включать несколько столбцов, синтаксис похож на запись ограничений уникальности `UNIQUE`.  
+```sql
+CREATE TABLE tb_products (
+   id int,
+   name varchar(255),
+   serial_num int,
+   PRIMARY KEY(id, serial_num)
+);
+```
+### FOREIGN KEY  
+Ограничение внешнего ключа `FOREIGN KEY` указывает, что значение столбца (или группы столбцов) должны соответствовать значением некоторой строки другой таблицы.  
+Рассмотрим на примере: пусть у нас будет таблица продуктов и таблица заказами этих продуктами. Мы хотим, что бы в таблице заказов содержались только заказы действительно существущих продуктов. Поэтому определим в таблице с заказами ограничение внешнего ключа, ссылающегося на таблицу продуктов:  
+```sql
+CREATE TABLE tb_products (
+   id int PRIMARY KEY,
+   name varchar(255),
+   price int
+);
+
+CREATE TABLE tb_orders (
+   order_id int PRIMARY KEY,
+   product_id int REFERENCES tb_products (id),
+   quantity int
+);
+```
+С таким ограничением создать заказ со значением _product_id_, отсутствующим в таблице _tb_products_, будет невозможно. Если опустить списк столбцов (после указания таблицы), внешний ключ будет неявно связан с первичным ключем главной таблицы.  
+
+Но все же более удобным для чтения, является создания первичного и внешнего ключа с помощью `CONSTRAINT`.  
+```sql
+CREATE TABLE tb_customer (
+id int,
+name varchar(50),
+product_id int,
+age int,
+
+CONSTRAINT pk_cst PRIMARY KEY (id),
+CONSTRAINT pr_cst FOREIGN KEY (product_id) REFERENCES tb_product(id)
+);
+```
+Так же существует ограничивающе и каскадное удаление, обновление. Об этом подробнее [здесь](https://stackoverflow.com/a/5383648) и [здесь](https://postgrespro.ru/docs/postgrespro/9.5/ddl-constraints).
 ## Schema
 Схема данных содержит таблицы, поля для каждой таблицы и ограничения целостности.  
 ```sql
