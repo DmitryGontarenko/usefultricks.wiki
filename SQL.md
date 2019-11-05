@@ -1,3 +1,4 @@
+# Оглавление
 + [Основные понятия](#Основные-понятия)
 + [Связи](#Связи)
 + [SQL-операторы](#SQL-операторы)
@@ -476,14 +477,13 @@ CREATE TABLE tb_orders (
 
 Но все же более удобным для чтения, является создания первичного и внешнего ключа с помощью `CONSTRAINT`.  
 ```sql
-CREATE TABLE tb_customer (
+CREATE TABLE tb_orders (
 id int,
 name varchar(50),
 product_id int,
-age int,
 
 CONSTRAINT pk_cst PRIMARY KEY (id),
-CONSTRAINT pr_cst FOREIGN KEY (product_id) REFERENCES tb_product(id)
+CONSTRAINT pr_cst FOREIGN KEY (product_id) REFERENCES tb_products(id)
 );
 ```
 Так же существует ограничивающе и каскадное удаление, обновление. Об этом подробнее [здесь](https://stackoverflow.com/a/5383648) и [здесь](https://postgrespro.ru/docs/postgrespro/9.5/ddl-constraints).
