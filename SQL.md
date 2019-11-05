@@ -39,6 +39,7 @@
 + [Schema](#Schema)
 + [Three-valued logic](#Three-valued-logic)
 + [Диалекты языка SQL](#Диалекты-языка-SQL)
++ [TRIGGER](#TRIGGER)
 
 ## Основные понятия  
 **База данных** – совокупность данных, организованных по определенным правилам.  
@@ -513,3 +514,41 @@ name varchar(50)
 **Transact-SQL** (_сокращенно T-SQL_) – используется в Microsoft SQL Server;  
 **PL/SQL** (_procedural language/structured query language_) – используется в Oracle Database;  
 **PL/pgSQL** (_procedural language/postgres structured query language_) – используется в PostgreSQL.  
+
+## TRIGGER  
+**Триггер** - хранимая процедура особого типа, которая будет вызываться при добавлении, изменении или удалении данных в определенно таблице. Для более подробного ознакомления с работой триггера, рекомендуется обращаться к документации конкретной СУБД ([PostgreSQL](https://postgrespro.ru/docs/postgresql/9.6/plpgsql-trigger)).  
+
+Ниже представлен пример создания триггера в СУБД PostreSQL, с помощью диалекта PL/pgSQL.  
+Создадим триггер, который при добавлении или изменении строки в таблице сохраняет в этой строке информацию о текущем пользователи и отметку времени. Кроме того, он требует, что бы для столбца _price_ значение было не меньше 0.  
+```sql
+CREATE TABLE tb_car (
+  id int,
+  name varchar(255),
+  price int,
+  last_date timestamp,
+  last_user text
+);
+
+CREATE FUNCTION price_check() RETURNS trigger AS $price_check$
+  BEGIN
+    -- Проверить, что установливаемая цена не ниже 0
+    IF NEW.price < 0 THEN
+      RAISE EXCEPTION '% cannot have a negative salary', NEW.name;
+    END IF;
+
+    -- Записать, кто и когда вносил запись
+    NEW.last_date := current_timestamp;
+    NEW.last_user := current_user;
+    RETURN NEW;
+  END;
+$price_check$ LANGUAGE plpgsql;
+
+CREATE TRIGGER price_check BEFORE INSERT OR UPDATE ON tb_car
+  FOR EACH ROW EXECUTE PROCEDURE price_check();
+```
+Далее создадим два запроса на добавление данных:  
+```sql
+INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', 500);
+INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', -1);
+```
+В первом случае данные успешно запишутся и строка будет содержать время выполнения операции, и имя пользователя. Во втором случае при попытке выполнения будет выведена ошибка " Mazda cannot have a negative salary".
