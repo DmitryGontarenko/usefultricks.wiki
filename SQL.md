@@ -384,6 +384,37 @@ END AS age_employee
 FROM tb_employees;
 ```
 В результирующей таблицы этого примера будет 3 столбца: name, age и age_employee, т.к. `CASE` в данном случае является одним из элементов выборки, на равне с уже существующими таблицами name и age.
+## Ограничения целостности данных
+### CHECK
+С помощью `CHECK` можно указать, что значение данного столбца должно удовлетворять логическому выражению.  
+Например, можно ограничить цену товара положительным знаком или гарантировать, что цена со скидкой всегда будет меньше обычной:
+```sql
+CREATE TABLE tb_products (
+   id int,
+   varchar(255),
+   price int CONSTRAINT positive_price CHECK (price > 0)
+);
+
+CREATE TABLE tb_products (
+   id int,
+   varchar(255),
+   price int CHECK (price > 0),
+   discounted_price int CHECK (discounted_price > 0),
+   CHECK (price > discounted_price)
+);
+```
+`CONSTRAINT` и его идетификатор можно опустить, но он улучшает читаемость сообщения, в случае ошибки.  
+Стоит добавить, что `CHECK` удовлетворяется, если выражение принимет значение _TRUE_ или _NULL_. Что бы гарантировать, что столбец не содержит _NULL_, можно использовать ограничения `NOT NULL`.  
+## NOT NULL
+Ограничение `NOT NULL` указывает, что столбцу нельзя присваивать значение _NULL_. По умолчанию _NULL_ всегда разрешен.  
+```sql
+CREATE TABLE tb_products (
+    id int NOT NULL,
+    name varchar(255) NOT NULL,
+    price int
+);
+```
+
 ## Schema
 Схема данных содержит таблицы, поля для каждой таблицы и ограничения целостности.  
 ```sql
