@@ -27,7 +27,10 @@ id,name,age,address,phone
 3,Jeff T. Mays,22,2603 Olive Street,419-343-7541
 ```
 
-Если навести на какое-либо значение мышкой, то **Intellij idea** покажет, во всплыващем окне, к какому полю это значение относится.  
-Вставка с помощью `.scv` файла не работает для полей типа `text`. Об этой проблеме можно почтить [здесь](https://stackoverflow.com/questions/53405317/postgres-changeset-with-column-text-not-working-with-liquibase-3-6-2-and-postgre) или [здесь](https://liquibase.jira.com/browse/CORE-865).  
+Стоит отметить, что вставка с помощью `.scv` файла не работает для полей типа `text`. Об этой проблеме можно почтить [здесь](https://stackoverflow.com/questions/53405317/postgres-changeset-with-column-text-not-working-with-liquibase-3-6-2-and-postgre) или [здесь](https://liquibase.jira.com/browse/CORE-865).  
+### Formatting
+**Intellij idea** поддерживает работу с `.csv` расширение. Если навести курсор на какое-либо значение, во всплыващем окне будет показано, к какому полю это значение относится. Или же можно перейти на вкладку `Table Editor`, там значения отображаются в табличном представлении.  
+Плагин для работы с `scv` для **Intellij idea** можно скачать [здесь](https://github.com/SeeSharpSoft/intellij-csv-validator).  
+
 
 [Источник](https://ru.wikipedia.org/wiki/CSV)
