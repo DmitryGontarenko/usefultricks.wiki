@@ -22,7 +22,7 @@
 2) Создаем наш `.csv` файл. В данном примере будет заполняться уже ранее созданная таблица, которая имеет поля: id, name, age, address и phone.  
 ```scv
 id,name,age,address,phone
-1,Dolores,18,"3842 Morris Street","830-351-1525"
+1,Dolores,18,3842 Morris Street,830-351-1525
 2,Justin G. Wadley,24,3069 Oakmound Road,773-233-8821
 3,Jeff T. Mays,22,2603 Olive Street,419-343-7541
 ```
