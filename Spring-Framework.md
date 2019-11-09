@@ -52,3 +52,14 @@ Spring сам внедряет все необходимые зависимос�
         <constructor-arg value="Dmitriy"/>
     </bean>
 ```
+С помощью атрибута `constructor-arg` мы сможем передавать какое-либо значение в конструктор класса.  
+4. Теперь необходимо что бы Spring прочитал наш конфигурационный файл и создал этот бин, и положил его в свой **Application Context**.  
+```java
+ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application-context.xml");
+TestBean testBean = context.getBean("testBean", TestBean.class);
+System.out.println(testBean.getName()); // Dmitriy
+context.close();
+```
+`ClassPathXmlApplicationContext` - обращается к конфигурационному файлу (application-context.xml), считывает его и помещает все бины которые там описаны в Application Context.  
+Получаем наш бин с помощью `context.getBean()`. Первым аргументом передаем _id_ бина, вторым аргументом указываем тот класс, бин которого мы хотим получить.  
+Когда мы заканчиваем работу с **Application Context**, его необходимо закрыть - `context.close()`.  
