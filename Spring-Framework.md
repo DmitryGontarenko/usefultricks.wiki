@@ -26,3 +26,9 @@ Engine engine = new Engine();
 Все необходимые объекты хранятся в **Spring Application Context**. И из этого контекста мы берем необходимые нам объекты.
 Эти объекты описываются, например, в специальном конфигурационном файле, Spring читает этот конфигурационный файл и помещает объекты в Application Context.  
 Spring сам внедряет все необходимые зависимости. Нам остается только описать эту связь. Это называется **Dependency Injection**.  
+
+### Практика  
+Для работы со Spring нам необходимо подключить зависимости:  
+[spring-core](https://mvnrepository.com/artifact/org.springframework/spring-core)  
+[spring-beans](https://mvnrepository.com/artifact/org.springframework/spring-beans)  
+[spring-context](https://mvnrepository.com/artifact/org.springframework/spring-context)  
