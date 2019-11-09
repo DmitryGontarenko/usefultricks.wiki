@@ -28,7 +28,27 @@ Engine engine = new Engine();
 Spring сам внедряет все необходимые зависимости. Нам остается только описать эту связь. Это называется **Dependency Injection**.  
 
 ### Практика  
-Для работы со Spring нам необходимо подключить зависимости:  
+Для работы со Spring нам необходимо:  
+1. Подключить зависимости:  
 [spring-core](https://mvnrepository.com/artifact/org.springframework/spring-core)  
 [spring-beans](https://mvnrepository.com/artifact/org.springframework/spring-beans)  
 [spring-context](https://mvnrepository.com/artifact/org.springframework/spring-context)  
+2. Создать конфигурационный файл: `resources/application-context.xml`
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans  xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:context="http://www.springframework.org/schema/context"
+        xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+    ...
+</beans>
+```
+3. Создать бин нашего класса в конфигурационном файле:
+```xml
+    <bean id="testBean" class="com.package.TestBean">
+        <constructor-arg value="Dmitriy"/>
+    </bean>
+```
