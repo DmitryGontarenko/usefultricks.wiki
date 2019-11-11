@@ -240,8 +240,8 @@ Doing my destruction
 + Эти методы не должны принимать какие-либо **аргументы**.  
 + Для бинов с атрибутом `scope="prototype"` Spring **не вызывает destroy метод**, а init метод будет вызываться столько раз, сколько создана объектов бина.  
 
-## Spring Annotation
-### Configuration
+# Spring Annotation
+## Configuration
 Конфигурация Spring с помощью аннотаций.  
 Когда мы используем аннотации, Спринг сканирует наши классы и авоматически создает бины.  
 1. Для начало включим в конфигурационном файле сканирование всех наших классов:  
@@ -255,7 +255,8 @@ public class ClassicalMusic implements Music {...}
 ```
 В XML мы создавали bean так. (указать ссылку)
 
-### Dependency Injection
+## Dependency Injection
+### Autowired
 С помощью аннотации `@Autowired` мы больше не внедряем зависимости вручную, Spring сам ищет подходящий бин и автоматически вндряет его.   
 `@Autowired` можно использовать на полях, конструкторах или сеттерах (по факту любое имя метода):
 ```java
@@ -270,6 +271,7 @@ public class ClassicalMusic implements Music {...}
 ```
 Мы можем указывать аннотацию как над классами, так и над интерфейсами (тогда Спринг будет искать те бины, которые реализуют данный интерфейс).
 
+### Qualifier
 Может возникнуть ошибка, когда Spring найдет несколько бинов, которые могут подходить для внедрения зависимости. Для того, что бы уточнить, какой из бинов мы хотим внедрить, существует аннотация `@Qualifier`.  
 Пример использования для полей и констуктора:  
 ```java
@@ -283,3 +285,27 @@ public class ClassicalMusic implements Music {...}
         this.music2 = music2;
     }
 ```
+## Other annotations
+### Value
+Аннотация `@Value` позволяет внедрять значения из внешнего файла. Первые шаги идентичны [подключению в XML], но теперь мы внедряем значение с помощью аннотации `@Value`:
+```java
+@Value("${musicPlayer.name}")
+private String name;
+```
+### Scope
+С помощью аннотации `@Scope` можно так же указать необходимое значения для бина:  
+```java
+@Component
+@Scope("singleton")
+public class ClassicalMusic implements Music {...}
+```
+### PostConstract and PreDestroy
+Так же в Spring существуют аннотации для init и destroy-методов, это `@PostConstract` и `@PreDestroy` соответственно:  
+```java
+@PostConstruct
+public void doMyInit() { System.out.println("Doing my init"); }
+
+@PreDestroy
+public void doMyDestroy() { System.out.println("Doing my destroy"); }
+```
+
