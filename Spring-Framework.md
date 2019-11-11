@@ -154,7 +154,7 @@ Spring можно конфигурировать с помощью:
 + Java аннотаций и XML одновременно  
 + Вся конфигурация на Java коде  
 
-Внедрение зависимостей:  
+## Внедрение зависимостей:  
 **Через конструктор:**
 ```xml
     public MusicPlayer(Music music) { this.music = music; }
@@ -233,9 +233,37 @@ Doing my initialization
 Sebastian Bach - Joke
 Doing my destruction
 ```
-### Properties of the init and destroy-method 
+### Bean lifecycle 
 + У этих методов может быть любой **модификатор доступа** (`public`, `protected`, `private`).  
 + **Тип возвращаемого значения** может быть любой, но чаще всего используется `void` (т.к. нет возможности получить возвращаемое значение).  
 + **Название** может быть любым.  
 + Эти методы не должны принимать какие-либо **аргументы**.  
 + Для бинов с атрибутом `scope="prototype"` Spring **не вызывает destroy метод**, а init метод будет вызываться столько раз, сколько создана объектов бина.  
+
+## Spring Annotation
+Конфигурация Spring с помощью аннотаций.  
+Когда мы используем аннотации, Спринг сканирует наши классы и авоматически создает бины.  
+1. Для начало включим в конфигурационном файле сканирование всех наших классов:  
+```xml
+<context:component-scan base-package="com.home.sl" />
+```
+2. Аннотацией `@Component` помечаем класс, из которого будет создан бин:  
+```java
+@Component
+public class ClassicalMusic implements Music {...}
+```
+В XML мы создавали bean так. (указать ссылку)
+
+3. С помощью аннотации `@Autowired` мы больше не внедряем зависимости вручную, Spring сам ищет подходящий бин и автоматически вндряет его.   
+`@Autowired` можно использовать на полях, конструкторах или сеттерах (по факту любое имя метода):
+```java
+    @Autowired
+    private Music music;
+
+    @Autowired
+    public MusicPlayer(Music music) { this.music = music; }
+
+    @Autowired
+    public void setMusic(Music music) { this.music = music; }
+```
+Мы можем указывать аннотацию как над классами, так и над интерфейсами.
