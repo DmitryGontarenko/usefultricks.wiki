@@ -5,6 +5,11 @@
 + Spring Security - используется для того, что бы обезопасить ваше приложение, настроит авторизация, аутентификацию и другие подобные вещи.  
 + Spring Boot - упрощает разработку на Spring, избавляя нас от лишний конфигурации.  
 
+Способы конфигурации Spring приложений:
+1. Вся конфигурация на XML
+2. XML + Аннотации
+3. Java код + Аннотации
+
 Типичное Java приложение - это набор Java объектов, которые взаимодействуют друг с другом и ссылаются на друг друга. Такая ссылка называется зависимостью, т.е. один объект зависит от другого.  
 Чем больше и сложнее приложение, тем больше объектов и сложнее связи между ними.  
 Spring помогает нам в работе с этим множеством объектов.
@@ -30,7 +35,7 @@ Spring сам внедряет все необходимые зависимос�
 **Bean** - это Java объект.  
 Когда Java объекты создаются с помощью Spring`a, они называются бинами (beans).  
 
-### Практика  
+# XML Configuration
 Для работы со Spring нам необходимо:  
 1. Подключить зависимости:  
 [spring-core](https://mvnrepository.com/artifact/org.springframework/spring-core)  
@@ -206,7 +211,7 @@ Sebastian Bach - Joke
 Doing my destruction
 ```
 
-# Spring Annotation
+# XML + Annotation
 ## Configuration
 Конфигурирование Spring`а с помощью аннотаций.  
 Когда мы используем аннотации, Спринг сканирует наши классы и авоматически создает бины.  
@@ -273,4 +278,40 @@ public void doMyDestroy() { System.out.println("Doing my destroy"); }
 ```java
 @Value("${musicPlayer.name}")
 private String name;
+```
+# Java Code + Annotation
+## Configuration
+Конфигурирование Spring\`а с помощью Java-кода и аннотаций.
+Аннотацией `@Configuration` помечается Java класс, который мы хотим использовать для конфигурирования Спринг приложения.   
+Для каждого XML тега есть соответствующая Аннотация.  
+С помощью Аннотации `@Bean` можно вручную внедрить зависимости (без `@Autowired`). Аннотация `PropertySource` позволяет внедрять значения из внешнего файла.  
+Пример на Java:  
+```java
+@Configuration
+@Scope("singleton")
+@ComponentScan("com.home.ls")
+@PropertySource("classpath:application.properties")
+public class SpringConfig {
+    @Bean
+    public ClassicalMusic classicalMusic() { return new ClassicalMusic(); }
+
+    @Bean
+    public MusicPlayer musicPlayer() { return new MusicPlayer(classicalMusic()); }
+}
+```
+Как бы это выглядело на XML:  
+```xml
+    <context:component-scan base-package="com.home.ls" />
+    <context:property-placeholder location="classpath:application.properties"/>
+
+    <bean id="musicBean" class="com.home.ls.ClassicalMusic" scope="singleton" />
+
+    <bean id="musicPlayer" class="com.home.sl.MusicPlayer">
+        <constructor-arg ref="musicBean"/>
+    </bean>
+```
+Теперь, что бы обратиться к Spring-контексту, необходимо создавать объект класса `AnnotationConfigApplicationContext` (в замен `ClassPathXmlApplicationContext`), в конструкторе которого указывается класс, помеченный Аннотацией `@Configuration`.
+```java
+AnnotationConfigApplicationContext context = new  
+ AnnotationConfigApplicationContext(SpringConfig.class);
 ```
