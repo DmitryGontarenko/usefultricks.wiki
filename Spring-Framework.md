@@ -69,37 +69,6 @@ context.close();
 
 ### Inversion of Control (IoC)
 Это такой архитектурный подход, когда сущность не сама создает своим зависимости, а когда этой сущности зависимости поставляются извне.  
-
-```java
-class ClassicalMusic { }
-
-class MusicPlayer {
-    private ClassicalMusic classicalMusic;
-    
-    public void playMusic() {
-        classicalMusic = new ClassicalMusic();
-    }
-}
-```
-Проблема: сильная зависимость.  
-Класс `MusicPlayer` сильно зависит от класса `ClassicalMusic` и "заточен" на работу только с этим классом.  
-
-Решение: использовать интерфейсы (или абстрактный класс), который бы обобщал различные музыкальные жанры.
-Создадим интерфейс `Music` и две его реализации - класс `ClassicalMusic` и `RockMusic`:
-```java
-public class MusicPlayer {
-    private Music music;
-    
-    private void playMusic() {
-        music = new ClassicalMusic();
-        music = new RockMusic();
-    }
-}
-```
-Проблема: объекты создаются вручную. Мы хотим вынести эти детали в конфигурационный файл.
-
-Решение: использовать Spring, который сам создаст необходимые объекты (бины) согласно конфигурационному файлу.
-Применяем инверсию управления:
 ```java
 public class MusicPlayer {
     private Music music;
@@ -107,10 +76,6 @@ public class MusicPlayer {
     // Зависимость внедряется извне
     public MusicPlayer(Music music) {
         this.music = music;
-    }
-
-    private void playMusic() {
-        // ...
     }
 }
 ```
@@ -146,32 +111,33 @@ musicPlayer.playMusic(); // Sebastian Bach - Joke
 + Через конструктор
 + через setter
 + через xml, аннотации или Java-код
-+ с помощью аннотации Autowiring  
-Есть множество конфигураций того, как внедрять (scope, factory method и т.д.).
++ с помощью аннотации Autowiring
 
 Spring можно конфигурировать с помощью:
-+ XML файла конфигурации (application-context.xml)  
++ XML файла конфигурации 
 + Java аннотаций и XML одновременно  
 + Вся конфигурация на Java коде  
 
 ## Внедрение зависимостей:  
-**Через конструктор:**
-```xml
+### Using constructor
+```java
     public MusicPlayer(Music music) { this.music = music; }
-
+```
+```xml
     <bean id="musicPlayer" class="com.home.sl.MusicPlayer">
         <constructor-arg ref="musicBean"/>
     </bean>
 ```
-**Через setter:**
-```xml
+### Using setter
+```java
     public void setMusic(Music music) { this.music = music; }
-
+```
+```xml
     <bean id="musicPlayer" class="com.home.sl.MusicPlayer">
         <property name="music" ref="musicBean"/>
     </bean>
 ```
-Атрибут `property` используется для внедрения значений сеттерами. Передавать можно не только ссылки, но и значения. Добавим в наш класс `MusicPlayer` поля `name` и `volume`, и определим для них сеттеры.   
+Атрибут `property` используется для внедрения значений через сеттеры. Передавать можно не только ссылки, но и значения. Добавим в наш класс `MusicPlayer` поля `name` и `volume`, и определим для них сеттеры.   
 ```xml
     <bean id="musicPlayer" class="com.home.sl.MusicPlayer">
         <property name="music" ref="musicBean"/>
@@ -179,6 +145,7 @@ Spring можно конфигурировать с помощью:
         <property name="volume" value="50"/>
     </bean>
 ```
+### Value
 Значение для внедряемых зависимостей можно поместить в отдельный файл. 
 1. Создаем файл `application.properties`
 ```propertioes
@@ -202,11 +169,16 @@ musicPlayer.volume=70
 ### Bean lifecycle
 Вы запускаете Spring приложение -> Запускается Spring контейнер -> Создается объект бина (чтение конфигурационного файла) -> В бин внедряются зависимости (dependency injection) -> Вызывается указанный init-method -> Бин готов к использованию -> Использование бина (передача пользователю) -> Вызывается указанный destroy-method -> Остановка Spring приложения.  
 
-В **init-method** содержится логика, которая должна сопутствовать созданию бина.  
-**destroy-method** запускается в ходе уничтожения бина (закрытия потоков ввода=вывода, закрытия доступа к БД).  
+В `init-method` содержится логика, которая должна сопутствовать созданию бина.  
+`destroy-method` запускается в ходе уничтожения бина (закрытия потоков ввода=вывода, закрытия доступа к БД).  
 
-### Realization  
-Создаем методы в Java:  
++ У этих методов может быть любой **модификатор доступа** (`public`, `protected`, `private`).  
++ **Тип возвращаемого значения** может быть любой, но чаще всего используется `void` (т.к. нет возможности получить возвращаемое значение).  
++ **Название** может быть любым.  
++ Эти методы не должны принимать какие-либо **аргументы**.  
++ Для бинов с атрибутом `scope="prototype"` Spring **не вызывает destroy метод**, а init метод будет вызываться столько раз, сколько создана объектов бина.  
+
+Реализуем это на Java:  
 ```java
 class ClassicalMusic implements Music {
     public void doMyInit() { System.out.println("Doing my initialization"); }
@@ -233,12 +205,6 @@ Doing my initialization
 Sebastian Bach - Joke
 Doing my destruction
 ```
-### Bean lifecycle 
-+ У этих методов может быть любой **модификатор доступа** (`public`, `protected`, `private`).  
-+ **Тип возвращаемого значения** может быть любой, но чаще всего используется `void` (т.к. нет возможности получить возвращаемое значение).  
-+ **Название** может быть любым.  
-+ Эти методы не должны принимать какие-либо **аргументы**.  
-+ Для бинов с атрибутом `scope="prototype"` Spring **не вызывает destroy метод**, а init метод будет вызываться столько раз, сколько создана объектов бина.  
 
 # Spring Annotation
 ## Configuration
@@ -285,13 +251,7 @@ public class ClassicalMusic implements Music {...}
         this.music2 = music2;
     }
 ```
-## Other annotations
-### Value
-Аннотация `@Value` позволяет внедрять значения из внешнего файла. Первые шаги идентичны [подключению в XML], но теперь мы внедряем значение с помощью аннотации `@Value`:
-```java
-@Value("${musicPlayer.name}")
-private String name;
-```
+## Bean configuration
 ### Scope
 С помощью аннотации `@Scope` можно так же указать необходимое значения для бина:  
 ```java
@@ -299,7 +259,7 @@ private String name;
 @Scope("singleton")
 public class ClassicalMusic implements Music {...}
 ```
-### PostConstract and PreDestroy
+### Bean lifecycle
 Так же в Spring существуют аннотации для init и destroy-методов, это `@PostConstract` и `@PreDestroy` соответственно:  
 ```java
 @PostConstruct
@@ -308,4 +268,9 @@ public void doMyInit() { System.out.println("Doing my init"); }
 @PreDestroy
 public void doMyDestroy() { System.out.println("Doing my destroy"); }
 ```
-
+### Value
+Аннотация `@Value` позволяет внедрять значения из внешнего файла. Первые шаги идентичны подключению в XML, но теперь мы внедряем значение с помощью аннотации `@Value`:
+```java
+@Value("${musicPlayer.name}")
+private String name;
+```
