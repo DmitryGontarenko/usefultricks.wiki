@@ -1,15 +1,27 @@
-+ [XML + Annotation](#xml--annotation)
++ [Overview](#overview)
++ [XML Configuration](#xml-configuration)
   + [Configuration](#configuration)
+  + [Inversion of control (IoC)](#inversion-of-control-ioc)
+  + [Dependency Injection](#dependency-injection)
+    + [Using constructor](#using-constructor)
+    + [Using setter](#using-setter)
+    + [Value](#value)
+  + [Bean configuration](#bean-configuration)
+    + [Bean scope](#bean-scope)
+    + [Bean lifecycle](#bean-lifecycle)
++ [XML + Annotation](#xml--annotation)
+  + [Configuration](#configuration-1)
   + [Dependency Injection](#dependency-injection)
     + [Autowired](#autowired)
     + [Qualifier](#qualifier)
-  + [Bean configuration](#bean-configuration-1)
+  + [Bean configuration](#bean-configuration)
     + [Scope](#scope)
     + [Bean lifecycle](#bean-lifecycle-1)
     + [Value](#value-1)
 + [Java Code + Annotation](#java-code--annotation)
-  + [Configuration](#configuration-1)
+  + [Configuration](#configuration-2)
 
+# Overview
 Состоит из множества компонентов, облегчает множество аспектов разработки приложений на Java. Например:  
 + Контекст приложений (Application Context) и Внедрение зависимостей (Dependency Injection)
 + Удобный и эффективный доступ к БД (замета JDBC)
@@ -48,6 +60,7 @@ Spring сам внедряет все необходимые зависимос�
 Когда Java объекты создаются с помощью Spring`a, они называются бинами (beans).  
 
 # XML Configuration
+## Configuration
 Для работы со Spring нам необходимо:  
 1. Подключить зависимости:  
 [spring-core](https://mvnrepository.com/artifact/org.springframework/spring-core)  
@@ -84,7 +97,7 @@ context.close();
 Получаем наш бин с помощью `context.getBean()`. Первым аргументом передаем _id_ бина, вторым аргументом указываем тот класс, бин которого мы хотим получить.  
 Когда мы заканчиваем работу с **Application Context**, его необходимо закрыть - `context.close()`.  
 
-### Inversion of Control (IoC)
+## Inversion of Control (IoC)
 Это такой архитектурный подход, когда сущность не сама создает своим зависимости, а когда этой сущности зависимости поставляются извне.  
 ```java
 public class MusicPlayer {
@@ -135,7 +148,7 @@ Spring можно конфигурировать с помощью:
 + Java аннотаций и XML одновременно  
 + Вся конфигурация на Java коде  
 
-## Внедрение зависимостей:  
+## Dependency Injection:  
 ### Using constructor
 ```java
     public MusicPlayer(Music music) { this.music = music; }
@@ -304,6 +317,7 @@ private String name;
 @PropertySource("classpath:application.properties")
 public class SpringConfig {
     @Bean
+    @Scope("singleton")
     public ClassicalMusic classicalMusic() { return new ClassicalMusic(); }
 
     @Bean
@@ -315,7 +329,7 @@ public class SpringConfig {
     <context:component-scan base-package="com.home.ls" />
     <context:property-placeholder location="classpath:application.properties"/>
 
-    <bean id="musicBean" class="com.home.ls.ClassicalMusic" />
+    <bean id="musicBean" class="com.home.ls.ClassicalMusic" scope="singleton"/>
 
     <bean id="musicPlayer" class="com.home.sl.MusicPlayer">
         <constructor-arg ref="musicBean"/>
