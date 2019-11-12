@@ -92,7 +92,7 @@ context.close();
 Когда мы заканчиваем работу с **Application Context**, его необходимо закрыть - `context.close()`.  
 
 ## Inversion of Control (IoC)
-Это такой архитектурный подход, когда сущность не сама создает своим зависимости, а когда этой сущности зависимости поставляются извне.  
+Это такой архитектурный подход (абстрактный принцип), когда сущность не сама создает своим зависимости, а когда этой сущности зависимости поставляются извне.  
 ```java
 public class MusicPlayer {
     private Music music;
@@ -120,6 +120,7 @@ musicPlayer.playMusic(); // Sebastian Bach - Joke
 ```
 
 ## Dependency Injection:  
+Внедрение зависимостей - это реализация принципа инверсии управления.
 ### Using constructor
 ```java
     public MusicPlayer(Music music) { this.music = music; }
