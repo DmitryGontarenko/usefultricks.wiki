@@ -300,7 +300,6 @@ private String name;
 Пример на Java:  
 ```java
 @Configuration
-@Scope("singleton")
 @ComponentScan("com.home.ls")
 @PropertySource("classpath:application.properties")
 public class SpringConfig {
@@ -316,7 +315,7 @@ public class SpringConfig {
     <context:component-scan base-package="com.home.ls" />
     <context:property-placeholder location="classpath:application.properties"/>
 
-    <bean id="musicBean" class="com.home.ls.ClassicalMusic" scope="singleton" />
+    <bean id="musicBean" class="com.home.ls.ClassicalMusic" />
 
     <bean id="musicPlayer" class="com.home.sl.MusicPlayer">
         <constructor-arg ref="musicBean"/>
