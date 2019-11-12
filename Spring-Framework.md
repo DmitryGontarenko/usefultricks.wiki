@@ -1,4 +1,12 @@
-
++ [XML + Annotation](#xml--annotation)
+  + [Configuration](#configuration)
+  + [Dependency Injection](#dependency-injection)
+    + [Autowired](#autowired)
+    + [Qualifier](#qualifier)
+  + [Bean configuration](#bean-configuration-1)
+    + [Scope](#scope)
+    + [Bean lifecycle](#bean-lifecycle-1)
+    + [Value](#value-1)
 + [Java Code + Annotation](#java-code--annotation)
   + [Configuration](#configuration-1)
 
