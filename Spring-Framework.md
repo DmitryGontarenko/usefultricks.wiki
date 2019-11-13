@@ -15,7 +15,7 @@
     + [Autowired](#autowired)
     + [Qualifier](#qualifier)
   + [Bean configuration](#bean-configuration)
-    + [Scope](#scope)
+    + [Bean scope](#bean-scope-1)
     + [Bean lifecycle](#bean-lifecycle-1)
     + [Value](#value-1)
 + [Java Code + Annotation](#java-code--annotation)
@@ -253,7 +253,7 @@ public class ClassicalMusic implements Music {...}
     }
 ```
 ## Bean configuration
-### Scope
+### Bean scope
 С помощью аннотации `@Scope` можно так же указать необходимое значения для бина:  
 ```java
 @Component
