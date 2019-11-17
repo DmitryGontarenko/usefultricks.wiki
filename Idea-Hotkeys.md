@@ -1,4 +1,4 @@
-## Intellij Idea Hotkeys
+# Intellij Idea Hotkeys
 ### Often used
 `Shift, Shift` - поиск по всему проекту (включая файлы и настройки)  
 `Shift + ЛКМ` или `СКМ` - закрыть вкладку  
