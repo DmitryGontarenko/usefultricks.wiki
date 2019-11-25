@@ -108,7 +108,7 @@ public class CollectionInjection {
     <bean id="name1" name="name2 name3,name4;name5" class="java.lang.String"/>
     <alias name="name1" alias="name6"/>
 ```
-Бин может именоваться по id, множеству name или имени класса (если id и name не указаны), а так же с помощью alias. К бину, который определен на примере выше, можно обратиться по всем шести именам.  
+Бин может именоваться по id, множеству name или имени класса (если id и name не указаны), а так же с помощью alias (псевдонимов). К бину, который определен на примере выше, можно обратиться по всем шести именам.  
 
 ## Lookup method injection
 Внедрение через метод поиска - предназначено для использования в ситуацих, когда нужно работать с двумя бинами, имеющими разные жизненные циклы.  
@@ -154,4 +154,45 @@ public class FormatMethodReplacer implements MethodReplacer {
 
         System.out.println(replacementTarget.formatMessage("Hello!")); // replaced: Hello!
         System.out.println(standardTarget.formatMessage("Hello!")); // original: Hello!
+```
+## Автосвязывание бина
+Если вы не хотите явно указывать в конфигурационном файле связь бинов между собов, то можно предоставить Spring возможность связывать бины автоматически, что бы включить эту возможность, в атрибуте `autowire` для бина понадобиться указать режим автосвязывание.  
+Spring поддерживаем следующие режимы: byName, byType, constructor, default и no (автосвязывание отключено, по умолчанию).  
+
+## Наследование бинов  
+Spring позволяет бинам наследовать настройки свойств от другого бина в том же самом контексте. При необходимости значения дочернего бина можно переопределить.  
+Создаздим Java-класс, который имеет несколько полей:  
+```java
+public class InheritApplication {
+    private String name;
+    private int age;
+    private String city;
+...
+```
+Настроим конфигурационный файл:  
+```xml
+<beans xmlns:p="http://www.springframework.org/schema/p" ... >
+    <bean id="inheritParentAbstract"
+          class="com.accenture.xmlspring.ch3.inherit.InheritApplication"
+          p:city="Oklahoma" abstract="true"/>
+
+    <bean id="inheritParent"
+          class="com.accenture.xmlspring.ch3.inherit.InheritApplication"
+          parent="inheritParentAbstract" p:name="Chris Winter" p:age="32"/>
+
+    <bean id="inheritChild"
+          class="com.accenture.xmlspring.ch3.inherit.InheritApplication"
+          parent="inheritParent" p:age="33"/>
+</beans>
+```
+В бине `inheritChild` мы переопредлили поле `age`.  
+*Атрибут `abstract` дескриптора `<bean>` делат такой бин недоступным для поиска в `ApplicationContext`, следовательно обратиться к нему мы не сможем.*  
+
+Обратимся к созданным бинам и выведем результат на экран:  
+```java
+        InheritApplication parent = (InheritApplication) context.getBean("inheritParent");
+        InheritApplication child = (InheritApplication) context.getBean("inheritChild");
+
+        System.out.println("Parent: " + parent); // Parent: name='Chris Winter', age=32, city='Oklahoma
+        System.out.println("Child " + child); // Child name='Chris Winter', age=33, city='Oklahoma
 ```
