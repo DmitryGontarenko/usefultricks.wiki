@@ -1,0 +1,94 @@
+## Использование коллекций для внедрения  
+Spring позволяет внедрять коллекцию объектов в бин, рассмотрим на примере (стиль XML):  
+Создадим необходимые поля:  
+```java
+public class CollectionInjection {
+    private Map<String, Object> map;
+    private Properties properties;
+    private Set set;
+    private List list;
+...
+```
+Теперь конфигурацию:  
+```xml
+ <bean id="adventureBook" class="com.accenture.xmlspring.ch3.xml.AdventureBook"/>
+  <bean id="injectCollection" 
+        class="com.accenture.xmlspring.ch3.xml.CollectionInjection">
+        <property name="map">
+            <map>
+                <entry key="name">
+                    <value>John</value>
+                </entry>
+                <entry key="age">
+                    <value>28</value>
+                </entry>
+            </map>
+        </property>
+        <property name="properties">
+            <props>
+                <prop key="firstName">Chris</prop>
+                <prop key="age">32</prop>
+            </props>
+        </property>
+        <property name="set">
+            <set>
+                <value>Hello World!</value>
+                <ref bean="adventureBook"/>
+            </set>
+        </property>
+        <property name="list">
+            <list>
+                <value>Hello World!</value>
+                <ref bean="adventureBook"/>
+            </list>
+        </property>
+    </bean>
+```  
+Теперь коллекции содержат все заданные выше значения.  
+
+Для внедрения так же могут быть использованы аннотации. Для этого необходимо установить аннотацию `@Resource` для внедряемых полей:  
+```java
+@Service("InjectCollection")
+public class CollectionInjection {
+    @Resource(name = "map")
+    private Map<String, Object> map;
+    @Resource(name = "properties")
+    private Properties properties;
+    @Resource(name = "set")
+    private Set set;
+    @Resource(name = "list")
+    private List list;
+...
+```
+Создадим конфигурацию:  
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+            http://www.springframework.org/schema/beans/spring-beans.xsd
+            http://www.springframework.org/schema/context
+            http://www.springframework.org/schema/context/spring-context.xsd
+            http://www.springframework.org/schema/util
+            http://www.springframework.org/schema/util/spring-util.xsd">
+
+    <context:annotation-config/>
+    <context:component-scan base-package="com.accenture.xmlspring.ch3.annotation"/>
+
+    <util:map id="map">
+        <entry key="name">
+            <value>John</value>
+        </entry>
+        <entry key="age">
+            <value>28</value>
+        </entry>
+    </util:map>
+    <util:list id="list">
+        <value>Hello World!</value>
+        <ref bean="adventureBook"/>
+    </util:list>
+</beans>
+```
+Теперь мы имеет такой же результат, как и при внедрении через XML-конфигурацию.  
+
