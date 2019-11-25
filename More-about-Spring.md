@@ -109,3 +109,51 @@ public class CollectionInjection {
     <alias name="name1" alias="name6"/>
 ```
 Бин может именоваться по id, множеству name или имени класса (если id и name не указаны), а так же с помощью alias. К бину, который определен на примере выше, можно обратиться по всем шести именам.  
+
+## Method Replacement
+Замена метода - одна из форм внедрения. Использую MR, можно заменить реализацию любого метода бина, без необходимости изменять исходный код этого бина.  
+Это достигается созданием подкласса для класса бина динамическим образом. Используется библиотека CGLIB и перенаправляется обращение к методу, подлежащему замене, другому бину, который реализует интерфейс `MethodReplacement`. Давайте рассмотрми на примере.  
+Создаздим Java-класс (бин), содержащий метод, который будет изменен:  
+```java
+public class ReplacementTarget {
+    public String formatMessage(String message) { return "original: " + message; }
+}
+```
+Что бы заменить метод, реализуем интерфейс `MethodReplacer`:  
+```java
+public class FormatMethodReplacer implements MethodReplacer {
+    @Override
+    public Object reimplement(Object arg0, Method method, Object[] args) {
+        String message = (String) args[0];
+        return "replaced: " + message;
+    }
+}
+```
+Конфигурирование замены метода:
+```xml
+    <bean id="formatMethodReplacement"
+          class="com.accenture.xmlspring.ch3.replace.FormatMethodReplacer"/>
+
+    <bean id="replacementTarget"
+          class="com.accenture.xmlspring.ch3.replace.ReplacementTarget">
+        <replaced-method name="formatMessage" replacer="formatMethodReplacement">
+            <arg-type>String</arg-type>
+        </replaced-method>
+    </bean>
+
+    <bean id="standardTarget"
+          class="com.accenture.xmlspring.ch3.replace.ReplacementTarget"/>
+```
+Теперь извлечем бины `standardTarget` и `replacementTarget` из `ApplicationContext`, и посмотрим на результат вызова метода `formatMessage` у обоих бинов:  
+```java
+        ReplacementTarget replacementTarget = (ReplacementTarget) context.getBean("replacementTarget");
+        ReplacementTarget standardTarget = (ReplacementTarget) context.getBean("standardTarget");
+
+        System.out.println(replacementTarget.formatMessage("Hello!"));
+        System.out.println(standardTarget.formatMessage("Hello!"));
+```
+Результат:  
+```
+replaced: Hello!
+original: Hello!
+```
