@@ -152,11 +152,6 @@ public class FormatMethodReplacer implements MethodReplacer {
         ReplacementTarget replacementTarget = (ReplacementTarget) context.getBean("replacementTarget");
         ReplacementTarget standardTarget = (ReplacementTarget) context.getBean("standardTarget");
 
-        System.out.println(replacementTarget.formatMessage("Hello!"));
-        System.out.println(standardTarget.formatMessage("Hello!"));
-```
-Результат:  
-```
-replaced: Hello!
-original: Hello!
+        System.out.println(replacementTarget.formatMessage("Hello!")); // replaced: Hello!
+        System.out.println(standardTarget.formatMessage("Hello!")); // original: Hello!
 ```
