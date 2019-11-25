@@ -110,6 +110,19 @@ public class CollectionInjection {
 ```
 Бин может именоваться по id, множеству name или имени класса (если id и name не указаны), а так же с помощью alias (псевдонимов). К бину, который определен на примере выше, можно обратиться по всем шести именам.  
 
+## BeanNameAware
+Реализация интерфейса `BeanNameAware`, который имеет единственный метод `setBeanName(String)` позволяет получить имя своего бина. Spring вызывает метод `setBeanName()` после завершения конфигурирования бина, но перед методами инициализации или уничтожения.  
+```java
+public class Car implements BeanNameAware {
+    private String name;
+    
+    @Override
+    public void setBeanName(String beanName) {
+        name = beanName;
+    }
+...
+```
+
 ## Lookup method injection
 Внедрение через метод поиска - предназначено для использования в ситуацих, когда нужно работать с двумя бинами, имеющими разные жизненные циклы.  
 
