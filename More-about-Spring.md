@@ -1,12 +1,22 @@
 ## Использование коллекций для внедрения  
 Spring позволяет внедрять коллекцию объектов в бин, рассмотрим на примере (стиль XML):  
-Создадим необходимые поля:  
+Создадим необходимые поля и экземпляр бина:  
 ```java
 public class CollectionInjection {
     private Map<String, Object> map;
     private Properties properties;
     private Set set;
     private List list;
+
+    public static void main(String[] args) {
+        GenericXmlApplicationContext context = new GenericXmlApplicationContext();
+        context.load("classpath:ch3/annotation/application-context.xml");
+        context.refresh();
+
+        CollectionInjection injection = 
+                (CollectionInjection) context.getBean("InjectCollection");
+        injection.displayInfo(); // метод производит вывод всех значений коллекций на экран
+    }
 ...
 ```
 Теперь конфигурацию:  
