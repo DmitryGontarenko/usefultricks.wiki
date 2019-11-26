@@ -390,7 +390,7 @@ void method(int...array) {...} // 2
         try {
             throw new IOException();
         } catch (IOException e) {
-            throw e; // требует обработки
+            throw e; // требует обработки (возможна обработка в другом методе)
         }
     }
 ```
@@ -409,7 +409,23 @@ void method(int...array) {...} // 2
         }
     }
 ```
-
+### Собственные исключения
+Так же можно создавать собственные исключения. Для этого нужно наследоваться от класса `Exception` и переопределить необходимые методы класса `Throwable`.  
+Создадим собственный класс:    
+```java
+class CustomException extends Exception {
+    public CustomException() {}
+    public CustomException(String message) { super(message); }
+}
+```
+Применим созданное исключение:
+```java
+        try {
+            throw new CustomException("my exception");
+        } catch (CustomException e) {
+            System.out.println(e.getMessage()); // my exception
+        }
+```
 ## Ключевые слова
 ### instanceOf
 ### this
