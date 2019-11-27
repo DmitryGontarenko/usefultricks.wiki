@@ -447,6 +447,47 @@ class CustomException extends Exception {
             System.out.println(e.getMessage()); // my exception
         }
 ```
+
+## Collections
+Java Collections Framework - иерархия интерфейсов и их реализаций, которые используются для сохранения и обаботки данных.  
+На вершине иерархии в Java Collections Framework располагаются 2 интерфейса: `Collection` и `Map`.  
+`Collection` - содержит простые последовательные наборы элементов. Этот интерфейс расширяет интерфейсы `List`, `Set` и `Queue`.    
+`Map` - содержит наборы пар "ключ-значение" (словари).  
+
+### Интерфейс List
+Представляет собой неупорядоченную коллекцию. Элементы такой коллекции пронумерованы, начиная с нуля, к ним можно обаратиться по индексу. Так же допустимо хранение дубликатов, результатом поиска по значению будет первый результат.    
+Реализации интерфейса List:  
++ ArrayList
++ LinkedList
++ Vector
++ Stack
+
+### Интерфейс Set
+Представляет собой неупорядоченную колекцию, которая не может содержать дублирующиеся значения.  
+Реализации интерфейса Set:  
++ HashSet
++ LinkedHashSet
++ TreeSet
+
+### Интерфейс Queue
+Описание 
+Реализации интерфейса Queue:  
++ PriorityQueue
++ ArratDeque
+
+### Интерфейс Map  
+Описание 
+Реализации интерфейса Map:  
++ HashMap
++ LinkedHashMap
++ TreeMap
++ Hashtable
++ WeakHashMap
+
+Источники:  
+[Java Collections Framework: почти все и сразу](https://proft.me/2017/04/10/pro-java-collections-framework-pochti-vse-i-srazu/)  
+[Справочник по Java Collections Framework](https://habr.com/en/post/237043/)  
+
 ## Ключевые слова
 ### instanceOf
 ### this
