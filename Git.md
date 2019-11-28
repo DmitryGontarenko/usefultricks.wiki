@@ -36,3 +36,5 @@ git stash apply - восстаналивается последний stash
 git stash pop stash@{0} - восстанавливает файл и удаляет его из stash  
 git stash drop stash@{0} - удаляет выбранный stash  
 git stash clear - удаляет все записи stash  
+
+git revert -n [hash_commit] - удалить выбранный коммит из ветки (-n не коммитить)  
