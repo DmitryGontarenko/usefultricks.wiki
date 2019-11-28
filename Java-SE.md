@@ -488,6 +488,7 @@ Java Collections Framework - иерархия интерфейсов и их р�
 Источники:  
 [Java Collections Framework: почти все и сразу](https://proft.me/2017/04/10/pro-java-collections-framework-pochti-vse-i-srazu/)  
 [Справочник по Java Collections Framework](https://habr.com/en/post/237043/)  
+[Коллекции в Java](http://www.quizful.net/post/Java-Collections)  
 
 ## Ключевые слова
 ### instanceOf
