@@ -30,11 +30,27 @@ git reset --hard HEAD^1 - откатить коммит на 1 назад с у�
 git reset [hash_commits] - откатить изменения на выбранные коммиты  
 !!!Если коммит был сделан не в ту ветку - создаем новую ветку на основе текущей и переходим в нее. Далее откатываем первую ветку (reset --hard HEAD^1)  
 
-git stash - кладем измененные файлы в копилку (stash)  
-	git stash list - просмотр всех добавленных файлов  
-git stash apply - восстаналивается последний stash  
+`git stash` - кладем измененные файлы в копилку  
+`git stash apply` - восстаналивается последний stash  
+git stash list - просмотр всех добавленных файлов  
 git stash pop stash@{0} - восстанавливает файл и удаляет его из stash  
 git stash drop stash@{0} - удаляет выбранный stash  
 git stash clear - удаляет все записи stash  
 
 git revert -n [hash_commit] - удалить выбранный коммит из ветки (-n не коммитить)  
+
+если файл `.gitignore` создан, но файлы уже проиндексированы, то можно убрать их из версионного контроля командой:  
+`git rm --cached readme.txt` - для файла  
+`git rm --cached target\*` - для директории    
+
+Если отправлена команда `git commit` без параметров, выйти из открывшегося окна можно командой:  
+`Escape :wq Enter`   
+
+Проверить:
+```
+git init
+git add .
+git commit -m "first commit"
+git remote add origin https://github.com/DmitryGontarenko/flowershop.git
+git push -u origin master
+```
