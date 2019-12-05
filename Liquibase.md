@@ -1,5 +1,6 @@
 ## Creating using yml
 Создание скрипта миграции для базы данных с помощью yml формата.  
+В данном примере мы создаем таблицу `users` с полями `id`, `name` и `email`, и заполняем их.  
 ```yml
 databaseChangeLog:
   - preConditions:
@@ -18,6 +19,33 @@ databaseChangeLog:
                   constraints:
                     primaryKey: true
                     nullable: false
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+                    unique: true
+  - changeSet:
+      id: user-table-2
+      author: root
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  value: 1
+              - column:
+                  name: name
+                  value: "John"
+              - column:
+                  name: email
+                  value: "email@yandex.ru"
 ```
 
 ## CSV
