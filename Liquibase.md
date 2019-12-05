@@ -1,6 +1,27 @@
-Описание CSV-формата в рамках статьи о Liquibase.
+## Creating using yml
+Создание скрипта миграции для базы данных с помощью yml формата.  
+```yml
+databaseChangeLog:
+  - preConditions:
+      - runningAs:
+          username: report_user
+  - changeSet:
+      id: users-table-1
+      author: root
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+```
 
 ## CSV
+Описание CSV-формата в рамках статьи о Liquibase.  
 **CSV** (_Comma-Separated Values_ — значения, разделённые запятыми) — текстовый формат, предназначенный для представления табличных данных. Строка таблицы соответствует строке текста, которая содержит одно или несколько полей, разделенных запятыми.  
 ### Specification  
 + Каждая строка файла - это одна строка таблицы базы данных;  
