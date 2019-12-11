@@ -21,15 +21,16 @@ git pull = git fetch + git merge
 
 [Источник. Можно ознакомиться со всеми дополнительными опциями](https://git-scm.com/book/ru/v2/Основы-Git-Просмотр-истории-коммитов)
 
-`git branch` - просмотр всех существующих веток в репозитории  
-	`git branch -v` - просмотр существующих веток и их последние коммиты  
+### Работа с ветками  
+`git branch` - просмотр всех существующих веток в репозитории (текущая ветка будет помечена)    
+`git branch -v` - просмотр существующих веток и их последние коммиты  
+
 `git branch [branch_name]` - создание новой ветки  
-`git chekcout [branch_name]` - переключиться на созданную ветку  
-*При создании новой ветки через консоль, в репозитории (на сайте) она появится только после пуша*  
-`git branch -m [new_branch_name]` - переименовать ветку  
-`git checkout [commit_number]` - переключиться существующий коммит по его номеру (HEAD переместится, от него можно создать новую ветку)  
+`git chekcout [branch_name]` - переключиться на существующую ветку    
+
+`git branch -m [new_branch_name]` - переименовать ветку   
 `git branch -d [branch_name]` - удалить ветку  
-git cheсkout -b [branch_name] - создать новую ветку и переключиться на нее  
+
 `git checkout -b [branch_name] [exist_branch]` - создать новую ветку, переключиться на нее и подтянуть изменения из уже существующей ветки  
 
 ### Отмена коммита
@@ -78,3 +79,4 @@ git commit -m "first commit"
 git remote add origin https://github.com/DmitryGontarenko/flowershop.git
 git push -u origin master
 ```
+git checkout [commit_number] - переключиться существующий коммит по его номеру (HEAD переместится, от него можно создать новую ветку)  
