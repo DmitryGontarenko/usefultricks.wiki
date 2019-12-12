@@ -1,4 +1,5 @@
-[Источник](https://eax.me/git-commands/)
+[Источник](https://eax.me/git-commands/)  
+[Источник](https://marklodato.github.io/visual-git-guide/index-ru.html)
 
 touch [file_name] - create some file  
 ls - see all file  
