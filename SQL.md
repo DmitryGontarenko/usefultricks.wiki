@@ -554,4 +554,8 @@ CREATE TRIGGER price_check BEFORE INSERT OR UPDATE ON tb_car
 INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', 500);
 INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', -1);
 ```
-В первом случае данные успешно запишутся и строка будет содержать время выполнения операции, и имя пользователя. Во втором случае при попытке выполнения будет выведена ошибка " Mazda cannot have a negative salary".
+В первом случае данные успешно запишутся и строка будет содержать время выполнения операции, и имя пользователя. Во втором случае при попытке выполнения будет выведена ошибка "Mazda cannot have a negative salary".  
+
+## View
+Представление  
+[Статья](https://oracleplsql.ru/view.html)
