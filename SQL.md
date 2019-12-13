@@ -556,6 +556,9 @@ INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', -1);
 ```
 В первом случае данные успешно запишутся и строка будет содержать время выполнения операции, и имя пользователя. Во втором случае при попытке выполнения будет выведена ошибка "Mazda cannot have a negative salary".  
 
-## View
+## VIEW
 Представление  
-[Статья](https://oracleplsql.ru/view.html)
+[Статья Oracle](https://oracleplsql.ru/view.html)
+[Статья](https://www.sql.ru/docs/sql/u_sql/ch20.shtml)
+
+[Dual Oracle](http://oraclestart.blogspot.com/2008/04/dual.html)
