@@ -13,3 +13,32 @@ _Для того что бы быстро зайти через консоль �
 Если вы зашли на главную страницу ActiveMQ, но при переходе по ссылке `Manage ActiveMQ broker` начинается бесконечная загрузка - отключите рекламные блокировщики или попробуйте другой браузер.  
 Теперь с ActiveMQ можно работать.  
 [Официальная документация](https://activemq.apache.org/getting-started)  
+
+# Настройка
+## Spring-boot
+Настраиваем конфигурацию в `application.properties`:  
+```xml
+spring.activemq.broker-url=tcp://localhost:61616
+spring.activemq.user=admin
+spring.activemq.password=admin
+```
+Создаем класс `Listener`:
+```java
+@Component
+public class Listener {
+    @JmsListener(destination = "inbound.queue")
+    @SendTo("outbound.queue")
+    public String receiveMessage(Message message) throws JMSException {
+        TextMessage textMessage = (TextMessage) message;
+        System.out.println("Received message " + textMessage.getText());
+
+        String jsonMessage = textMessage.getText();
+        Map map = new Gson().fromJson(jsonMessage, Map.class);
+
+        return "Hello " + map.get("name");
+    }
+}
+```
+Этот класс отвечает за прослушивание сообщений из входящей очереди и их обработку.  
+Аннотация `@JmsListener` помечает метод как цель для прослушивания JMS-сообщений в указанном месте назначения, в данном случае это - `inbound.queue`.  
+Аннотация `@SendTo` отвечает за отправку возвращаемого значения метода `receiveMessage()` в пункт назначения, в данном случае это - `outbound.queue`.  
