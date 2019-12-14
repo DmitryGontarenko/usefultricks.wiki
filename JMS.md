@@ -6,6 +6,7 @@
 Коммуникация между компонентами, использующими JMS, асинхронна (процедура не дожидается ответа на своё сообщение) и независима от исполнения компонентов.  
 ### Queue
 **Queue** (_очередь_) - очередь сообщений применяется для поддержки модели обмена сообщениями вида "точка-точка" (p2p). Когда генератор отправляет сообщения в очередь, сервер MQ сохраняет это сообщение в очереди и доставляет его одному и только одному потребителю при следующем его подключении. В этой модели, как только сообщение получено потребителем, оно уничтожается в соответствии с моделью обмена сообщениями p2p.  
+Если на очередь подписано несколько получателей, то сообщение получит только один из них.    
 ### Topic
 **Topic** (_тема_) - используется для поддержки модели обмена сообщения вида "публикация-подписка". На сообщение внутри темы может подписываться любое количество клиентов. Когда сообщение поступает в заданную тему, сервер MQ доставляет его всем клиентам, которые на него подписаны.  
 
@@ -82,6 +83,43 @@ Received message {
 }
 ```
 [Источник](https://www.devglan.com/spring-boot/spring-boot-jms-activemq-example)  
+
+### Publish-subscribe
+Spring-boot по умолчанию описывает поведение очереди сообщений (p2p), но если мы хотим воспользоваться типом publish-subscribe - это необходимо будет сделать вручную:
+```java
+@Configuration
+public class JmsConfig {
+    @Bean
+    public ActiveMQConnectionFactory connectionFactory(){
+        ActiveMQConnectionFactory connectionFactory = new ActiveMQConnectionFactory();
+        connectionFactory.setBrokerURL("tcp://localhost:61616");
+        connectionFactory.setPassword("admin");
+        connectionFactory.setUserName("admin");
+        return connectionFactory;
+    }
+
+    @Bean
+    public JmsTemplate jmsTemplate(){
+        JmsTemplate template = new JmsTemplate();
+        template.setConnectionFactory(connectionFactory());
+        template.setPubSubDomain(true);
+        return template;
+    }
+
+    @Bean
+    public DefaultJmsListenerContainerFactory jmsListenerContainerFactory() {
+        DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
+        factory.setConnectionFactory(connectionFactory());
+        factory.setPubSubDomain(true);
+        factory.setConcurrency("1-1");
+        return factory;
+    }
+}
+```
+Именно метод `setPubSubDomain(boolean)` отвечает за "перевод" поведения публикации сообщений, если установлен параметр `true` - работает метод publish-subscribe, если `false` - point-to-point.  
+
+Все остальная конфигурация остается неизменной, единственное что можно поменять для лучшего восприятия - это название топика в классе `Listener` с `inbound.queue` на `inbound.topic`.  
+Теперь на наш топик `inbound.topic` может быть подписано сколько угодно подписчиков и все они будут получать новые опубликованные сообщения. К тому же, количество подписчиков в данный момент можно легко проверить, для этого в ActiveMQ на вкладке Topics находим свою созданную очередь inbound.topic и в столбце Operation нажимаем Subscribers, там должны отображаться все методы, которые подписаны на данный топик.  
 
 ## Spring  
 Реализуем класс слушателя `SimpleListener`:
