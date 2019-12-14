@@ -22,6 +22,16 @@ spring.activemq.broker-url=tcp://localhost:61616
 spring.activemq.user=admin
 spring.activemq.password=admin
 ```
+Класс `Application`:  
+```java
+@SpringBootApplication
+@EnableJms
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(JmsspringApplication.class, args);
+    }
+}
+```
 Создаем класс `Listener`:
 ```java
 @Component
@@ -29,16 +39,33 @@ public class Listener {
     @JmsListener(destination = "inbound.queue")
     @SendTo("outbound.queue")
     public String receiveMessage(Message message) throws JMSException {
-        TextMessage textMessage = (TextMessage) message;
+        TextMessage textMessage = (TextMessage) message; // получит из очереди inbound.queue
         System.out.println("Received message " + textMessage.getText());
 
         String jsonMessage = textMessage.getText();
         Map map = new Gson().fromJson(jsonMessage, Map.class);
 
-        return "Hello " + map.get("name");
+        return "Hello " + map.get("name"); // вернет в очередь outbound.queue
     }
 }
 ```
-Этот класс отвечает за прослушивание сообщений из входящей очереди и их обработку.  
+Класс `Listener` отвечает за прослушивание сообщений из входящей очереди и их обработку.  
 Аннотация `@JmsListener` помечает метод как цель для прослушивания JMS-сообщений в указанном месте назначения, в данном случае это - `inbound.queue`.  
 Аннотация `@SendTo` отвечает за отправку возвращаемого значения метода `receiveMessage()` в пункт назначения, в данном случае это - `outbound.queue`.  
+Метод `receiveMessage()` получает сообщение в формате json из очереди _inbound.queue_, помещает его в коллекцию типа Map и возвращает в очередь _outbound.queue_ сообщения типа "Hello + name".  
+
+Проверим работу этого метода, для этого зайдем на панель администрирования ActiveMQ, раздел Queues, выберем нужную нам очередь - inbound.queue и в столбце Operations нажмем Send To. Появится форма отправки сообщения, введем в Message body сообщение типа json:  
+```json
+{
+  "name": "John",
+  "age": 23
+}
+```
+После того, как мы нажали Send, возвращаемся обратно в раздел Queues и выбираем очередь outbound.queue. Заходим в последнее полученное сообщение и в поле Message Details видим - Hello John.  
+Так же в консоли запущенного приложения можно увидеть:
+```json
+Received message {
+  "name": "John",
+  "age": 23
+}
+```
