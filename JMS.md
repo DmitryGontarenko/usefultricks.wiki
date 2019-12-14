@@ -17,7 +17,7 @@ _Для того что бы быстро зайти через консоль �
 # Настройка
 ## Spring-boot
 Настраиваем конфигурацию в `application.properties`:  
-```xml
+```properties
 spring.activemq.broker-url=tcp://localhost:61616
 spring.activemq.user=admin
 spring.activemq.password=admin
@@ -69,3 +69,88 @@ Received message {
   "age": 23
 }
 ```
+[Источник](https://www.devglan.com/spring-boot/spring-boot-jms-activemq-example)  
+
+## Spring  
+Реализуем класс слушателя `SimpleListener`:
+```java
+public class SimpleListener implements MessageListener {
+    @Override
+    public void onMessage(Message message) {
+        TextMessage textMessage = (TextMessage) message;
+        System.out.println("Message received: " + textMessage.getText());
+    }
+}
+```
+Далее реализуем еще один класс, который будет отправлять сообщения (предварительно создав интерфейс):  
+```java
+@Component("messageSender")
+public class MessageSenderImpl implements MessageSender {
+    @Autowired
+    private JmsTemplate jmsTemplate;
+    @Override
+    public void sendMessage(String message) {
+        jmsTemplate.send(new MessageCreator() {
+            @Override
+            public Message createMessage(Session session) throws JMSException {
+                return session.createTextMessage(message);
+            }
+        });
+    }
+}
+```
+Теперь настроим контекст приложения `application-context.xml`:  
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:jms="http://www.springframework.org/schema/jms"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/jms
+        http://www.springframework.org/schema/jms/spring-jms.xsd">
+
+    <context:component-scan base-package="com.home.jmsspring.spring4"/>
+
+    <bean id="connectionFactory"
+          class="org.apache.activemq.ActiveMQConnectionFactory"
+          p:brokerURL="tcp://localhost:61616" />
+
+    <bean id="simpleListener"
+          class="com.home.jmsspring.spring4.SimpleListener" />
+
+    <bean id="jmsTemplate" class="org.springframework.jms.core.JmsTemplate">
+        <constructor-arg name="connectionFactory" ref="connectionFactory" />
+        <property name="defaultDestinationName" value="simple.queue" />
+    </bean>
+
+    <jms:listener-container container-type="default"
+                            connection-factory="connectionFactory" acknowledge="auto">
+        <jms:listener destination="simple.queue" ref="simpleListener" method="onMessage" />
+    </jms:listener-container>
+</beans>
+```
+Дескриптор `<jms:listener-container>` служит для объявления прослушивателя сообщения с указанием получателя (т.е. очереди, в данном случае - `simple.queue`), ссылки на бин и метод.  
+
+Теперь в классе `Application` попробуем отправим несколько сообщения в очередь:  
+```java
+public class Application {
+    public static void main(String[] args) {
+        GenericXmlApplicationContext context = new GenericXmlApplicationContext();
+        context.load("classpath:application-context.xml");
+        context.refresh();
+
+        MessageSender messageSender = context.getBean("messageSender", MessageSender.class);
+
+        for (int i = 0; i < 10; i++) {
+            messageSender.sendMessage("Test message: " + i);
+        }
+    }
+}
+```
+В консоле запущенного приложения можно увидеть ряд сообщений - `Message received: Test message: n`. Это значит что сообщения были успешно отправлены и "прочитаны" слушателем.  
+Если в spring-конфигурации у дескриптора `<jms:listener>` изменить атрибут `destination` на несуществующую очередь, все 10 сообщений, который мы генерируем с помощью цикла, останутся в очереди `simple.queue` до момента получения их потребителем.  
