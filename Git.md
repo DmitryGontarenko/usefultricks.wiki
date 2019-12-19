@@ -45,6 +45,8 @@ _Обычно это можно использовать после измене
 `git log -5` - просмотр истории коммитов с ограничением по количеству  
 `git log -p -5` - флаг `-p` показывает изменения, внесенные в коммит  
 
+_Если вы запустили команду `git log`, которая содержит большое количество коммитов и "застряли" в ней, нажмите `Q` + `Enter` для выхода._  
+
 **Форматирование вывода:**  
 `git log --pretty=format:"%h - %an, %ar : %s"` - с помощью флага `--pretty` можно задать собственный формат вывода логов, в данном случае результат вывода будет такой: `ab9285b - Гонтаренко Дмитрий, 5 weeks ago : Добавлена csv таблица`  
 `git log --oneline --graph --decorate --all -10` - еще один вариант форматирования вывода, в этом случае истори коммитов будет выведена в виде графов.  
@@ -152,6 +154,12 @@ target/
 
 Источник:  
 [Синтаксис gitignore](https://ru.hexlet.io/courses/git_base/lessons/git_gitignore/theory_unit)
+
+### gitconfig
+[0](https://git-scm.com/docs/git-config)
+[1](https://github.com/ejdyksen/dotfiles/blob/master/gitconfig)
+[2](https://zarino.co.uk/post/git-set-upstream/)
+[3](https://stackoverflow.com/a/16682441)
 
 ### Сценарии
 **В коммит случайно был добавлен лишний файл:**  
