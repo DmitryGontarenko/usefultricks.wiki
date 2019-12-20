@@ -562,3 +562,7 @@ INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', -1);
 [Статья](https://www.sql.ru/docs/sql/u_sql/ch20.shtml)
 
 [Dual Oracle](http://oraclestart.blogspot.com/2008/04/dual.html)
+
+## Index
+[PostgreSQL](https://postgrespro.ru/docs/postgresql/9.6/indexes-types)  
+[Oracle](https://oracle-dba.ru/docs/architecture/indexes/)  
