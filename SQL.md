@@ -557,12 +557,40 @@ INSERT INTO tb_car (id, name, price) VALUES (1, 'Mazda', -1);
 В первом случае данные успешно запишутся и строка будет содержать время выполнения операции, и имя пользователя. Во втором случае при попытке выполнения будет выведена ошибка "Mazda cannot have a negative salary".  
 
 ## VIEW
-Представление  
-[Статья Oracle](https://oracleplsql.ru/view.html)
-[Статья](https://www.sql.ru/docs/sql/u_sql/ch20.shtml)
+Представление  - это таблица, которая содержит запрос из других таблиц. Таблицы-представления не содержат собственных данных, это фактически запрос, который выполнется каждый раз, когда запрашивается вывод представления.  
+Синтаксис создания представления:  
+```sql
+CREATE VIEW all_author AS
+SELECT * FROM author;
+```
+Вывод представлений осуществляется так же, как и вывод базовых таблиц:  
+```sql
+SELECT * FROM all_author;
+```
+Таблицы-представления могут быть модифицированы DML-командами, но модификация будет воздействовать на базовую таблицу.  
 
-[Dual Oracle](http://oraclestart.blogspot.com/2008/04/dual.html)
+Удаление представления:  
+```sql
+DROP VIEW all_author;
+```
+
+Еще один пример создания представления - у нас есть таблицы `author` и `book`, которые связаны М:М с помощью кросс-таблицы `author_book`. Создадим из этих таблицы _представление_, в котором будет выводиться только имя, фамилия и книга автора:  
+```sql
+CREATE VIEW author_books AS
+SELECT a.first_name, a.last_name, b.title
+FROM author_book ab
+JOIN author a ON ab.author_id = a.id
+JOIN book b ON ab.book_id = b.id;
+
+-- выводим результат
+SELECT * FROM author_books 
+```
+Источники:  
+[Представления](https://www.sql.ru/docs/sql/u_sql/ch20.shtml)
 
 ## Index
 [PostgreSQL](https://postgrespro.ru/docs/postgresql/9.6/indexes-types)  
 [Oracle](https://oracle-dba.ru/docs/architecture/indexes/)  
+
+## Others
+[Dual Oracle](http://oraclestart.blogspot.com/2008/04/dual.html)
