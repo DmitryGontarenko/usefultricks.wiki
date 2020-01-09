@@ -60,7 +60,8 @@ _Обычно это можно использовать после измене
 `git branch [branch_name]` - создание новой ветки  
 `git chekcout [branch_name]` - переключиться на существующую ветку    
 
-`git branch -d [branch_name]` - удалить ветку  
+`git branch -d [branch_name]` - удалить локальную ветку  
+`git push origin :[branchName]` - удалить ветку на сервере  
 `git branch -m "new_branch_name"` - переименовать ветку (локально!)   
 
 **Переименование удаленной (находящейся на сервере) ветки:**  
