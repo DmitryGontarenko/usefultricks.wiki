@@ -488,6 +488,34 @@ Java Collections Framework - иерархия интерфейсов и их р�
 [Справочник по Java Collections Framework](https://habr.com/en/post/237043/)  
 [Коллекции в Java](http://www.quizful.net/post/Java-Collections)  
 
+# Класс Object
+## Сравнение с помощью equals  
+Попробуем сравнить два объекта с помощью оператора `==`:  
+```java
+        Car car1 = new Car();
+        car1.name = "Mazda";
+
+        Car car2 = new Car();
+        car2.name = "Mazda";
+
+        System.out.println(car1 == car2); // false
+```
+Результат, как и ожидалось - `false`, т.к. оператор `==` сравнивает ссылки на объект, а не их содержимое. И в нашем примере экземпляры `car1` и `car2` как раз ссылаются на два разных объекта в памяти.  
+
+Если нам надо произвести сравнение именно по значению, в Java представлен специальный метод `equals()`, который определен в классе `Object`.  
+Но если мы не переопределим его в нашем классе, результат будет аналогичен примеру выше:  
+```java
+System.out.println(car1.equals(car2)); // false
+```
+Дело в том, что сейчас мы используем его реализацию из класса `Object` и внутри него лежит то же самое сравнение ссылок с помощью `==`:  
+```java
+    public boolean equals(Object obj) {
+        return (this == obj); // car1 == car2
+    }
+```
+  
+
+
 ## Ключевые слова
 ### instanceOf
 ### this
