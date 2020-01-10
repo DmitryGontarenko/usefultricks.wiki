@@ -513,8 +513,21 @@ System.out.println(car1.equals(car2)); // false
         return (this == obj); // car1 == car2
     }
 ```
-Что бы выводить правильный результат, переопределим метод `equals()` в классе `Car`:  
+Что бы выводить правильный результат, с помощью функции в Intellij Idea переопределим метод `equals()` в классе `Car`:  
 ```java
+class Car {
+    public String name;
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null || getClass() != obj.getClass())
+            return false;
+        Car car = (Car) obj;
+        return Objects.equals(name, car.name);
+    }
+}
 ```
 
 ## Ключевые слова
