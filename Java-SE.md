@@ -490,7 +490,7 @@ Java Collections Framework - иерархия интерфейсов и их р�
 
 # Класс Object
 ## Сравнение с помощью equals  
-Попробуем сравнить два объекта с помощью оператора `==`:  
+**Попробуем сравнить два объекта с помощью оператора** `==`:  
 ```java
         Car car1 = new Car();
         car1.name = "Mazda";
@@ -535,7 +535,7 @@ System.out.println(car1.equals(car2)); // true
 ```  
 
 ### Сравнение строк
-Рассмотрим следующий пример:  
+Рассмотрим следующий пример сравнения с помощью оператора `==`:  
 ```java
         String text1 = "Строка для проверки";
         String text2 = new String("Строка для проверки");
@@ -551,6 +551,21 @@ System.out.println(car1.equals(car2)); // true
 
 Теперь рассмотрим первый пример, когда результат `false`.  
 Как видно, строка `text2` создается с помощью оператора `new`, что предполагает выделение для нее новой области в памяти. И такая строка не попадает в String pool, а становится отдельным объектом (даже если ее текст совпадает с содержимым String pool).  
+
+**Рассмотрим пример сравнения с помощью метода** `equals()`:  
+```java
+        String country1 = "France";
+        String country2 = new String("France");
+        System.out.println(country1.equals(country2)); // true
+```
+Как было написано выше, для правильной работы метода `equals()` необходимо переопределить этот метод в своем классе, но в классе String метод `equals()` уже переопределен. Он сравнивает именно последовательность символов в строках. И если текст в строках одинаковый, неважно, как они были созданы и где хранятся: в пуле строк, или в отдельной области памяти - результатом сравнения будет `true`.  
+А помощью метода `equalsIgnoreCase()` можно сравнивать последовательность символов без учета регистра:  
+```java
+        String country1 = "Russia";
+        String country2 = new String("RUSSIA");
+        System.out.println(country1.equals(country2)); // false
+        System.out.println(country1.equalsIgnoreCase(country2)); // true
+```
 
 Источники:  
 [JavaRash: Equals и сравнение строк](https://javarush.ru/groups/posts/equals-java-sravnenie-strok)  
