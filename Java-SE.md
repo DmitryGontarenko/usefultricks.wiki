@@ -567,9 +567,23 @@ System.out.println(car1.equals(car2)); // true
         System.out.println(country1.equalsIgnoreCase(country2)); // true
 ```
 
+**Сравнение с помощью метода** `String.intern()`:  
+```java
+        String car1 = "BMW";
+        String car2 = new String("BMW");
+        System.out.println(car1 == car2); // false
+        System.out.println(car1 == car2.intern()); // true
+```
+Метод `intern()` напрямую работает со String Pool. Если мы вызываем метод `intern()` у какой-либо строки, он проверяет, есть ли строка с таким текстом в пуле строк и если есть - возвращает значение этой строки из пула, если же нет - помещает строку с этим текстом в пул строк и значение.  
+
 Источники:  
 [JavaRash: Equals и сравнение строк](https://javarush.ru/groups/posts/equals-java-sravnenie-strok)  
+[Хабр: Все о String.intern()](https://habr.com/ru/post/79913/)  
+[StackOverflow: Что такое interning и как им пользоваться](https://ru.stackoverflow.com/questions/417843/%D0%A7%D1%82%D0%BE-%D1%82%D0%B0%D0%BA%D0%BE%D0%B5-interning-%D0%B8-%D0%BA%D0%B0%D0%BA-%D0%B8%D0%BC-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F)  
 
+## Конструкции
+### Литералы  
+[Литералы в Java](https://javarush.ru/groups/posts/literaly-v-java)  
 ## Ключевые слова
 ### instanceOf
 ### this
