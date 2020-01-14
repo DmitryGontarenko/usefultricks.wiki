@@ -489,7 +489,7 @@ Java Collections Framework - иерархия интерфейсов и их р�
 [Коллекции в Java](http://www.quizful.net/post/Java-Collections)  
 
 # Класс Object
-## Сравнение с помощью equals  
+## equals  
 **Попробуем сравнить два объекта с помощью оператора** `==`:  
 ```java
         Car car1 = new Car();
@@ -583,6 +583,11 @@ System.out.println(car1.equals(car2)); // true
 
 ## hashCode
 
+
+https://stackoverflow.com/questions/2265503/why-do-i-need-to-override-the-equals-and-hashcode-methods-in-java
+https://habr.com/ru/post/168195/
+Эффективный Java
+SmartMe
 
 ## Конструкции
 ### Литералы  
