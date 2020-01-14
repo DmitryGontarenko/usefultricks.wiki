@@ -588,6 +588,7 @@ https://stackoverflow.com/questions/2265503/why-do-i-need-to-override-the-equals
 https://habr.com/ru/post/168195/
 Эффективный Java
 SmartMe
+Конспект
 
 ## Конструкции
 ### Литералы  
