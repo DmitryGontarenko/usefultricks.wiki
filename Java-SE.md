@@ -639,10 +639,11 @@ SmartMe
 Сортировка прошла успешна, тот же результат будет и с числами.  
 Но что если класс будет содержать несколько объектов , как Java поймет, по какому из них проводить сортировку? Например, класс Employees содержит 3 поля - имя, возраст и зарплата сотрудника:  
 ```java
-        List<Employees> employeesList = new ArrayList<>();
-        Employees employees1 = new Employees("John", 28, 5000);
-        Employees employees2 = new Employees("Daniel", 30, 7500);
-        Employees employees3 = new Employees("Kate", 24, 8000);
+        List<Employees> employeesList = new ArrayList<Employees>() {{
+            add(new Employees("John", 28,9000));
+            add(new Employees("Daniel", 30, 7500));
+            add(new Employees("Kate", 24, 8000));
+        }};
 ```
 Мы сами должны указать Java метод сортировки, для этого воспользуемся специальным инструментом - интерфейсом `Comparable`.  
 Для того что бы объекты нашего класса `Employees` можно было сравнивать между собой, класс должен реализовать один единственный метод из этого интерфейса - `compareTo()`:  
@@ -669,6 +670,26 @@ public class Employees implements Comparable<Employees> {
 }
 ```
 _Интерфейс `Comparable<Employees>` типизированный и требует конкретного класса, с которым он будет связан, в данном случае это `Employees`. Можно убрать типизацию, тогда интерфейс по умолчанию  реализует метод `compareTo()` с аргументом типа `Object`, что сделает невозможным правильную работу сортировки._  
+
+Внутри метода `compareTo()` мы реализуем логику сравнения, в данном случае - будет сортировка по зарплате сотрудников.  
+Важно отметить, что метод `compareTo` возвращает значение `int` и результатом сравнения может быть 3 варианта:  
++ a < b, возвращается значение < 0
++ a > b, значение > 0
++ a == b, возвращается 0  
+
+Именно по такой логике мы и реализуем метод `compareTo()` - берется один объект (this), зарплата сотрудника и отнимается от зарплаты другого сотрудника (другого объекта), и в зависимости от результат - вернет <, > или =, и так с каждым объектом.  
+После того как мы реализовали интерфейс `Comparable`, попробуем произвести сортировку:  
+```java
+        List<Employees> employeesList = new ArrayList<Employees>() {{
+            add(new Employees("John", 28,9000));
+            add(new Employees("Daniel", 30, 7500));
+            add(new Employees("Kate", 24, 8000));
+        }};
+
+        System.out.println("Before: " + employeesList); // Before: [{John, 28, 9000}, {Daniel, 30, 7500}, {Kate, 24, 8000}]
+        Collections.sort(employeesList);
+        System.out.println("After: " + employeesList); // After: [{Daniel, 30, 7500}, {Kate, 24, 8000}, {John, 28, 9000}]
+```
 
 ## Конструкции
 ### Литералы  
