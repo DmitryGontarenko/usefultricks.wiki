@@ -1,3 +1,5 @@
+[Comparable and Comparator](#Comparable-and-Comparator)
+
 # Java SE
 ## JVM, JRE, JDK
 **JVM** (Java Virtual Machine) - основная часть исполняющей системы Java, это виртуальная машина, которая исполняет байт-код Java, предварительно созданный из исходного кода Java-программы компилятором Java (javac). JVM может также использоваться для выполнения программ, написанных на других языках программирования.  
@@ -620,6 +622,53 @@ https://stackoverflow.com/questions/2265503/why-do-i-need-to-override-the-equals
 https://javarush.ru/groups/posts/2179-metodih-equals--hashcode-praktika-ispoljhzovanija  
 SmartMe  
 Конспект  
+
+# Comparable and Comparator
+`Comparable` и `Comparator` - интерфейсы, которые предназначены для сортировки коллекций.  
+Например, надо отсортировать коллекцию, состоящую из имен сотрудников:  
+```java
+        List<String> employeesName = new ArrayList<String>() {{
+           add("John");
+           add("Daniel");
+           add("Kate");
+        }};
+
+        Collections.sort(employeesName);
+        System.out.println(employeesName); // [Daniel, John, Kate]
+```
+Сортировка прошла успешна, тот же результат будет и с числами.  
+Но что если класс будет содержать несколько объектов , как Java поймет, по какому из них проводить сортировку? Например, класс Employees содержит 3 поля - имя, возраст и зарплата сотрудника:  
+```java
+        List<Employees> employeesList = new ArrayList<>();
+        Employees employees1 = new Employees("John", 28, 5000);
+        Employees employees2 = new Employees("Daniel", 30, 7500);
+        Employees employees3 = new Employees("Kate", 24, 8000);
+```
+Мы сами должны указать Java метод сортировки, для этого воспользуемся специальным инструментом - интерфейсом `Comparable`.  
+Для того что бы объекты нашего класса `Employees` можно было сравнивать между собой, класс должен реализовать один единственный метод из этого интерфейса - `compareTo()`:  
+```java
+public class Employees implements Comparable<Employees> {
+    private String name;
+    private int age;
+    private int salary;
+
+    public Employees() {}
+
+    public Employees(String name, int age, int salary) {
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+    }
+
+    @Override
+    public int compareTo(Employees employees) {
+        return (this.getSalary() - employees.getSalary());
+    }
+
+   // getters, setters, toString
+}
+```
+_Интерфейс `Comparable<Employees>` типизированный и требует конкретного класса, с которым он будет связан, в данном случае это `Employees`. Можно убрать типизацию, тогда интерфейс по умолчанию  реализует метод `compareTo()` с аргументом типа `Object`, что сделает невозможным правильную работу сортировки._  
 
 ## Конструкции
 ### Литералы  
