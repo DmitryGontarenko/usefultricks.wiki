@@ -686,10 +686,15 @@ _Интерфейс `Comparable<Employees>` типизированный и тр
             add(new Employees("Kate", 24, 8000));
         }};
 
-        System.out.println("Before: " + employeesList); // Before: [{John, 28, 9000}, {Daniel, 30, 7500}, {Kate, 24, 8000}]
+        System.out.println("Before: " + employeesList); 
         Collections.sort(employeesList);
-        System.out.println("After: " + employeesList); // After: [{Daniel, 30, 7500}, {Kate, 24, 8000}, {John, 28, 9000}]
+        System.out.println("After: " + employeesList); 
+
+// Output: 
+// Before: [{John, 28, 9000}, {Daniel, 30, 7500}, {Kate, 24, 8000}]
+// After: [{Daniel, 30, 7500}, {Kate, 24, 8000}, {John, 28, 9000}]
 ```
+Как видно из примера, сортировка сотрудников по зарплате успешно выполнена.  
 
 ## Конструкции
 ### Литералы  
