@@ -745,6 +745,9 @@ public class EmployeesAgeComparator implements Comparator<Employees> {
 `Comparable` используется для естественной сортировки, которая будет использоваться в большестве случаев.  
 `Comparator` добавляет гибкости и позволяет создать свои собственные методы сортировки, при этом не меняя уже существующий код.  
 
+Источники:  
+[JavaRush: Comparator в Java](https://javarush.ru/groups/posts/2262-comparator-v-java)
+
 ## Конструкции
 ### Литералы  
 [Литералы в Java](https://javarush.ru/groups/posts/literaly-v-java)  
