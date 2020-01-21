@@ -725,8 +725,8 @@ public class EmployeesAgeComparator implements Comparator<Employees> {
         System.out.println("After: " + employeesList);
 
 // Output: 
-// Before : [{John, 28, 5000}, {July, 30, 7500}, {Steven, 24, 8000}]
-// After: [{Steven, 24, 8000}, {John, 28, 5000}, {July, 30, 7500}]
+// Before : [{John, 28, 9000}, {Daniel, 30, 7500}, {Kate, 24, 8000}]
+// After: [{Kate, 24, 8000}, {John, 28, 9000}, {Daniel, 30, 7500}]
 ```
 Метод `sort()`, получив на качестве второго аргумента компаратор, не будет использовать ествественную сортировку, вместо этого он применит алгоритм сортировки из переданного ему компаратора.   
 
