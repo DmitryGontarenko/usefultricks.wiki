@@ -745,6 +745,29 @@ public class EmployeesAgeComparator implements Comparator<Employees> {
 `Comparable` используется для естественной сортировки, которая будет использоваться в большестве случаев.  
 `Comparator` добавляет гибкости и позволяет создать свои собственные методы сортировки, при этом не меняя уже существующий код.  
 
+### Comparator в Java 8
+Java 8 добавила ряд изменений, которые повлияли на работу с сортировкой:  
+во-первых, добавился метод `List.sort(comparator)`, который позволяет передавать компаратор "напрямую" коллекции, например:  
+```java
+        // Java 1.2
+        EmployeesAgeComparator employeesAgeComparator = new EmployeesAgeComparator();
+        Collections.sort(employeesList, employeesAgeComparator);
+
+        // Java 8
+        employeesList.sort(employeesAgeComparator);
+```
+во-вторых, добавился более которткий синтаксис с помощью лямбда-выражений - теперь не придется создавтать анонимные классы:  
+```java
+        employeesList.sort((Employees emp1, Employees emp2) -> {
+            return emp1.getAge() - emp2.getAge();
+        });
+```
+Для однострочных методов можно опустить скобки `{}` и ключевое слово `return`. Компилятору так же известны типы параметров, поэтому их тоже можно опустить, результат:  
+```java
+        employeesList.sort((emp1, emp2) -> emp1.getAge() - emp2.getAge());
+```
+
+
 Источники:  
 [JavaRush: Comparator в Java](https://javarush.ru/groups/posts/2262-comparator-v-java)
 
