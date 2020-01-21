@@ -756,7 +756,7 @@ Java 8 добавила ряд изменений, которые повлиял
         // Java 8
         employeesList.sort(employeesAgeComparator);
 ```
-во-вторых, добавился более которткий синтаксис с помощью лямбда-выражений - теперь не придется создавтать анонимные классы:  
+во-вторых, добавился более которткий синтаксис с помощью лямбда-выражений - теперь не придется создавать анонимные классы:  
 ```java
         employeesList.sort((Employees emp1, Employees emp2) -> {
             return emp1.getAge() - emp2.getAge();
@@ -766,10 +766,19 @@ Java 8 добавила ряд изменений, которые повлиял
 ```java
         employeesList.sort((emp1, emp2) -> emp1.getAge() - emp2.getAge());
 ```
-
+В третьих - появилась статическая функция `Comparator.comparing()`, которая в качестве параметра принимает ключ сортировки (объект, по которму будет произведена сортировка) и возвращает объект `Comparator<>` того типа, который содержит ключ сортировки, т.е. в нашем случае `Comparator<Employees>`:  
+```java
+        employeesList.sort(Comparator.comparing(employees -> employees.getAge()));
+```
+В четвертых - ссылки на метод. С помощью ключевого слово `::` можно передать ссылку на метод:  
+```java
+        employeesList.sort(Comparator.comparing(Employees::getAge));
+```
+Результаты данных примеры аналогичны друг-другу и предыдущим.  
 
 Источники:  
-[JavaRush: Comparator в Java](https://javarush.ru/groups/posts/2262-comparator-v-java)
+[JavaRush: Comparator в Java](https://javarush.ru/groups/posts/2262-comparator-v-java)  
+[Habr: Новое в Java 8](https://habr.com/ru/post/216431/)  
 
 ## Конструкции
 ### Литералы  
