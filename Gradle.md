@@ -8,4 +8,6 @@
 [Gradle: Userguide](https://docs.gradle.org/current/userguide/getting_started.html)  
 [YouTube: Евгений Борисов — Power of Gradle](https://www.youtube.com/watch?v=NZJTYPLb0iE)  
 
-https://golos.io/@brainburns-dev/zachem-nuzhny-sistemy-sborki-java-prilozhenii
+https://golos.io/@brainburns-dev/zachem-nuzhny-sistemy-sborki-java-prilozhenii  
+https://docs.gradle.org/current/userguide/java_plugin.html#N12255  
+![gradle grath](https://docs.gradle.org/current/userguide/img/javaPluginTasks.png)
