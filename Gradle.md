@@ -7,3 +7,5 @@
 [Spring-projects: Сборка Java-проекта с использованием Gradle](https://spring-projects.ru/guides/gradle/)  
 [Gradle: Userguide](https://docs.gradle.org/current/userguide/getting_started.html)  
 [YouTube: Евгений Борисов — Power of Gradle](https://www.youtube.com/watch?v=NZJTYPLb0iE)  
+
+https://golos.io/@brainburns-dev/zachem-nuzhny-sistemy-sborki-java-prilozhenii
