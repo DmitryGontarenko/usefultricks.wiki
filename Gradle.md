@@ -5,4 +5,4 @@
 [Habr: Многомодульный Java-проект с Gradle. Шаг за шагом](https://habr.com/ru/post/225189/)  
 [Spring-projects: Сборка Java-проекта с использованием Gradle](https://spring-projects.ru/guides/gradle/)  
 [Gradle: Userguide](https://docs.gradle.org/current/userguide/getting_started.html)  
-[Евгений Борисов — Power of Gradle](https://www.youtube.com/watch?v=NZJTYPLb0iE)  
+[YouTube: Евгений Борисов — Power of Gradle](https://www.youtube.com/watch?v=NZJTYPLb0iE)  
