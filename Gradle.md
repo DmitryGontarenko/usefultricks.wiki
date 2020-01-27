@@ -1,6 +1,7 @@
 Источники:  
 [JavaRash: Краткое знакомство с Gradle](https://javarush.ru/groups/posts/2126-kratkoe-znakomstvo-s-gradle)  
 [Habr: Gradle: Better Way To Build](https://habr.com/en/post/107085/)  
+оставить в закладках
 [Habr: Gradle: Tasks Are Code](https://habr.com/en/post/107558/)  
 [Habr: Многомодульный Java-проект с Gradle. Шаг за шагом](https://habr.com/ru/post/225189/)  
 враппер, развернутый синтаксис зависимостей, разбиение конфигурации на модули (setting.gradle)  
