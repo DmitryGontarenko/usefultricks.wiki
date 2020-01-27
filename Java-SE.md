@@ -796,6 +796,15 @@ Java 8 добавила ряд изменений, которые повлиял
 [JavaRush: Comparator в Java](https://javarush.ru/groups/posts/2262-comparator-v-java)  
 [Habr: Новое в Java 8](https://habr.com/ru/post/216431/)  
 
+## Nested classes
+Java позволяет создавать одни классы внутри других. Такие классы называются вложенными.  
+
+Вложенные классы (**Nested**) делятся на две основных категории:   
++ статические (**Static nested classes**);
++ нестатические (**Non-static nested**) или как их еще называют - внутренние классы (**Inner classes**);  
+  + локальные (**Method-local inner class**)  
+  + анонимные (**Anonymous inner class**)
+
 ## Конструкции
 ### Литералы  
 [Литералы в Java](https://javarush.ru/groups/posts/literaly-v-java)  
