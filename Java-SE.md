@@ -803,7 +803,10 @@ Java позволяет создавать одни классы внутри д
 + статические (**Static nested classes**);
 + нестатические (**Non-static nested**) или как их еще называют - внутренние классы (**Inner classes**);  
   + локальные (**Method-local inner class**)  
-  + анонимные (**Anonymous inner class**)
+  + анонимные (**Anonymous inner class**)  
+https://juja.com.ua/java/inner-and-nested-classes/#_Ref472190742  
+https://javarush.ru/groups/posts/2181-vlozhennihe-vnutrennie-klassih  
+https://stackoverflow.com/questions/70324/java-inner-class-and-static-nested-class  
 
 ## Конструкции
 ### Литералы  
