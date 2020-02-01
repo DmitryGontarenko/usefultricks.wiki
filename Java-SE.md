@@ -78,6 +78,7 @@ https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5.2
 https://medium.com/platform-engineer/understanding-java-memory-model-1d0863f6d973  
 https://stackoverflow.com/questions/2129044/java-heap-terminology-young-old-and-permanent-generations  
 gc:  
+https://youtu.be/iGRfyhE02lA?t=543  
 http://alexandr.logdown.com/posts/22570  
 https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html  
 ~https://www.ibm.com/developerworks/ru/library/j-jtp10283/  
