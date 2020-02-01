@@ -33,6 +33,7 @@ HotSpot - это реализация виртальной Java машины (JV
 ### Heap  
 Эта область памяти используется для хранения объектов и классов. Новые объекты всегда создаются в куче, (а ссылки на них хранятся в стеке?). Такие объекты имеют глобальный доступ и могут быть получены в любом месте программы.  
 Область памяти Heap разбита на несколько более мелких частей - young gen (eden + survive), old (tenured) generation и permanent generation.  
+![Heap Structure](https://user-images.githubusercontent.com/44118088/73598596-7372f980-454b-11ea-99eb-e4f56ae41d1c.jpg)  
 Особенности heap:  
 + При переполнении этой области памяти Java выбросит исключение `java.lang.OutOfMemoryError`;  
 + Доступ медленнее, чем к стеку;  
@@ -70,9 +71,8 @@ ConcMarkSweepGC (совместный)
 Источники:  
 https://habr.com/en/post/269621/  
 memory:  
-https://habr.com/ru/post/84165/  
-https://topjava.ru/blog/stack-and-heap-in-java  
-https://jsehelper.blogspot.com/2016/01/java-core-1.html (посмотреть)  
+[Habr: JVM изнутри – организация памяти внутри процесса Java](https://habr.com/ru/post/84165/)  
+[Стек и куча в Java](https://topjava.ru/blog/stack-and-heap-in-java)  
 https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5.2  
 
 https://medium.com/platform-engineer/understanding-java-memory-model-1d0863f6d973  
