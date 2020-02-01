@@ -72,8 +72,7 @@ ConcMarkSweepGC (совместный)
 https://habr.com/en/post/269621/  
 memory:  
 [Habr: JVM изнутри – организация памяти внутри процесса Java](https://habr.com/ru/post/84165/)  
-[Стек и куча в Java](https://topjava.ru/blog/stack-and-heap-in-java)  
-https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5.2  
+[Topjava: Стек и куча в Java](https://topjava.ru/blog/stack-and-heap-in-java)  
 
 https://medium.com/platform-engineer/understanding-java-memory-model-1d0863f6d973  
 https://stackoverflow.com/questions/2129044/java-heap-terminology-young-old-and-permanent-generations  
