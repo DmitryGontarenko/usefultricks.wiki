@@ -74,6 +74,7 @@ ConcMarkSweepGC (совместный)
 
 
 Источники:  
+https://habr.com/ru/post/169869/  
 https://habr.com/en/post/269621/  
 memory:  
 [Habr: JVM изнутри – организация памяти внутри процесса Java](https://habr.com/ru/post/84165/)  
