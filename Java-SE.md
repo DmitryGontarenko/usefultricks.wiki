@@ -88,6 +88,8 @@ https://youtu.be/iGRfyhE02lA?t=543
 ~https://www.ibm.com/developerworks/ru/library/j-jtp10283/  
 ~https://www.ibm.com/developerworks/ru/library/j-jtp11253/index.html  
 
+https://www.youtube.com/watch?v=UnaNQgzw4zY  
+
 ## Access modifiers  
 **public** – публичный класс или член класса.  
 **private** – закрытый класс или член класса, доступен только для своего класса.  
