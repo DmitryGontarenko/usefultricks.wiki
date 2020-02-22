@@ -1,3 +1,7 @@
+# Установка
+_Установка Docker и работа с ним проводилась в ОС - Ubuntu Mate 18.04.4 x64_  
+_ОС была установлена с помощью средств виртуализации - VMware Workstation 12 Pro (12.5.9 build-7535481)_  
+
 **Установка docker:**
 1. `sudo apt-get update`
 2. `sudo apt-get install \
