@@ -18,7 +18,7 @@
 2. `sudo chmod +x /usr/local/bin/docker-compose`
 3. Проверяем - `docker-compose -v`  
 
-Пробуем создать запустить контейнер - `sudo docker run hello-world`  
+Пробуем запустить контейнер - `sudo docker run hello-world`  
 
 **Добавим нашего пользователя в группу docker (что бы каждый раз не писать `sudo`):**  
 1. `sudo usermod -aG docker <username>`
@@ -38,7 +38,7 @@
 | Описание | Команда  |
 | ------- | ------- |
 | Посмотреть список существующих образов | docker images | 
-| Удалить образ с локальной машины | docker rmi <IMAGE ID> |  
+| Удалить образ с локальной машины | docker rmi [IMAGE ID] |  
 
 
 **Контейнеры:**  
@@ -46,11 +46,11 @@
 | ------- | ------- |
 | Просмотреть ВСЕ контейнеры | docker ps -a | 
 | Просмотреть все запущенные контейнеры | docker ps | 
-| Просмотр детальной информации о контейнере | docker inspect <NAME> | 
-| Перезапустить запущенный контейнер | docker start <NAME> | 
-| Остановить запущенный контейнер | docker stop <NAME> | 
-| Удалить контейнер | docker rm <NAME> | 
+| Просмотр детальной информации о контейнере | docker inspect [NAME] | 
+| Перезапустить запущенный контейнер | docker start [NAME] | 
+| Остановить запущенный контейнер | docker stop [NAME] | 
+| Удалить контейнер | docker rm [NAME] | 
 | Удалить ВСЕ контейнеры | run docker rm $(docker ps -aq) | 
 | Удалить все остановленные контейнеры | docker rm -v $(docker ps -aq -f status=exited) | 
 | Вывести ID остановленных контейнеров | docker ps -aq -f status=exited | 
-| Просмотреть изменения в контейнере | docker diff <NAME> | 
+| Просмотреть изменения в контейнере | docker diff [NAME] | 
