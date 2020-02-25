@@ -57,4 +57,67 @@ _ОС была установлена с помощью средств вирт�
 | Удалить ВСЕ контейнеры | run docker rm $(docker ps -aq) | 
 | Удалить все остановленные контейнеры | docker rm -v $(docker ps -aq -f status=exited) | 
 | Вывести ID остановленных контейнеров | docker ps -aq -f status=exited | 
-| Просмотреть изменения в контейнере | docker diff [NAME] | 
+| Просмотреть изменения в контейнере | docker diff [NAME] |  
+
+# Примеры
+## Command Line Application
+Попробуем собрать собственный образ на основе простой программы.  
+Структура каталогов:  
+```
+helloapp
+  /src/main/java/HelloApplication.java
+  Dockerfile
+```
+Для начала создадим класс, в котором будет выводиться сообщение **"Hello!"** на консоль:  
+```java
+package main.java;
+
+public class HelloApplication {
+    public static void main(String[] args) {
+        System.out.println("Hello!");
+    }
+}
+```
+Теперь создадим **Dockerfile**, что бы "проинструктировать" докер о том, что мы хотим сделать:
+```dockerfile
+FROM java:8
+
+RUN mkdir -p /usr/src/app/
+WORKDIR /usr/src/app/
+COPY . /usr/src/app/
+
+RUN javac HelloApplication.java
+CMD ["java","HelloApplication"]
+```
+Пройдемся по каждому шагу данного скрипта:  
+FROM - указываем базовый образ сборки;  
+RUN - создаем папку (в контейнере!), _тег `-p` позволяет создать все дерево каталогов целиком_;  
+WORKDIR - переходим для работы в указанный каталог;  
+COPY - копируем с хост машины в контейнер (синтаксис: from to), _точка `.` указывает на текущую директорию_;  
+Еще раз RUN - комплируем наш класс для возможности дальнейшего запуска;  
+CMD - указываем команду для запуска нашего класса.  
+
+Класс и скрипт созданы, теперь остается написать команду в консоли для создания самого образа - `docker build -t helloapp .`  
+С помощью флага `-t` устанавливаем имя образа (можно указывать только в нижнем регистре, по умолчанию \<none\>), сборку образа проводим с текущего каталога.   
+
+После успешного создания образа выполним команду `docker images`, что бы посмотреть список всех образов:  
+```
+REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
+helloapp             latest              a59ecff4511a        2 days ago          643MB
+java                 8                   d23bdf5b1b1b        3 years ago         643MB
+``` 
+Запустим наш контейнер с помощью команды `docker run helloapp` и если все было сделано верно, то на консоли мы увидим сообщение:  
+```
+Hello!
+```
+После этого контейнер закончит свою работу.  
+
+## Rest Application
+Теперь создадим небольшое рест-приложени с помощью Maven, которое сможет обрабатывать HTTP GET-запросы.  
+Создаем Dockerfile:  
+```dockerfile
+FROM java:8
+ADD target/docker-spring-boot.jar docker-spring-boot.jar
+EXPOSE 8085
+ENTRYPOINT ["java", "-jar", "docker-spring-boot.jar"]
+```
