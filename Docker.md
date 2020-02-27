@@ -60,7 +60,7 @@ _ОС была установлена с помощью средств вирт�
 | Просмотреть изменения в контейнере | docker diff [NAME] |  
 
 # Примеры
-## Command Line Application
+## Command Line Application (перепроверить)
 Попробуем собрать собственный образ на основе простой программы.  
 
 Для начала создадим класс, в котором будет выводиться сообщение **"Hello!"** на консоль:  
@@ -170,4 +170,5 @@ ADD latest.tar.gz /var/www/wordpress/
 # Источники
 1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
 2. [Docker совет №20: Используйте WORKDIR](https://ealebed.github.io/posts/2018/docker-%D1%81%D0%BE%D0%B2%D0%B5%D1%82-20-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5-workdir/)  
-3. [edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)
+3. [edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
+4. [Stackoverflow: What is the point of WORKDIR on Dockerfile?](https://stackoverflow.com/questions/51066146/what-is-the-point-of-workdir-on-dockerfile/52964306)
