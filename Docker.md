@@ -114,6 +114,7 @@ ENTRYPOINT ["java", "-jar", "docker-spring-boot.jar"]
 ```
 
 # Команды Dockerfile
+### FROM
 `FROM` - задает базовый образ  
 ### WORKDIR
 `WORKDIR` - позволяет указать рабочую директорию, после чего инструкции RUN, CMD, ADD, COPY, или ENTRYPOINT будут выполняться в контексте этого каталога. Можно сказать, что эта инструкция выполняет `mkdir` и `cd` неявно.  
