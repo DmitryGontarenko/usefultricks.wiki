@@ -60,13 +60,11 @@ _ОС была установлена с помощью средств вирт�
 | Просмотреть изменения в контейнере | docker diff [NAME] |  
 
 # Примеры
-## Command Line Application (перепроверить)
+## Command Line Application
 Попробуем собрать собственный образ на основе простой программы.  
 
-Для начала создадим класс, в котором будет выводиться сообщение **"Hello!"** на консоль:  
+Для начала создадим файл `HelloApplication.java`, в котором будет выводиться сообщение **"Hello!"** на консоль:  
 ```java
-package main.java;
-
 public class HelloApplication {
     public static void main(String[] args) {
         System.out.println("Hello!");
@@ -77,18 +75,16 @@ public class HelloApplication {
 ```dockerfile
 FROM java:8
 
-RUN mkdir -p /usr/src/app/
 WORKDIR /usr/src/app/
-COPY . /usr/src/app/
+COPY . .
 
 RUN javac HelloApplication.java
 CMD ["java","HelloApplication"]
 ```
 Пройдемся по каждому шагу данного скрипта:  
 FROM - указываем базовый образ сборки;  
-RUN - создаем папку (в контейнере?), _тег `-p` позволяет создать все дерево каталогов целиком_;  
-WORKDIR - переходим для работы в указанный каталог;  
-COPY - копируем с хост машины (в контейнер?) (синтаксис: from to), _точка `.` указывает на текущую директорию_;  
+WORKDIR - указываем рабочий каталог;  
+COPY - копируем файл с хост машины в рабочий каталог. _Точка `.` указывает на текущую директорию_;  
 Еще раз RUN - комплируем наш класс для возможности дальнейшего запуска;  
 CMD - указываем команду для запуска нашего класса.  
 
@@ -125,17 +121,19 @@ ENTRYPOINT ["java", "-jar", "docker-spring-boot.jar"]
 Пример Dockerfile без WORKDIR:  
 ```dockerfile
 ...
-RUN mkdir /app
-COPY . /app
-RUN cd app && do-something
+RUN mkdir -p /usr/src/app/
+COPY . /usr/src/app/
+RUN cd /usr/src/app/ && do-something
 ```
+_Тег `-p` позволяет создать все дерево каталогов целиком_.  
+
 Теперь используем WORKDIR:
 ```dockerfile
-WORKDIR /app
+WORKDIR /usr/src/app/
 COPY . .
 RUN do-something
 ```
-Ключевым моментом здесь является указание инструкции `WORKDIR /app` - все следующие шаги будут выполняться в каталоге /app.  
+Ключевым моментом здесь является указание инструкции `WORKDIR /usr/src/app/` - все следующие шаги будут выполняться в каталоге /usr/src/app/.  
 
 WORKDIR в Dockerfile может использоваться несколько раз. Если указан относительный путь, он будет относительно пути предыдущей инструкции WORKDIR, например:
 ```dockerfile
