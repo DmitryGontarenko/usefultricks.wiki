@@ -206,14 +206,14 @@ CMD ["pwd"]
 С помощью инструкции `ENV` можно определить часовой пояс в контейнере, например - `ENV TZ=Europe/Moscow`.  
 
 ### VOLUME
-`VOLUME <local_path>:<container_path>` - позволяет указать директорию, которую (контейнер?) будет использовать для постоянного хранилища  
+`VOLUME <local_path>:<container_path>` - позволяет указать директорию, которую контейнер будет использовать для постоянного хранилища  
 Например, создадим папку `val` на рабочем столе и поместим туда какие нибудь файлы.  
 Далее запустим контейнер с образом ubuntu и зайдем в его терминал:  
 `docker run -it --rm -v /home/dmitrii/Desktop/val:/home/dmitrii/new_Desktop ubuntu`  
 В терминале выполним:  
 `cd /home/dmitrii/new_Desktop && ls`  
 Теперь мы должны увидеть все содержимое нашей папки из хост машины в контейнере.  
-Любые операции с содержимым хост-папки `val` будут отражаться в контейнере.  
+Любые операции с содержимым хост-папки `val` будут отражены в контейнере.  
 
 # Источники
 1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
