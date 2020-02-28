@@ -213,9 +213,9 @@ CMD ["pwd"]
 Далее запустим контейнер с образом ubuntu и зайдем в его терминал:  
 `docker run -it --rm -v /home/dmitrii/Desktop/val:/home/dmitrii/new_Desktop ubuntu`  
 В терминале выполним:  
-`cd /home/dmitrii/new_Desktop && ls`  
-Теперь мы должны увидеть все содержимое нашей папки из хост машины в контейнере.  
-Любые операции с содержимым хост-папки `val` будут отображаться в контейнере.  
+`cd /home/dmitrii/new_Desktop && touch another_file && ls`  
+Это позволит нам увидеть все содержимое папки и плюс только что созданный файл.  
+Любые операции с содержимым папки `val` будут отображаться в контейнере и на хост-машине.  
 
 # Источники
 1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
