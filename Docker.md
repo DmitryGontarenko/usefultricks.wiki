@@ -51,8 +51,8 @@ _ОС была установлена с помощью средств вирт�
 | Просмотреть ВСЕ контейнеры | docker ps -a | 
 | Просмотреть все запущенные контейнеры | docker ps | 
 | Просмотр детальной информации о контейнере | docker inspect [NAME] | 
-| Перезапустить контейнер | docker start [NAME] | 
-| Остановить запущенный контейнер | docker stop [NAME] | 
+| Перезапустить контейнер | docker start [CONTAINER ID] | 
+| Остановить запущенный контейнер | docker stop [CONTAINER ID] | 
 | Удалить контейнер | docker rm [NAME] | 
 | Удалить ВСЕ контейнеры | run docker rm $(docker ps -aq) | 
 | Удалить все остановленные контейнеры | docker rm -v $(docker ps -aq -f status=exited) | 
