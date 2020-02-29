@@ -201,14 +201,30 @@ RUN ["mkdir", "/dir"]
 В файле может присутствовать лишь одна инструкция CMD, если инструкций несколько, будет использована только последняя.  
 Инструкция CMD может быть использована в exec и shell-форме.  
  
+### ENTRYPOINT
 `ENTRYPOINT` - описывает команду с аргументами, которую нужно выполнить когда контейнер будет запущен.  
 Она схожа с CMD, но аргументы, заданные в ENTRYPOINT, не перезаписываются в случае запуска контейнера с аргументами командной строки. Вместо этого, передаваемый аргумент запишется в конец списка аргументов ENTRYPOINT.  
 Инструкция ENTRYPOINT может быть использована в exec и shell-форме.  
+С помощью связки ENTRUPOINT и CMD можно установить параметры по умолчанию, а затем использовать CMD для установки дополнительных параметров, которые могут быть перезаписаны, например:  
+```dockerfile
+FROM ubuntu
+ENTRYPOINT ["echo", "Hello"]
+CMD ["world"]
+```
+Создадим образ `hello` и запустим контейнер - `docker run --rm hello`  
+В консоли получим сообщение `Hello world`  
+Теперь запустим контейнер с параметрами - `docker run --rm hello John Wick`  
+В консоли получим сообщение `Hello John Wick`  
 
 ### RUN, CMD and ENTRYPOINT
 Все эти инструкции могут быть использованы в exec, либо в shell-форме.  
-Exec-форма использует синтаксис, напоминающий JSON-формат: `CMD ["java", "-jar", "Application.java"]`  
-Sell-форма это привычная консольная команда `CMD java -jar Application.java`  
+Exec-форма использует синтаксис, напоминающий JSON-формат: `<instruction> <command>`, например `CMD ["java", "-jar", "Application.java"]`  
+Sell-форма это привычная консольная команда `<instruction> ["executable", "param1", "param2"]`, например CMD java -jar Application.java`  
+
+Использование:  
+RUN используется для создания и фиксирования нового слоя в образе.  
+При сборке исполняемого Docker-образа предпочтительней использовать инструкцию ENTRYPOINT.  
+CMD можно использовать дополнительно, если нужно предоставить дополнительные аргументы, которые могут быть перезаписаны из командной строки.  
 
 ### ENV
 `ENV` - позволяет задавать переменные в Dockerfile.  
@@ -279,3 +295,5 @@ VOLUME /src/fold
 VOLUME:  
 [Habr: Изучаем Docker, часть 6: работа с данными](https://habr.com/ru/company/ruvds/blog/441574/)  
 [Docker Docs: Use volumes](https://docs.docker.com/storage/volumes/#use-a-read-only-volume)  
+
+[goinbigdata: Docker RUN vs CMD vs ENTRYPOINT](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)  
