@@ -297,3 +297,4 @@ VOLUME:
 [Docker Docs: Use volumes](https://docs.docker.com/storage/volumes/#use-a-read-only-volume)  
 
 [goinbigdata: Docker RUN vs CMD vs ENTRYPOINT](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)  
+[Stack: Difference between CMD and ENTRYPOINT](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)  
