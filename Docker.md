@@ -53,6 +53,7 @@ _ОС была установлена с помощью средств вирт�
 | Переименовать контейнер | docker rename \<old_name\> \<new_name\> | 
 | Просмотр детальной информации о контейнере | docker inspect [NAME] | 
 | Просмотр логов контейнера | docker inspect \<name\> | 
+| Просмотр изменений в контейнере | docker diff \<name\>| 
 | Перезапустить контейнер | docker start [NAME/CONTAINER ID] | 
 | Остановить запущенный контейнер | docker stop [NAME/CONTAINER ID] | 
 | Удалить контейнер | docker rm [NAME] | 
