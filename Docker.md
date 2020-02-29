@@ -210,14 +210,14 @@ CMD ["pwd"]
 Это поможет сохранить все созданные/измененные данные в результате работы даже после удаления контейнера. 
  
 Для работы с VOLUME существует несколько способов:  
-**Определить том в Dockerfile**  
+**Способ 1. Определить том в Dockerfile**  
 ```dockerfile
 VOLUME /src/fold
 ```
 В этом случае для каждого контейнера при запуске будет создан свой том, который по умолчанию расположен в `/var/lib/docker/volumes/<VOLUME NAME>/_data`  
 Просмотреть содержимое этой папки можно командой - `sudo ls /var/lib/docker/volumes/<VOLUME NAME>/_data`  
 
-**С помощью тега `-v` "примонтировать" папку к контейнеру**  
+**Способ 2. С помощью тега `-v` "примонтировать" папку к контейнеру**  
 Создадим папку `val` на рабочем столе и поместим туда какие-нибудь файлы.  
 Далее запустим контейнер с образом ubuntu и зайдем в его терминал:  
 `docker run -it --rm -v /home/dmitrii/Desktop/val:/home/dmitrii/new_Desktop ubuntu`  
@@ -226,12 +226,12 @@ VOLUME /src/fold
 Это позволит нам увидеть все содержимое папки и наш только что созданный файл.  
 Любые операции с содержимым папки `val` будут отображаться в контейнере и на хост-машине в реальном времени.  
 
-**Создать том**  
+**Способ 3. Создать том**  
 Создать том вручную с помощью команды - `docker volume create --name storage`  
 При создании контейнера указываем том - `docker run -it --mount source=storage,destination=/path/in/container --name mycont1 helloapp`  
 Находясь в контейнере, зайдем в папку с томом и создадим файл - `/path/in/container# touch somefile`  
 Теперь, если мы запустим новый контейнер и укажем ему в качестве тома уже наш существующий том - `--mount source=storage`, то он также будет иметь доступ ко всем ранее созданным файлам и папкам.  
-Флаг `--mount` более гибкий вариант `--value`, он может принимать различные параметры в качестве `key=value`.  
+Флаг `--mount` более гибкий вариант `--value`, он может принимать различные параметры, представленные в виде `key=value`.  
 
 **Команды для volume**  
 | Описание | Команда  |
@@ -257,3 +257,6 @@ VOLUME /src/fold
 3. [edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
 4. [Stackoverflow: What is the point of WORKDIR on Dockerfile?](https://stackoverflow.com/questions/51066146/what-is-the-point-of-workdir-on-dockerfile/52964306)  
 [Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
+VOLUME:  
+[Habr: Изучаем Docker, часть 6: работа с данными](https://habr.com/ru/company/ruvds/blog/441574/)  
+[Docker Docs: Use volumes](https://docs.docker.com/storage/volumes/#use-a-read-only-volume)  
