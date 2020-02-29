@@ -49,15 +49,15 @@ _ОС была установлена с помощью средств вирт�
 | Описание | Команда  |
 | ------- | ------- |
 | Просмотреть ВСЕ контейнеры | docker ps -a | 
-| Просмотреть все запущенные контейнеры | docker ps | 
+| Просмотреть все запущенные контейнеры | docker ps |  
+| Переименовать контейнер | docker rename \<old_name\> \<new_name\> | 
 | Просмотр детальной информации о контейнере | docker inspect [NAME] | 
+| Просмотр логов контейнера | docker inspect \<name\> | 
 | Перезапустить контейнер | docker start [NAME/CONTAINER ID] | 
 | Остановить запущенный контейнер | docker stop [NAME/CONTAINER ID] | 
 | Удалить контейнер | docker rm [NAME] | 
 | Удалить ВСЕ контейнеры | run docker rm $(docker ps -aq) | 
 | Удалить все остановленные контейнеры | docker rm -v $(docker ps -aq -f status=exited) | 
-| Вывести ID остановленных контейнеров | docker ps -aq -f status=exited | 
-| Просмотреть изменения в контейнере | docker diff [NAME] |  
 
 # Примеры
 ## Command Line Application
@@ -320,3 +320,5 @@ VOLUME:
 RUN, CMD, ENTRYPOINT:  
 [goinbigdata: Docker RUN vs CMD vs ENTRYPOINT](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)  
 [Stack: Difference between CMD and ENTRYPOINT](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)  
+
+[Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
