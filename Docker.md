@@ -214,7 +214,7 @@ CMD ["pwd"]
 ```dockerfile
 VOLUME /src/fold
 ```
-В этом случае для каждого контейнера будет создан свой том, который по умолчанию расположен в `/var/lib/docker/volumes/<VOLUME NAME>/_data`  
+В этом случае для каждого контейнера при запуске будет создан свой том, который по умолчанию расположен в `/var/lib/docker/volumes/<VOLUME NAME>/_data`  
 Просмотреть содержимое этой папки можно командой - `sudo ls /var/lib/docker/volumes/<VOLUME NAME>/_data`  
 
 **С помощью тега `-v` "примонтировать" папку к контейнеру**  
@@ -227,14 +227,29 @@ VOLUME /src/fold
 Любые операции с содержимым папки `val` будут отображаться в контейнере и на хост-машине в реальном времени.  
 
 **Создать том**  
-...
+Создать том вручную с помощью команды - `docker volume create --name storage`  
+При создании контейнера указываем том - `docker run -it --mount source=storage,destination=/path/in/container --name mycont1 helloapp`  
+Находясь в контейнере, зайдем в папку с томом и создадим файл - `/path/in/container# touch somefile`  
+Теперь, если мы запустим новый контейнер и укажем ему в качестве тома уже наш существующий том - `--mount source=storage`, то он также будет иметь доступ ко всем ранее созданным файлам и папкам.  
+Флаг `--mount` более гибкий вариант `--value`, он может принимать различные параметры в качестве `key=value`.  
 
 **Команды для volume**  
 | Описание | Команда  |
 | ------- | ------- |
 | Создать том | docker volume create --name \<volume name\> | 
 | Просмотреть все тома | docker volume ls |  
-| Просмотреть все тома | docker volume ls |  
+| Исследовать конкретный том | docker volume inspect \<volume name\> |  
+| Удалить том | docker volume rm \<volume name\> |  
+| Удалить все тома | docker volume rm $(docker volume ls -q) |  
+| Удалить не используемые тома | docker volume prune |  
+
+**Флаги для mount**  
+| Описание | Команда  |
+| ------- | ------- |
+| Тип монтирования | volume, bind, tmpfs | 
+| Указания тома | source/src=\<VOLUME NAME\> |  
+| Путь в контейнере, к которому будет монтироваться том | destination/dst/target=\</path/in/container\> |  
+| Монтирует том только для чтения | readonly  |  
 
 # Источники
 1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
