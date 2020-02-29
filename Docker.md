@@ -210,15 +210,14 @@ CMD ["pwd"]
 Это поможет сохранить все созданные/измененные данные в результате работы даже после удаления контейнера. 
  
 Для работы с VOLUME существует несколько способов:  
-**Определить том в Dockerfile:**  
+**Определить том в Dockerfile**  
 ```dockerfile
 VOLUME /src/fold
 ```
 В этом случае для каждого контейнера будет создан свой том, который по умолчанию расположен в `/var/lib/docker/volumes/<VOLUME NAME>/_data`  
 Просмотреть содержимое этой папки можно командой - `sudo ls /var/lib/docker/volumes/<VOLUME NAME>/_data`  
 
-**С помощью тега `-v` "примонтировать" папку к контейнеру**.  
-Пример:  
+**С помощью тега `-v` "примонтировать" папку к контейнеру**  
 Создадим папку `val` на рабочем столе и поместим туда какие-нибудь файлы.  
 Далее запустим контейнер с образом ubuntu и зайдем в его терминал:  
 `docker run -it --rm -v /home/dmitrii/Desktop/val:/home/dmitrii/new_Desktop ubuntu`  
@@ -226,6 +225,16 @@ VOLUME /src/fold
 `cd /home/dmitrii/new_Desktop && touch another_file && ls`  
 Это позволит нам увидеть все содержимое папки и наш только что созданный файл.  
 Любые операции с содержимым папки `val` будут отображаться в контейнере и на хост-машине в реальном времени.  
+
+**Создать том**  
+...
+
+**Команды для volume**  
+| Описание | Команда  |
+| ------- | ------- |
+| Создать том | docker volume create --name \<volume name\> | 
+| Просмотреть все тома | docker volume ls |  
+| Просмотреть все тома | docker volume ls |  
 
 # Источники
 1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
