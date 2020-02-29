@@ -287,6 +287,7 @@ VOLUME /src/fold
 | Монтирует том только для чтения | readonly  |  
 
 # Источники
+[Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
 1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
 2. [Docker совет №20: Используйте WORKDIR](https://ealebed.github.io/posts/2018/docker-%D1%81%D0%BE%D0%B2%D0%B5%D1%82-20-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5-workdir/)  
 3. [edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
@@ -295,6 +296,6 @@ VOLUME /src/fold
 VOLUME:  
 [Habr: Изучаем Docker, часть 6: работа с данными](https://habr.com/ru/company/ruvds/blog/441574/)  
 [Docker Docs: Use volumes](https://docs.docker.com/storage/volumes/#use-a-read-only-volume)  
-
+RUN, CMD, ENTRYPOINT:  
 [goinbigdata: Docker RUN vs CMD vs ENTRYPOINT](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)  
 [Stack: Difference between CMD and ENTRYPOINT](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)  
