@@ -329,3 +329,4 @@ RUN, CMD, ENTRYPOINT:
 [Stack: Difference between CMD and ENTRYPOINT](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)  
 
 [Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
+load, save, cp, commit - [InfoBoxCLoud: Используем Docker и не волнуемся о vendor-lock](https://infoboxcloud.ru/community/blog/infoboxcloud/149.html)  
