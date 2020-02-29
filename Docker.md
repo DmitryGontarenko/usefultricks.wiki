@@ -314,13 +314,14 @@ VOLUME /src/fold
 | Путь в контейнере, к которому будет монтироваться том | destination/dst/target=\</path/in/container\> |  
 | Монтирует том только для чтения | readonly  |  
 
-# Источники
+# Источники  
+[Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
 [Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
-1. [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
-2. [Docker совет №20: Используйте WORKDIR](https://ealebed.github.io/posts/2018/docker-%D1%81%D0%BE%D0%B2%D0%B5%D1%82-20-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5-workdir/)  
-3. [edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
-4. [Stackoverflow: What is the point of WORKDIR on Dockerfile?](https://stackoverflow.com/questions/51066146/what-is-the-point-of-workdir-on-dockerfile/52964306)  
-[Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
+[The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
+WORKDIR:  
+[Docker совет №20: Используйте WORKDIR](https://ealebed.github.io/posts/2018/docker-%D1%81%D0%BE%D0%B2%D0%B5%D1%82-20-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5-workdir/)  
+[edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
+[Stackoverflow: What is the point of WORKDIR on Dockerfile?](https://stackoverflow.com/questions/51066146/what-is-the-point-of-workdir-on-dockerfile/52964306)  
 VOLUME:  
 [Habr: Изучаем Docker, часть 6: работа с данными](https://habr.com/ru/company/ruvds/blog/441574/)  
 [Docker Docs: Use volumes](https://docs.docker.com/storage/volumes/#use-a-read-only-volume)  
