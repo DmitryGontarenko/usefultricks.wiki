@@ -315,6 +315,8 @@ VOLUME /src/fold
 | Путь в контейнере, к которому будет монтироваться том | destination/dst/target=\</path/in/container\> |  
 | Монтирует том только для чтения | readonly  |  
 
+# docker-compose
+
 # Источники  
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
 [Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
