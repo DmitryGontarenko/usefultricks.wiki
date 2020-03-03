@@ -363,6 +363,8 @@ services:
     # Позволяет задать путь к Dockerfile, который будет использован для создания образа
     # ВАЖНО! Сервис не может одновременно иметь ключи image и build
     build: ./src
+    # Можно задать имя контейнера по умолчанию
+    container_name: restweb
     # Аргументы restart определяет стратегию повторного запуска сервиси: no (никогда),
     # on-failure (после критической сбоя), always (всегда)
     restart: always
@@ -377,14 +379,57 @@ services:
       - data-volume:/var/lib/postgresql/data
     # Указывает, должен ли сервис перед запуском ждать запуска других сервисов
     depends_on:
-      - adminer
+      - some_service
+```
+
+# RESTful application + docker-compose example
+Рассмотрим использование docker-compose на примере простого веб-приложения.  
+1. Создадим веб-приложение, которое по адресу `http://localhost:8085/all` будет выводить список всех пользователей из таблицы базы данных.  
+Для создания используем Spring Web, JPA, PostgreSQL и упакуем все в `.jar` архив с помощью сборщика Maven.  
+_В рамках данного примера код приложения показан не будет._  
+2. После написания приложения, необходимо создать Dockerfile:  
+```dockerfile
+FROM openjdk:8-jdk-alpine
+COPY target/docker-spring-boot.jar .
+EXPOSE 8085
+CMD ["java", "-jar", "docker-spring-boot.jar"]
+```  
+Используем alpine-образ `openjdk:8-jdk-alpine` заместо `java:8` для экономии места.  
+
+3. Теперь создадим docker-compose.  
+В качестве сервисов там будут выступать: наше приложение, база данных postgresql и adminer, который с помощью веб-интерфейса позволяет подключиться к базе данных для более удобного управления ею.  
+```yml
+version: '3.3'
+
+services:
+  db:
+    image: postgres
+    restart: always
+    container_name: db
+    environment:
+      POSTGRES_PASSWORD: 1
+      POSTGRES_DB: rest_db
+    volumes:
+      - /home/dmitrii/Desktop/db_temp:/var/lib/postgresql/data
 
   adminer:
     image: adminer
     restart: always
     ports:
       - 8080:8080
-```
+
+  restweb:
+    build: .
+    container_name: restweb
+    ports:
+      - 8081:8085
+    depends_on:
+      - db
+```  
+Важно! Для того, что бы наше приложение смогло соединиться с базой данных, в конфигурационном файле `application.properties` приложения необходимо указать в качестве адреса имя сервиса с базой данных - `spring.datasource.url:jdbc:postgresql://db:5432/postgres`.  
+
+4. Собираем образы и запускаем все наши сервисы/контейнеры с помощью команды `docker-compose -up`.  
+После успешного запуска заходим по адресу `http://localhost:8081/all` и проверяем, что получаем корректные данные из БД.  
 
 # Источники  
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
