@@ -320,6 +320,22 @@ VOLUME /src/fold
 | Монтирует том только для чтения | readonly  |  
 
 # docker-compose
+Инструмент docker-compose предназначен для быстрой настройки и запуска множества контейнеров.  
+Что бы им воспользоваться, необходимо создать файл docker-compose с расширением .yml или .yaml.  
+
+**Команды docker-compose:**  
+| Описание | Команда  |
+| ------- | ------- |
+| собрать образы | docker-compose build | 
+| собрать образы и запустить контейнеры | docker-compose up |  
+| собрать и запустить в фоновом режиме | docker-compose up -d |  
+| остановить и удалить контейнеры | docker-compose down |  
+| вывести список запущенных в compose контейнеров | docker-compose ps |  
+| выполнить команду в запущеном контейнере | docker-compose exec [service] [command] |  
+| частичный запуск | docker-compose up [service] |  
+| просмотреть логи конкретного контейнера | *docker-compose logs -f [service name] |  
+| вывести список образов | *docker-compose images |  
+| просмотреть логи конкретного контейнера | *docker-compose logs -f [service name] |  
 
 # Источники  
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
