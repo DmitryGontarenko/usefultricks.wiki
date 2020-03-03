@@ -337,6 +337,38 @@ VOLUME /src/fold
 | вывести список образов | *docker-compose images |  
 | просмотреть логи конкретного контейнера | *docker-compose logs -f [service name] |  
 
+Пример реализации и синтаксиса:  
+```yml
+# Файл docker-compose всегда должен начинаться с тега версии, 
+# каждая версия поддерживает определенные инструкции
+version: '3.1'
+
+# Секция с сервисами (сервис == контейнер), которые будут запущены
+services:
+  # Имя сервиса (не путать с именем контейнера --name somename)
+  db:
+    # Образ для создания сервиса/контейнера
+    image: postgres
+    # Позволяет задать путь к Dockerfile, который будет использован для создания образа
+    # ВАЖНО! Сервис не может одновременно ключи image и build
+    build: ./src
+    # Аргументы restart определяет стратегию повторного запуска сервиси: no (никогда),
+    # on-failure (после критической сбоя), always (всегда)
+    restart: always
+    # Проброс портов из контейнера на хост-машину. Работает аналогично флагу -p
+    ports:
+      - 5432:5432
+    # Задает переменные для контейнера. Работает аналогично флагу -e
+    environment:
+      POSTGRES_PASSWORD: example
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+```
+
 # Источники  
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
 [Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
