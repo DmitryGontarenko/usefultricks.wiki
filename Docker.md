@@ -395,3 +395,7 @@ RUN, CMD, ENTRYPOINT:
 
 [Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
 load, save, cp, commit - [InfoBoxCLoud: Используем Docker и не волнуемся о vendor-lock](https://infoboxcloud.ru/community/blog/infoboxcloud/149.html)  
+
+[Habr: Руководство по Docker Compose для начинающих](https://habr.com/ru/company/ruvds/blog/450312/)  
+[Habr: Полная автоматизация с помощью docker-compose](https://habr.com/ru/post/322440/)  
+[DockerDocks: Overview of Docker Compose](https://docs.docker.com/compose/)  
