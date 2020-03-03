@@ -361,6 +361,12 @@ services:
     # Задает переменные для контейнера. Работает аналогично флагу -e
     environment:
       POSTGRES_PASSWORD: example
+    # Позволяет монтировать общую папку для хоста и контейнера
+    volumes:
+      - data-volume:/var/lib/postgresql/data
+    # Указывает, должен ли сервис перед запуском ждать запуска других сервисов
+    depends_on:
+      - adminer
 
   adminer:
     image: adminer
