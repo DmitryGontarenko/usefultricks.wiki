@@ -43,6 +43,8 @@ _ОС была установлена с помощью средств вирт�
 | Перезапустить docker | sudo service docker restart | 
 | Указать свою учетную запись в docker-hub | docker login | 
 | Проверить версию docker | docker -v, docker-compose -v |   
+| Зафиксировать изменения контейнера в новый образ | docker commit [exist_container] [image_name] |  
+| Получить методанные контейнера или образа | docker inspect [container_id] / [image_id] |  
 
 **Образы:**  
 | Описание | Команда  |
@@ -400,8 +402,9 @@ RUN, CMD, ENTRYPOINT:
 [Stack: Difference between CMD and ENTRYPOINT](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)  
 
 [Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
-load, save, cp, commit - [InfoBoxCLoud: Используем Docker и не волнуемся о vendor-lock](https://infoboxcloud.ru/community/blog/infoboxcloud/149.html)  
+[InfoBoxCLoud: Используем Docker и не волнуемся о vendor-lock](https://infoboxcloud.ru/community/blog/infoboxcloud/149.html)  
 [Habr: Руководство по Docker: с нуля до кластера на AWS](https://habr.com/en/post/310460/)  
+[Docker import/export vs. load/save](https://pspdfkit.com/blog/2019/docker-import-export-vs-load-save/)  
 
 Docker-compose:  
 [Habr: Руководство по Docker Compose для начинающих](https://habr.com/ru/company/ruvds/blog/450312/)  
