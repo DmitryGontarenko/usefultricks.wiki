@@ -111,7 +111,7 @@ Hello!
 ```
 После этого контейнер закончит свою работу.  
 
-## Rest Application
+## *Rest Application
 Теперь создадим небольшое рест-приложени с помощью Maven, которое сможет обрабатывать HTTP GET-запросы.  
 Создаем Dockerfile:  
 ```dockerfile
@@ -126,7 +126,6 @@ ENTRYPOINT ["java", "-jar", "docker-spring-boot.jar"]
 `FROM` - задает базовый образ  
 ### WORKDIR
 `WORKDIR` - позволяет указать рабочую директорию, после чего инструкции RUN, CMD, ADD, COPY, или ENTRYPOINT будут выполняться в контексте этого каталога. Можно сказать, что эта инструкция выполняет `mkdir` и `cd` неявно.  
-Если инструкции WORKDIR не существует, она будет создан автоматически.  
 Пример Dockerfile без WORKDIR:  
 ```dockerfile
 ...
@@ -154,6 +153,10 @@ RUN pwd
 В данном случае команда pwd выведет на экран каталог `/foo/bar/baz`.
 ### COPY
 `COPY <src> <dest>` - добавляет файлы или папки из нашего билд-окружения (хоста) в образ.  
+```dockerfile
+COPY . /usr/src/app/
+```
+### ADD
 `ADD <src> <dest>` - добавляет файлы или папки из нашего билд-окружения (хоста) в образ. 
 Отличается от COPY поддержкой двух функций:  
 Во-первых, возможность использовать URL вместо локального файла/каталога:   
@@ -226,8 +229,8 @@ CMD ["world"]
 
 ### RUN, CMD and ENTRYPOINT
 Все эти инструкции могут быть использованы в exec, либо в shell-форме.  
-Exec-форма использует синтаксис, напоминающий JSON-формат: `<instruction> <command>`, например `CMD ["java", "-jar", "Application.java"]`  
-Sell-форма это привычная консольная команда `<instruction> ["executable", "param1", "param2"]`, например CMD java -jar Application.java`  
+Exec-форма использует синтаксис, напоминающий JSON-формат: `<instruction> ["executable", "param1", "param2"]`, например `CMD ["java", "-jar", "Application.java"]`  
+Sell-форма это привычная консольная команда `<instruction> <command>`, например `CMD java -jar Application.java`  
 
 Использование:  
 RUN используется для создания и фиксирования нового слоя в образе.  
@@ -308,9 +311,10 @@ VOLUME /src/fold
 | Удалить не используемые тома | docker volume prune |  
 
 **Флаги для mount**  
+Пример со множеством параметров: `docker run --mount type=volume,source=volume_name,destination=/path/in/container,readonly my_image`
 | Описание | Команда  |
 | ------- | ------- |
-| Тип монтирования | volume, bind, tmpfs | 
+| Тип монтирования | type=volume/bind/tmpfs | 
 | Указания тома | source/src=\<VOLUME NAME\> |  
 | Путь в контейнере, к которому будет монтироваться том | destination/dst/target=\</path/in/container\> |  
 | Монтирует том только для чтения | readonly  |  
