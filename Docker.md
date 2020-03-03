@@ -401,3 +401,4 @@ Docker-compose:
 [Habr: Руководство по Docker Compose для начинающих](https://habr.com/ru/company/ruvds/blog/450312/)  
 [Habr: Полная автоматизация с помощью docker-compose](https://habr.com/ru/post/322440/)  
 [DockerDocks: Overview of Docker Compose](https://docs.docker.com/compose/)  
+[GitHub: FastApli Postgresql/множество примернов docker-compose](https://github.com/tiangolo/full-stack-fastapi-postgresql/tree/master/%7B%7Bcookiecutter.project_slug%7D%7D)
