@@ -53,6 +53,7 @@ _ОС была установлена с помощью средств вирт�
 | ------- | ------- |
 | Посмотреть список существующих образов | docker images | 
 | Собрать образ (на основе Dockerfile) | docker build -t [image_name] [path/to/dockerfile] | 
+| Собрать образ (на основе Dockerfile) | docker build -t [image_name] [path/to/dockerfile] | 
 | Удалить образ с локальной машины | docker rmi [IMAGE ID] |  
 
 
@@ -62,6 +63,8 @@ _ОС была установлена с помощью средств вирт�
 | Запустить контейнер | docker run [image] | 
 | Запустить контейнер и удалить после завершения | docker run --rm [image] | 
 | Запустить контейнер в фоновом режиме | docker run -d [image] | 
+| Запустить контейнер с интерактивным терминалом | docker run -it [image] | 
+| Выполнить команду в запущеном контейнере (docker exec ubuntu bash - октрыть терминал) | docker exec [container] [command] | 
 | Просмотреть ВСЕ контейнеры | docker ps -a | 
 | Просмотреть все запущенные контейнеры | docker ps |  
 | Переименовать контейнер | docker rename \<old_name\> \<new_name\> | 
