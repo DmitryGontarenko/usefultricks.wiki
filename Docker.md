@@ -438,6 +438,10 @@ services:
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
 [Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
 [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
+[Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
+[Используем Docker и не волнуемся о vendor-lock](https://infoboxcloud.ru/community/blog/infoboxcloud/149.html)  
+[Habr: Руководство по Docker: с нуля до кластера на AWS](https://habr.com/en/post/310460/)  
+[Docker import/export vs. load/save](https://pspdfkit.com/blog/2019/docker-import-export-vs-load-save/)  
 WORKDIR:  
 [Docker совет №20: Используйте WORKDIR](https://ealebed.github.io/posts/2018/docker-%D1%81%D0%BE%D0%B2%D0%B5%D1%82-20-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5-workdir/)  
 [edpresso: What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
@@ -448,14 +452,11 @@ VOLUME:
 RUN, CMD, ENTRYPOINT:  
 [goinbigdata: Docker RUN vs CMD vs ENTRYPOINT](https://goinbigdata.com/docker-run-vs-cmd-vs-entrypoint/)  
 [Stack: Difference between CMD and ENTRYPOINT](https://stackoverflow.com/questions/21553353/what-is-the-difference-between-cmd-and-entrypoint-in-a-dockerfile)  
-
-[Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
-[InfoBoxCLoud: Используем Docker и не волнуемся о vendor-lock](https://infoboxcloud.ru/community/blog/infoboxcloud/149.html)  
-[Habr: Руководство по Docker: с нуля до кластера на AWS](https://habr.com/en/post/310460/)  
-[Docker import/export vs. load/save](https://pspdfkit.com/blog/2019/docker-import-export-vs-load-save/)  
-
 Docker-compose:  
 [Habr: Руководство по Docker Compose для начинающих](https://habr.com/ru/company/ruvds/blog/450312/)  
 [Habr: Полная автоматизация с помощью docker-compose](https://habr.com/ru/post/322440/)  
 [DockerDocks: Overview of Docker Compose](https://docs.docker.com/compose/)  
-[GitHub: FastApli Postgresql/множество примернов docker-compose](https://github.com/tiangolo/full-stack-fastapi-postgresql/tree/master/%7B%7Bcookiecutter.project_slug%7D%7D)
+[GitHub: FastApli Postgresql/множество примернов docker-compose](https://github.com/tiangolo/full-stack-fastapi-postgresql/tree/master/%7B%7Bcookiecutter.project_slug%7D%7D)  
+DockerHub:  
+[Pushing and Pulling to and from Docker Hub](https://ropenscilabs.github.io/r-docker-tutorial/04-Dockerhub.html)  
+[Размещение образов на Docker Hub](https://dker.ru/docs/docker-engine/learn-by-example/store-images-on-docker-hub/)  
