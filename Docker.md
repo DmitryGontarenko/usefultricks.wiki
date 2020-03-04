@@ -50,22 +50,24 @@ _ОС была установлена с помощью средств вирт�
 | Описание | Команда  |
 | ------- | ------- |
 | Посмотреть список существующих образов | docker images | 
+| Посмотреть список существующих образов | docker build -t [image_name] [path/to/dockerfile] | 
 | Удалить образ с локальной машины | docker rmi [IMAGE ID] |  
 
 
 **Контейнеры:**  
 | Описание | Команда  |
 | ------- | ------- |
+| Запустить контейнер | docker run [image] | 
 | Просмотреть ВСЕ контейнеры | docker ps -a | 
 | Просмотреть все запущенные контейнеры | docker ps |  
 | Переименовать контейнер | docker rename \<old_name\> \<new_name\> | 
 | Просмотр детальной информации о контейнере | docker inspect [NAME] | 
-| Просмотр логов контейнера | docker inspect \<name\> | 
+| Просмотр логов контейнера | docker logs [container_id] | 
 | Просмотр изменений в контейнере | docker diff \<name\>| 
 | Перезапустить контейнер | docker start [NAME/CONTAINER ID] | 
 | Остановить запущенный контейнер | docker stop [NAME/CONTAINER ID] | 
 | Удалить контейнер | docker rm [NAME] | 
-| Удалить ВСЕ контейнеры | run docker rm $(docker ps -aq) | 
+| Удалить ВСЕ контейнеры | docker rm $(docker ps -aq) | 
 | Удалить все остановленные контейнеры | docker rm -v $(docker ps -aq -f status=exited) | 
 
 **Команды Docker 1.13+:**  
@@ -118,16 +120,6 @@ java                 8                   d23bdf5b1b1b        3 years ago        
 Hello!
 ```
 После этого контейнер закончит свою работу.  
-
-## *Rest Application
-Теперь создадим небольшое рест-приложени с помощью Maven, которое сможет обрабатывать HTTP GET-запросы.  
-Создаем Dockerfile:  
-```dockerfile
-FROM java:8
-ADD target/docker-spring-boot.jar docker-spring-boot.jar
-EXPOSE 8085
-ENTRYPOINT ["java", "-jar", "docker-spring-boot.jar"]
-```
 
 # Команды Dockerfile
 ### FROM
