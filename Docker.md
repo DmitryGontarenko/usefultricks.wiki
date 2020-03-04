@@ -50,7 +50,7 @@ _ОС была установлена с помощью средств вирт�
 | Описание | Команда  |
 | ------- | ------- |
 | Посмотреть список существующих образов | docker images | 
-| Посмотреть список существующих образов | docker build -t [image_name] [path/to/dockerfile] | 
+| Собрать образ (на основе Dockerfile) | docker build -t [image_name] [path/to/dockerfile] | 
 | Удалить образ с локальной машины | docker rmi [IMAGE ID] |  
 
 
