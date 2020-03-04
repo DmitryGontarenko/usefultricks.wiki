@@ -423,6 +423,13 @@ services:
 4. Собираем образы и запускаем все наши сервисы/контейнеры с помощью команды `docker-compose -up`.  
 После успешного запуска заходим по адресу `http://localhost:8081/all` и проверяем, что получаем корректные данные из БД.  
 
+# Pushing to DockerHub
+Созданый образ можно загрузить в репозиторий.  
+1. Авторизоваться на https://hub.docker.com/  
+2. Создать репозиторий  
+3. Авторизоваться в командной строке `docker login --username=[username] --email=[email]`  
+4. Отправляем существующий образ в репозиторий `docker push [username]/[exist_image]`  
+
 # Источники  
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
 [Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
