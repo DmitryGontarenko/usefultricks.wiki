@@ -468,6 +468,7 @@ services:
 4. Отправляем существующий образ в репозиторий `docker push [username]/[exist_image]`  
 
 # Источники  
+About Docker:  
 [Docker Docs: Docker run options](https://docs.docker.com/engine/reference/commandline/run/)  
 [Habr: Погружаемся в Docker: Dockerfile и коммуникация между контейнерами](https://habr.com/ru/company/infobox/blog/240623/)  
 [The Difference between COPY and ADD in a Dockerfile](https://nickjanetakis.com/blog/docker-tip-2-the-difference-between-copy-and-add-in-a-dockerile)  
@@ -478,12 +479,13 @@ services:
 [Habr: Шпаргалка с командами Docker](https://habr.com/ru/company/flant/blog/336654/)  
 Виртаулизация:  
 [Stack: How is Docker different from a virtual machine?](https://stackoverflow.com/questions/16047306/how-is-docker-different-from-a-virtual-machine)  
+[Introduction to Containers, VMs and Docker/Сравнение VM и Docker](https://www.freecodecamp.org/news/a-beginner-friendly-introduction-to-containers-vms-and-docker-79a9e3e119b/)  
 [Type 1 and Type 2 Hypervisors: What Makes Them Different](https://medium.com/teamresellerclub/type-1-and-type-2-hypervisors-what-makes-them-different-6a1755d6ae2c)  
 [Виртуализация – теория и практика](http://www.f1cd.ru/soft/reviews/virtualization_technology)  
 [Habr: Автоматизация Для Самых Маленьких. Часть 1.1. Основы виртуализации](https://habr.com/ru/post/467801/)  
 [Технологии аппаратной виртуализации](https://www.ixbt.com/cm/virtualization-h.shtml)  
 [Habr: VM или Docker?](https://habr.com/ru/post/474068/)
-[What is virtualization? (Кратко о виртуализации)](https://opensource.com/resources/virtualization)
+[What is virtualization? (Кратко о виртуализации)](https://opensource.com/resources/virtualization)  
 WORKDIR:  
 [Docker совет №20: Используйте WORKDIR](https://ealebed.github.io/posts/2018/docker-%D1%81%D0%BE%D0%B2%D0%B5%D1%82-20-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B9%D1%82%D0%B5-workdir/)  
 [What is the WORKDIR command in Docker?](https://www.educative.io/edpresso/what-is-the-workdir-command-in-docker)  
