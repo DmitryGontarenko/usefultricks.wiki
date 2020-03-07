@@ -102,3 +102,4 @@ HTTP Статусы и методы
 Источники:  
 [Простым языком об HTTP](https://habr.com/ru/post/215117/)  
 [Обзор протокола HTTP](https://developer.mozilla.org/ru/docs/Web/HTTP/Overview)  
+[How DNS Works](https://www.cloudflare.com/learning/dns/what-is-dns/)  
