@@ -6,6 +6,5 @@
 | Скачать и установить пакет из linux-репозитория | `sudo apt-get install [package]` | `sudo apt-get install nmap` | 
 | Обновить индексы linux-репозитория | `sudo apt-get update` | - | 
 | Обновить установленные пакеты | `sudo apt-get upgrade` | - | 
-| Обновить установленные пакеты | `sudo apt-get upgrade` | - | 
-| Обновить установленные пакеты | `sudo apt-get upgrade` | - | 
-| Обновить установленные пакеты | `sudo apt-get upgrade` | - | 
+| Вывести расположения установленного пакета | `whereis [package]` | `whereis nmap` | 
+| Удалить установленный пакет | `sudo apt-get remove [package]` | `sudo apt-get remove nmap` | 
