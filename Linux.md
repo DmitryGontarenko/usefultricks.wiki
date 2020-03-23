@@ -1,21 +1,21 @@
 # Команды
 В директории `/home` находятся папки пользователей
 
-### Архивация
+### Архивация и компрессия
 | Описание | Команда | Пример |
 | ------- | ------- | ------- |
-| Упаковать в архив одну или несколько директорий или файлов (c-create, v-verbose, f-file).  | `tar cf [target]` | `tar cvf mytar.tar file1.txt file2.txt` | 
+| Упаковать в архив одну или несколько директорий или файлов (c-create, v-verbose, f-file).  | `tar cf [object]` | `tar cvf mytar.tar file1.txt file2.txt` | 
 | Разархивировать tar-файл (x-extract) | `tar xf [tar_file]` | `tar xvf mytar.tar` | 
 | Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
+| Компрессия с помощью **gzip** | `gzip [object]` | `gzip mytar.tar` | 
+| Декомпрессия с помощью **gzip** | `gunzip [archive]` | `gunzip mytar.tar.gz` | 
+| Компрессия с помощью **bzip2** | `bzip2 [object]` | `bzip2 mytar.tar` | 
+| Декомпрессия с помощью **bzip2** | `bunzip2 [archive]` | `bunzip2 mytar.tar.bz2` | 
+| Компрессия с помощью **xz** | `xz [object]` | `xz mytar.tar` | 
+| Декомпрессия с помощью **xz** | `unxz [archive]` | `xz mytar.tar.xz` | 
+| Компрессия с помощью **zip** | `zip -r [name] [object]` | `zip -r myzip.zip file.txt` | 
+| Декомпрессия с помощью **zip** | `unzip [archive]` | `unzip myzip.zip` | 
 
-### Сжатие
-| | Описание | Команда | Пример |
-| ------- | ------- | ------- | ------- |
-| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
-| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
-| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
-| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
-| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
 
 ### Процессы
 | Описание | Команда | Пример |
