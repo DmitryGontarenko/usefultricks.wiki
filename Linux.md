@@ -8,6 +8,15 @@
 | Разархивировать tar-файл (x-extract) | `tar xf [tar_file]` | `tar xvf mytar.tar` | 
 | Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
 
+### Сжатие
+| | Описание | Команда | Пример |
+| ------- | ------- | ------- | ------- |
+| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
+| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
+| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
+| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
+| Вывести содержимое tar-файла | `tar tf [tar_file]` | `tar tf mytar.tar` | 
+
 ### Процессы
 | Описание | Команда | Пример |
 | ------- | ------- | ------- |
