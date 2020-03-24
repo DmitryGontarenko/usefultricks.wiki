@@ -5,7 +5,9 @@
 | Описание | Команда | Пример |
 | ------- | ------- | ------- |
 | Создать файл | `touch [name]` | `touch emails.txt` | 
-| Создать файл | `touch [name]` | `touch emails.txt` | 
+| Копировать файл _(-v процесс копирования)_ | `cp [file] [to]` | `cp emails.txt ~/Desktop` | 
+| Переместить файл | `mv [file] [to]` | `mv emails.txt ~/Desktop` | 
+| Удалить файл | `rm [file]` | `rm emails.txt` | 
 
 ### Чтение файлов
 | Описание | Команда | Пример |
