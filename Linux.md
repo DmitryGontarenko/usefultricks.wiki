@@ -107,8 +107,8 @@ Main st. 5
 ### Линки
 | Описание | Команда | Пример |
 | ------- | ------- | ------- |
-| Создать линк | `ls -s [absolte_path] [link_name]` | `ls -s ~/Document/Employees LinkToEmployees` | 
-| Создать дубликат | `ls [absolte_path] [link_name]` | `ls ~/Document/Employees LinkToEmployees` | 
+| Создать линк | `ls -s [absolte_path_to_file] [link_name]` | `ls -s ~/Document/Employees LinkToEmployees` | 
+| Создать дубликат | `ls [absolte_path_to_file] [link_name]` | `ls ~/Document/Employees LinkToEmployees` | 
 
 Создание линка аналогично ярлыку или ссылке в Windows.  
 Создание дубликата - создание жесткой ссылки, изменение файлов в оригинале приведет к аналогичным изменениям в дубликате, и наоборот. При создании жесткой ссылки данные не копируются, а к ним лишь создается ссылка, т.е. если по другому - создается несколько "точек входа" к даным, а следовательно, дополнительноого места на жестком диске заниматься не будет.  
