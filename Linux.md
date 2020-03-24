@@ -18,12 +18,11 @@
 `Ctrl + Alt + F7` - выйти из телетайп в графический интерфейс.  
 
 ### Права доступа
-### Навигация
 | Описание | Команда | Пример |
 | ------- | ------- | ------- |
-| Изменить права для подгруппы | `chmod [command] [object]` | `sudo chmod +r world/` | 
-| Изменить права для подгруппы | `chmod [command] [object]` | `sudo chmod +r world/` | 
-| Изменить права для подгруппы | `chmod [command] [object]` | `sudo chmod +r world/` | 
+| Изменить права для подгруппы файла | `chmod [command] [object]` | `sudo chmod +r world/` | 
+| Изменить владельца файла | `sudo chown [user] [object]` | `sudo chown admin world/` | 
+| Изменить групповой доступ к файлу | `sudo chgrp [group] [object]` | `sudo chgrp developers world/` | 
 
 Имея в директории несколько папок и файлов, выполним команду `ls -l` и увидим примерно следующее:  
 ```
@@ -61,7 +60,7 @@ drwx-wxr-x 2 admin   dmitrii    4096 Mar 24 13:06 world
 Команда `sudo chmod ugo=r world/` разрешит только чтение папки. Все остальные доступы будут удалены.  
 
 **3-ая колонка - пользователь (владелец файла)**  
-Для того, что бы сменить владельца, существует команда - `sudo chown [role] [object]`  
+Для того, что бы сменить владельца, существует команда - `sudo chown [user] [object]`  
 Выполнив `sudo chown admin world/` и `ls -l`, увидим изменения:  
 ```
 drwxrwxr-x 2 admin   dmitrii 4096 Mar 24 13:06 world
