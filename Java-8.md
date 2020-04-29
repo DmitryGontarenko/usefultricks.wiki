@@ -1,3 +1,9 @@
++ [Stream](Stream)
+  + [forEach](forEach)
+  + [filter](filter)
+  + [map](map)
+  + [collect](collect)
+
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
 
@@ -60,6 +66,12 @@ filter - это метод, который позволяет фильтрова
                 .filter(integer -> integer != 2)
                 .forEach(integer -> System.out.println(integer)); // 4
 ```
+
+### map
+map - *
+
+### collect
+collect - *
 
 ## Создание стримов
 ## Создание стримов из примитивов.  
