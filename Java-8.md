@@ -33,6 +33,34 @@ forEach - новый метод, который предназначен для 
         });
 ```
 
+### filter
+filter - это метод, который позволяет фильтровать данные по каком-либо значению, в качестве аргумента он принимает лямбда-выражение, известное как предикат.*  
+Рассмотрим несколько примеров.  
+
+Вывести список четных чисел коллекции:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        list.stream()
+                .filter(integer -> integer % 2 == 0)
+                .forEach(integer -> System.out.println(integer)); // 2, 4
+```
+Вывести количество четных чисел в коллекции:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        long countList = list.stream()
+                .filter(integer -> integer % 2 == 0)
+                .count();
+        System.out.println(countList); // 2
+```
+К стриму может быть применено несколько фильтров одновременно:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        list.stream()
+                .filter(integer -> integer % 2 == 0)
+                .filter(integer -> integer != 2)
+                .forEach(integer -> System.out.println(integer)); // 4
+```
+
 ## Создание стримов
 ## Создание стримов из примитивов.  
 Примитивы не являются объектами и не могут использоваться в дженериках стримов. Поэтому для них созданы специальные фабричные методы:  
