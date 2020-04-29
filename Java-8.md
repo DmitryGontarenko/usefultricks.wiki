@@ -1,5 +1,37 @@
-## Stream
+# Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
+
+### forEach
+forEach - новый метод, который предназначен для перебора коллекции и выполнения определенного действия над наждым элементом.  
+Перебор коллекции типа List:
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        list.forEach(number -> System.out.println(number)); // 1, 2, 3, 4, 5
+```
+Перебор коллекции типа Set:
+```java
+        Set<Integer> set = new HashSet<>(Arrays.asList(1, 1, 2, 3, 4));
+        set.forEach(number -> System.out.println(number)); // 1, 2, 3, 4
+```
+Перебор коллекции типа Map:
+```java
+        Map<Integer, String> map = new HashMap<Integer, String>() {{
+            put(1, "John");
+            put(2, "Paul");
+            put(3, "Sarah");
+        }};
+        map.forEach((key, value) -> System.out.println("id: " + key + ", value: " + value)); // id: 1, value: John, etc.
+```
+
+Так как метод `forEach()` принимает в качестве аргумента лямбда-выражение, мы можем задавать разные дополнительные условия:  
+```java
+        List<Integer> list = Arrays.asList(100, 200, 300);
+        list.forEach(number -> {
+            if (number > 150) {
+                System.out.println(number); // 200, 300
+            }
+        });
+```
 
 ## Создание стримов
 ## Создание стримов из примитивов.  
