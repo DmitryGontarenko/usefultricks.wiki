@@ -1,8 +1,8 @@
-+ [Stream](Stream)
-  + [forEach](forEach)
-  + [filter](filter)
-  + [map](map)
-  + [collect](collect)
++ [Stream](#Stream)
+  + [forEach](#forEach)
+  + [filter](#filter)
+  + [map](#map)
+  + [collect](#collect)
 
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
@@ -121,6 +121,7 @@ Stream API - это новый способ взаимодействия с да
 `min()` - *  
 `max()` - *  
 `toArray()` - *  
+`reduce()` - *  
 
 ### forEach
 `forEach()` - терминальный метод, который предназначен для перебора коллекции и выполнения определенного действия над наждым элементом.  
@@ -275,3 +276,5 @@ DoubleStream преобразовать нельзя:
 ```java
 IntStream chars = "123".chars();
 ```
+
+`mapToObj()` - *  
