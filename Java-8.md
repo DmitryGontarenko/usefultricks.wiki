@@ -4,6 +4,9 @@
   + [map](map)
   + [collect](collect)
 
+# Stream
+Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
+
 ### orElse
 `orElse()` - возвращает значение по дефолту.  
 Например, если коллекция пуста - возвращаем 0:  
@@ -44,12 +47,19 @@
 ### Конвейерные операции
 Конвейерные операции - *  
 
-**skip** - позволяет пропустить N первых элементов:  
+`skip()` - позволяет пропустить N первых элементов:  
 ```java
         List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
         list.stream()
                 .skip(3)
                 .forEach(e -> System.out.println(e));  // 4, 5
+```
+`limit()` - позволяет ограничить выборку определенным количеством первых элементов:
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        list.stream()
+                .limit(3)
+                .forEach((e) -> System.out.println(e)); // 1, 2, 3
 ```
 `distinct()` - Возвращает стрим без дубликатов:  
 ```java
@@ -65,12 +75,55 @@
                 .map(e -> e * 2)
                 .forEach(e -> System.out.println(e)); // 2, 4, 6, 8, 10
 ```
+`sorted()` - позволяет сортировать значения либо в натуральном порядке, либо задавая Comparator*:  
+```java
+        List<Integer> list = Arrays.asList(4, 5, 3, 1, 2);
+        list.stream()
+                .sorted()
+                .forEach((e) -> System.out.println(e)); // 1, 2, 3, 4, 5
+```
 
-# Stream
-Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
+### Терминальные операции
+Терминальные операции - *
+
+`count()` - возвращает количество элементов в стриме:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        long count = list.stream()
+                .count();
+        System.out.println(count); // 5
+```
+`anyMatch()` - этот метод принимает Предикат и возвращает true, если условие выполняется хотя бы для одного элемента:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3);
+
+        boolean b = list.stream()
+                .anyMatch(e -> e % 2 == 0);
+        System.out.println(b); // true
+```
+`noneMatch()` - этот метод принимает Предикат и возвращает true, если условие не выполняется ни для одного элемента:  
+```java
+        List<Integer> list = Arrays.asList(1, 3, 5);
+
+        boolean b = list.stream()
+                .noneMatch((e) -> e % 2 == 0);
+        System.out.println(b); // true
+```
+`allMatch()` - этот метод принимает Предикат и возвращает true, если условие выполняется для всех элементов:  
+```java
+        List<Integer> list = Arrays.asList(2, 4, 6);
+
+        boolean b = list.stream()
+                .allMatch((e) -> e % 2 == 0);
+        System.out.println(b); // true
+```
+`min()` - *  
+`max()` - *  
+`toArray()` - *  
 
 ### forEach
-forEach - новый метод, который предназначен для перебора коллекции и выполнения определенного действия над наждым элементом.  
+`forEach()` - терминальный метод, который предназначен для перебора коллекции и выполнения определенного действия над наждым элементом.  
 Перебор коллекции типа List:
 ```java
         List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
@@ -128,9 +181,6 @@ filter - это метод, который позволяет фильтрова
                 .filter(integer -> integer != 2)
                 .forEach(integer -> System.out.println(integer)); // 4
 ```
-
-### map
-map - *
 
 ### collect
 `collect()` - это метод, позволяющий приминимать лямбда-выражения известное как коллектор (Collector)*, которое собирает данные в необходимую структуру данных. В Java 8 уже существует класс Collectors с необходимыми нам методами, например:    
