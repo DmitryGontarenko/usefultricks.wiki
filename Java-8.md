@@ -3,7 +3,7 @@
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
 
-## Создание стрима
+## Создание стримов
 `collection.stream()` - создание стрима из коллекции:
 ```java
         List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
@@ -132,6 +132,29 @@ Stream API предлагает два вида методов:
                 .allMatch((e) -> e % 2 == 0);
         System.out.println(b); // true
 ```
+### findAny
+`findAny()` - возвращает первый попавшийся элемент из стрима, в виде обертки Optional.  
+Но если использовать метод `orElse()`, возвращенный элемент будет того же типа, что и коллекция:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        Integer integer = list.stream()
+                .findAny()
+                .orElse(0);
+        System.out.println(integer); // 1
+```
+### findFirst
+`findFirst()` - возвращает первый элемент из стрима, в виде обертки Optional.  
+Но если использовать метод orElse(), возвращенный элемент будет того же типа, что и коллекция:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        Integer integer = list.stream()
+                .filter((e) -> e > 3)
+                .findFirst()
+                .orElse(0);
+        System.out.println(integer); // 4
+```
 ### forEach
 `forEach()` - терминальный метод, который предназначен для перебора коллекции и выполнения определенного действия над наждым элементом.  
 Перебор коллекции типа List:
@@ -187,29 +210,7 @@ Stream API предлагает два вида методов:
         System.out.println(integer); // 0
 ```
 
-### findAny
-`findAny()` - возвращает первый попавшийся элемент из стрима, в виде обертки Optional.  
-Но если использовать метод `orElse()`, возвращенный элемент будет того же типа, что и коллекция:  
-```java
-        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
 
-        Integer integer = list.stream()
-                .findAny()
-                .orElse(0);
-        System.out.println(integer); // 1
-```
-### findFirst
-`findFirst()` - возвращает первый элемент из стрима, в виде обертки Optional.  
-Но если использовать метод orElse(), возвращенный элемент будет того же типа, что и коллекция:  
-```java
-        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
-
-        Integer integer = list.stream()
-                .filter((e) -> e > 3)
-                .findFirst()
-                .orElse(0);
-        System.out.println(integer); // 4
-```
 
 
 
