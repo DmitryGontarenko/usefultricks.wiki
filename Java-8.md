@@ -1,8 +1,4 @@
 + [Stream](#Stream)
-  + [forEach](#forEach)
-  + [filter](#filter)
-  + [map](#map)
-  + [collect](#collect)
 
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
