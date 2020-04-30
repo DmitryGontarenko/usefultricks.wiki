@@ -58,6 +58,13 @@
                 .distinct()
                 .forEach(e -> System.out.println(e)); // 1, 2, 3
 ```
+`map()` - метод, который принимает лямбда-выражение известное как функция (Function) и преобразует каждый элемент стрима:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        list.stream()
+                .map(e -> e * 2)
+                .forEach(e -> System.out.println(e)); // 2, 4, 6, 8, 10
+```
 
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
