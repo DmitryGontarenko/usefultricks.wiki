@@ -4,6 +4,53 @@
   + [map](map)
   + [collect](collect)
 
+### orElse
+`orElse()` - возвращает значение по дефолту.  
+Например, если коллекция пуста - возвращаем 0:  
+```java
+        List<Integer> list = Arrays.asList(); // пустая коллекция
+
+        Integer integer = list.stream()
+                .findFirst()
+                .orElse(0);
+        System.out.println(integer); // 0
+```
+
+### findAny
+`findAny()` - возвращает первый попавшийся элемент из стрима, в виде обертки Optional.  
+Но если использовать метод `orElse()`, возвращенный элемент будет того же типа, что и коллекция:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        Integer integer = list.stream()
+                .findAny()
+                .orElse(0);
+        System.out.println(integer); // 1
+```
+### findFirst
+`findFirst()` - возвращает первый элемент из стрима, в виде обертки Optional.  
+Но если использовать метод orElse(), возвращенный элемент будет того же типа, что и коллекция:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        Integer integer = list.stream()
+                .filter((e) -> e > 3)
+                .findFirst()
+                .orElse(0);
+        System.out.println(integer); // 4
+```
+
+
+### Конвейерные операции
+**skip** - позволяет пропустить N первых элементов:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+        list.stream()
+                .skip(3)
+                .forEach(e -> System.out.println(e));  // 4, 5
+```
+
+
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
 
@@ -71,7 +118,33 @@ filter - это метод, который позволяет фильтрова
 map - *
 
 ### collect
-collect - *
+`collect()` - это метод, позволяющий приминимать лямбда-выражения известное как коллектор (Collector)*, которое собирает данные в необходимую структуру данных. В Java 8 уже существует класс Collectors с необходимыми нам методами, например:    
+
+`Collectors.toList()` - вернет нам ArrayList:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        List<Integer> collect = list.stream()
+                .filter((e) -> e % 2 == 0)
+                .collect(Collectors.toList());
+        System.out.println(collect); // [2, 4]
+```
+`Collectors.toSet()` - вернет нам HashSet:
+```java
+        List<Integer> list = Arrays.asList(1, 1, 1, 2, 3);
+
+        Set<Integer> collect = list.stream()
+                .collect(Collectors.toSet());
+        System.out.println(collect); // 1, 2, 3
+```
+`Collectors.toCollection()` - принимает лямбда-выражение типа поставщик (Supplier), которое должно вернуть коллекцию, в которую мы хотим сохранить данные. В данном случае возвращается коллекция типа LinkedList:  
+```java
+        List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+
+        LinkedList<Integer> collect = list.stream()
+                .collect(Collectors.toCollection(() -> new LinkedList<>()));
+        System.out.println(collect); // 1, 2, 3, 4, 5
+```
 
 ## Создание стримов
 ## Создание стримов из примитивов.  
@@ -131,4 +204,9 @@ DoubleStream преобразовать нельзя:
         IntStream.of(5, 6, 7)
                 .filter(i -> i > 5)
                 .forEach(e -> System.out.println(e)); // 6, 7
+```
+
+Создание стрима из строки:  
+```java
+IntStream chars = "123".chars();
 ```
