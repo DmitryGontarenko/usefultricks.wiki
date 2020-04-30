@@ -42,6 +42,8 @@
 
 
 ### Конвейерные операции
+Конвейерные операции - *  
+
 **skip** - позволяет пропустить N первых элементов:  
 ```java
         List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
@@ -49,7 +51,13 @@
                 .skip(3)
                 .forEach(e -> System.out.println(e));  // 4, 5
 ```
-
+`distinct()` - Возвращает стрим без дубликатов:  
+```java
+        List<Integer> list = Arrays.asList(1, 1, 1, 2, 3);
+        list.stream()
+                .distinct()
+                .forEach(e -> System.out.println(e)); // 1, 2, 3
+```
 
 # Stream
 Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
