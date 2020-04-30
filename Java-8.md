@@ -278,3 +278,4 @@ IntStream chars = "123".chars();
 ```
 
 `mapToObj()` - *  
+parallelStream - *  
