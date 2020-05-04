@@ -24,6 +24,7 @@
       + [sum](#sum)
       + [average](#average)
       + [orElse](#orElse)
++ [Sources](#Sources)  
 
 # Lambda
 
@@ -411,7 +412,8 @@ Stream API предлагает два вида методов:
         System.out.println(integer); // 0
 ```
 
-
+# Sources
+1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)
 
 
 
