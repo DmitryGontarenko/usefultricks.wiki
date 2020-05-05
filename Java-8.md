@@ -1,5 +1,13 @@
 # Contents
 + [Lambda](#Lambda)
++ [Functional Interface](#Functional-Interface)
+  + [Встроенные функциональные интерфейсы](#Встроенные-функциональные-интерфейсы)
+    + [Predicate](#Predicate)
+    + [Consumer](#Consumer)
+    + [Function](#Function)
+    + [Supplier](#Supplier)
+    + [UnaryOperator](#UnaryOperator)
+    + [BinaryOperator](#BinaryOperator)
 + [Stream](#Stream)
   + [Создание стримов](#Создание-стримов)
   + [Создание стримов из примитивов](#Создание-стримов-из-примитивов)
@@ -28,6 +36,7 @@
 
 # Lambda
 **Лямбда-выражение** - это набор инструкций, более удобная замена анонимным классам. Лямбда-выражение не выполняется само по себе, а реализует абстрактный метод, определенный в **функциональном интерфейсе**.  
+В том случае, если метод функционального интерфейса имеет какой-либо тип возвращаемого значения, мы можем запись лямбда-выражение в переменную, а затем использовать в программе любое количество раз.  
 В лямбда-выражениях используется лямбда-оператор `->`, левая часть лямбда-выражения определяет параметры ввода (метода), а правая часть содержит набор инструкций (тело). Например -  `x -> x * 5`.  
 
 Мы можем использовать поля на уровне класса в теле лямбда-выражений. Но для использования локальных переменных на уровне метода в теле лямбда-выражений, как и в обычных анонимных классах, мы должны финализировать такие переменные ключевым словом `final`. В Java 8 стало необязательно использование ключевого слова `final` в таких случаях, но при попытке изменение переменной - будет выведена ошибка.  
@@ -144,6 +153,92 @@ public class LambdaApplication {
         company.addEmployee(() -> System.out.println("QA Engineer tests code"));
 ```
 Таким образом, мы получили полностью рабочий, легко читаемый и компактный код.  
+
+# Functional Interface
+**Функциональные интерфейсы** - это интерфейсы, которые имеют ровно один абстрактный метод. Каждое лямбда-выражение этого типа будет сопоставлено объявленному методу. Также, поскольку методы по умолчанию (default) не являются абстрактными, мы можем добавлять в функциональных интерфейс сколько угодно таких методов.  
+Мы можем использовать любые интерфейсы для лямбда-выражений, содержащие ровно один абстрактный метод. Для того, что бы гарантировать, что интерфейс отвечает этому требованию, используется аннотация `@FunctionalInterface`. Компилятор осведомлен об этой аннотации, и выдаст ошибку компиляции, если добавить второй абстрактный метод в функциональный интерфейс.  
+Рассмотрим несколько примеров:  
+```java
+@FunctionalInterface
+interface Converter<F, T> {
+    T convert(F from);
+}
+@FunctionalInterface
+interface ConvertUpper {
+    String make(String text);
+}
+
+/**
+ * Клиентский код
+ */
+public class FuncInterfaceApplication {
+    public static void main(String[] args) {
+        Converter<String, Integer> converter = (from) -> Integer.valueOf(from);
+        Integer convert = converter.convert("123");
+        System.out.println(convert); // 123
+
+        ConvertUpper convertUpper = (text) -> text.toUpperCase();
+        String hello = convertUpper.make("hello");
+        System.out.println(hello); // HELLO
+    }
+}
+```
+
+## Встроенные функциональные интерфейсы
+В Java 8 была добавлены несколько обобщенных функциональных интерфейсов, которые мы можем использовать по необходимости. Основные из них, это - Predicate, Consumer, Function, Supplier, UnaryOperator и BinaryOperator.  
+
+### Predicate
+Predicate - с помощью метода `test()` функционального интерфейса Predicat, выполняется проверка какого-либо условия, если условие выполняется, возвращается значение true.  
+Например, реализуем проверку значений на 0:  
+```java
+        Predicate<Integer> isZero = value -> value == 0;
+        System.out.println(isZero.test(0)); // true
+        System.out.println(isZero.test(1)); // false
+```
+
+### Consumer
+Consumer - с помощью метода `accept()` функционального интерфейса Consumer, выполняется какое-либо действия над объектом типа `T`, при этом ничего не возвращая.  
+Например, выведем в консоль текст:  
+```java
+        Consumer<String> print = string -> System.out.println(string);
+        print.accept("Hello World!"); // Hello World!
+```
+
+### Function
+Function - с помощью метода `apply()` функционального интерфейса Function, выполняется переход от объекта типа `T` к объекту типа `R`.  
+Например, преобразуем значение типа Integer в значение типа Double:  
+```java
+        Function<Integer, Double> converter = value -> Double.valueOf(value);
+        System.out.println(converter.apply(1)); // 1.0
+```
+
+### Supplier
+Supplier -  метод `get()` функционального интерфейса Supplier, не принимает никаких аргументов, но возвращает объект типа `T`.  
+Например, выведем в консоль введенных текст:  
+```java
+        Supplier<String> text = () -> {
+            Scanner scanner = new Scanner(System.in);
+            System.out.print("Enter text: ");
+            return scanner.nextLine();
+        };
+        System.out.println(text.get());
+```
+### UnaryOperator
+UnaryOperator - метод `apply()` функционального интерфейса UnaryOperator, позволяет выполнять унарные операции над объектом типа `T`.   
+_Унарной операцией называется операция, имеющая только один операнд (возведение в квадрат, инверсия, инкремент, декремент и т.д.)._  
+Например, вычислим корень числа:  
+```java
+        UnaryOperator<Double> sqrt = value -> Math.sqrt(value);
+        System.out.println(sqrt.apply(4.0)); // 2.0
+```
+
+### BinaryOperator
+BinaryOperator - метод `apply()` функционального интерфейса BinaryOperator, позволяет выполнять бинарные операции над двумя объектами типа `T` и `U`.  
+Например, возведем число в степень:  
+```java
+        BinaryOperator<Double> pow = (value1, value2) -> Math.pow(value1, value2);
+        System.out.println(pow.apply(2.0, 5.0)); // 32
+```
 
 # Stream
 Java Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
