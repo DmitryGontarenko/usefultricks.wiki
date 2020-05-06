@@ -8,6 +8,7 @@
     + [Supplier](#Supplier)
     + [UnaryOperator](#UnaryOperator)
     + [BinaryOperator](#BinaryOperator)
++ [Method Reference](#Method-Reference)
 + [Stream](#Stream)
   + [Создание стримов](#Создание-стримов)
   + [Создание стримов из примитивов](#Создание-стримов-из-примитивов)
@@ -239,6 +240,108 @@ BinaryOperator - метод `apply()` функционального интер�
         BinaryOperator<Double> pow = (value1, value2) -> Math.pow(value1, value2);
         System.out.println(pow.apply(2.0, 5.0)); // 32
 ```
+
+# Method Reference
+Ссылки на метод позволяют нам в лямбда-выражении обращаться к существующим методам по имени.  
+Условием реализации ссылки на метод является идентичность параметров, которые приходят на вход лямбда-выражению и парамтеров в методе, на который мы хотим ссылаться.  
+
+Рассмотрим на примере:  
+```java
+@FunctionalInterface
+interface Printer {
+    void print(String text);
+}
+
+public class Application {
+    private static void print(String text) {
+        System.out.println(text);
+    }
+
+    public static void main(String[] args) {
+        Printer printer = (text) -> print(text);
+        printer.print("Hello!"); // Hello!
+    }
+}
+```
+Обратите внимание на то, что тип передаваемого значения и набор параметров у статического метода `print()`, вызов которого реализует лямбда-выражение, в точности совпадает с методом `print()` нашего функционального интерфейса.  
+Т.е. вызывается лямбда выражение с параметром типа String, которое в свою очередь просто вызывает метод с таким же параметром.  
+В этой ситуации запись можно сократить, указан что все лямбда-выражение реализуется сразу статическим методом `print()`. Записывается это таким образом:  
+```java
+...
+
+public class Application {
+    private static void print(String text) {
+        System.out.println(text);
+    }
+
+    public static void main(String[] args) {
+        Printer printer = Application::print;
+        printer.print("Hello!"); // Hello!
+    }
+}
+```
+_Почему после используется символ двоеточия `::`? В Java допускается создания поля и метода с одинаковым именем, т.е. если бы после имени объекта `Application` мы поставили точку, компилятор мог бы не понять, что мы имеем ввиду._  
+_Так что оператор `::` показывает, что речь идет именно о методе `print`, а не о поле._  
+
+В том случае, если метод не статический, то слева от оператора `::` мы указываем не сам класс, а ссылку на объект этого класса.  
+```java
+...
+
+public class Application {
+    private void print(String text) {
+        System.out.println(text);
+    }
+
+    public static void main(String[] args) {
+        Application app = new Application();
+
+        Printer printer = app::print;
+        printer.print("Hello!"); // Hello!
+    }
+}
+```
+
+Еще один пример, ссылка на метод работает и с такими методами, как `System.out.println()`:  
+```java
+public class Application {
+    public static void main(String[] args) {
+        Printer printer = System.out::println;
+        printer.print("Hello!"); // Hello!
+    }
+}
+```
+
+Можно также передавать и ссылки на коснутрктор:  
+```java
+@AllArgsConstructor
+@ToString
+class User {
+    private String name;
+    private int age;
+}
+
+@FunctionalInterface
+interface Database {
+    User create(String name, int age);
+}
+
+public class Application {
+    public static void main(String[] args) {
+        Database database = User::new;
+        User user = database.create("John", 23);
+        System.out.println(user); // User(name=John, age=23)
+    }
+}
+```
+
+
+
+
+
+
+
+
+
 
 # Stream
 Java Stream API - это новый способ взаимодействия с данными, представляя их в виде потока данных.  
