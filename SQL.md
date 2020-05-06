@@ -30,6 +30,7 @@
   + [GROUP BY](#GROUP-BY)
   + [HAVING](#HAVING)
   + [SEQUENCE](#SEQUENCE)
+  + [MERGE](#MERGE)
   + [CASE](#CASE)
 + [Ограничения целостности данных](#unique-constraints)
   + [CHECK](#CHECK)
@@ -381,6 +382,23 @@ MAXVALUE 150;
 SELECT nextval('serial');
 ```
 Для более подробного ознакомления с синтаксисом `SEQUENCE` рекомендуется обращаться к документации конкретной СУБД.  
+
+### MERGE
+Merge - это DML операция, позволяющая обновлять и вставлять данные одной таблицы - данными других таблиц. При слиянии таблиц проверяется условие, и если оно истинно, то выполняется `UPDATE`, а если нет - `INSERT`.  
+
+Ниже представлен пример данной команды в Oracle Database:  
+```sql
+merge into TABLE_CAR car
+using (select (select ID from TABLE_ENGINE where NAME = '8V')       as ENGINEID,
+              'Heat engine'                                         as TYPE
+      from DUAL) eng
+on (car.TYPE = eng.TYPE)
+when matched then
+    update set ENGEENID = eng.ENGINEID
+when not matched then
+    insert (ENGINE) values (eng.ENGINEID);
+```
+Предложение `USING` - определяет набор обновляемых или вставляемых данных. Может быть таблицей, представлением или подзапросом.  
 
 ### CASE
 `CASE` представляет собой общее условное выражение, напоминающее операторы _if/else_ в других языках программирования.
