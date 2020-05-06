@@ -394,7 +394,7 @@ using (select (select ID from TABLE_ENGINE where NAME = '8V')       as ENGINEID,
       from DUAL) eng
 on (car.TYPE = eng.TYPE)
 when matched then
-    update set ENGEENID = eng.ENGINEID
+    update set ENGINEID = eng.ENGINEID
 when not matched then
     insert (ENGINE) values (eng.ENGINEID);
 ```
