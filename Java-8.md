@@ -114,7 +114,7 @@ class JavaDeveloper implements Developer {
 public class DefaultAndStaticApp {
     public static void main(String[] args) {
         JavaDeveloper developer = new JavaDeveloper();
-        developer.write(); // Warning: Static method may be invoked on containing interface class only
+        developer.write(); // Static method may be invoked on containing interface class only
 
     }
 }
