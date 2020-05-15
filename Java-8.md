@@ -1,4 +1,5 @@
 # Contents
++ [Static and Default Methods in Interfaces](#Static-and-Default-Methods-in-Interfaces)
 + [Lambda](#Lambda)
 + [Functional Interface](#Functional-Interface)
   + [Встроенные функциональные интерфейсы](#Встроенные-функциональные-интерфейсы)
@@ -34,6 +35,91 @@
       + [average](#average)
       + [orElse](#orElse)
 + [Sources](#Sources)  
+
+# Static and Default Methods in Interfaces
+В Java 8 появилась возможность реализовывать методы в интерфейсе. Такие методы называются default и static.  
+
+## Default method
+Методы по умолчанию (default) - создаются как и обычные методы, но с ключевым словом `default`:   
+```java
+interface Developer {
+    default void write() {
+        System.out.println("Java developer writes Java code");
+    }
+}
+```
+Вызвать такой метод можно с помощью создания экземпляра:  
+```java
+        Developer developer = new Developer() {};
+        developer.write(); // Java developer writes Java code
+```
+
+При реализации интерфейса, методы по умолчанию можно также переопределять, но это не обязательно:  
+```java
+interface Developer {
+    default void write() {
+        System.out.println("Java developer writes Java code");
+    }
+}
+
+class JavaDeveloper implements Developer {
+
+}
+
+class PythonDeveloper implements Developer {
+    @Override
+    public void write() {
+        System.out.println("Python developer writes Python code");
+    }
+}
+
+
+public class DefaultAndStaticApp {
+    public static void main(String[] args) {
+        JavaDeveloper javaDeveloper = new JavaDeveloper();
+        PythonDeveloper pythonDeveloper = new PythonDeveloper();
+
+        javaDeveloper.write(); // Java developer writes Java code
+        pythonDeveloper.write(); // Python developer writes Python code
+    }
+}
+```
+Но есть один нюанс, если класс реализует два и более интерфейса с одинаковыми именами default-методов - мы увидим ошибку компиляции.  
+
+## Static method
+Статические методы (static) - создаются аналогично обычным статическим методам:  
+```java
+interface Developer {
+    static void write() {
+        System.out.println("Java developer writes Java code");
+    }
+}
+```
+И вызываются по имени объекта:  
+```java
+        Developer.write(); // Java developer writes Java code
+```
+Переопределить или вызвать статический метод в классе наследнике нельзя:  
+```java
+interface Developer {
+    static void write() {
+        System.out.println("Java developer writes Java code");
+    }
+}
+
+class JavaDeveloper implements Developer {
+    // No methods to implement have been found
+}
+
+public class DefaultAndStaticApp {
+    public static void main(String[] args) {
+        JavaDeveloper developer = new JavaDeveloper();
+        developer.write(); // Warning: Static method may be invoked on containing interface class only
+
+    }
+}
+```
+
 
 # Lambda
 **Лямбда-выражение** - это набор инструкций, более удобная замена анонимным классам. Лямбда-выражение не выполняется само по себе, а реализует абстрактный метод, определенный в **функциональном интерфейсе**.  
