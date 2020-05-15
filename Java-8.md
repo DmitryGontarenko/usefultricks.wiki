@@ -34,7 +34,7 @@
       + [sum](#sum)
       + [average](#average)
       + [orElse](#orElse)
-+ [Map](#Map)  
++ [Map methods](#Map-methods)  
 + [Sources](#Sources)  
 
 # Static and Default Methods in Interfaces
@@ -701,7 +701,7 @@ Stream API предлагает два вида методов:
         System.out.println(integer); // 0
 ```
 
-# Map
+# Map methods
 https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
 ### pulIfAbsent
 До Java 8:  
