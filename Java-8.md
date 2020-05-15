@@ -34,6 +34,7 @@
       + [sum](#sum)
       + [average](#average)
       + [orElse](#orElse)
++ [Map](#Map)  
 + [Sources](#Sources)  
 
 # Static and Default Methods in Interfaces
@@ -698,6 +699,79 @@ Stream API предлагает два вида методов:
                 .findFirst()
                 .orElse(0);
         System.out.println(integer); // 0
+```
+
+# Map
+https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
+### pulIfAbsent
+До Java 8:  
+```java
+        Map<String, String> map = new HashMap<>();
+        if (map.get("name") == null) {
+            map.put("name", "John");
+        }
+```
+После Java 8:
+```java
+        Map<String, String> map = new HashMap<>();
+        map.putIfAbsent("name", "John");
+```
+
+### computeIfPresent
+```java
+        Map<String, String> map = new HashMap<>();
+        map.put("name", "John");
+
+        map.computeIfPresent("name", (key, value) -> key + ": " + value);
+        System.out.println(map.get("name")); // name: John
+```
+
+### computeIfAbsent
+```java
+        Map<String, String> map = new HashMap<>();
+
+        map.computeIfAbsent("key", key -> key + ": " + "new value");
+        System.out.println(map.get("key")); // key: new value
+```
+```java
+        Map<String, String> map = new HashMap<>();
+        map.put("key", "value");
+
+        map.computeIfAbsent("key", key -> key + ": " + "new value");
+        System.out.println(map.get("key")); // value
+```
+
+### remove
+```java
+        Map<String, String> map = new HashMap<>();
+        map.put("name", "John");
+
+        map.remove("name", "John");
+        System.out.println(map.get("name")); // null
+```
+
+### getOrDefault
+```java
+        Map<String, String> map = new HashMap<>();
+        map.put("name", "John");
+
+        String value = map.getOrDefault("some key", "default value");
+        System.out.println(value); // default value
+```
+
+### merge
+```java
+        Map<String, String> map = new HashMap<>();
+        map.put("name", "John");
+
+        map.merge("name", " Wick", (oldValue, newValue) -> oldValue + newValue);
+        System.out.println(map.get("name")); // John Wick
+```
+```java
+        Map<String, String> map = new HashMap<>();
+
+        map.merge("name", " Wick", (oldValue, newValue) -> oldValue + newValue);
+        System.out.println(map.get("name")); // Wick
 ```
 
 # Sources
