@@ -703,7 +703,9 @@ Stream API предлагает два вида методов:
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
 2. [Metanit. Лямбда-выражения](https://metanit.com/java/tutorial/9.1.php)  
-3. [YouTube. Java Lambdas](https://www.youtube.com/playlist?list=PLGbj5Xe61j2DV4uqwxFKTOFdULKsWSYKk)
+3. [YouTube. Java Lambdas](https://www.youtube.com/playlist?list=PLGbj5Xe61j2DV4uqwxFKTOFdULKsWSYKk)  
+4. [Vertex. Java 8 Учебник: теория и примеры](https://vertex-academy.com/tutorials/ru/java-8-uchebnik/)  
+5. [Habr. Новое в Java 8](https://habr.com/ru/post/216431/)
 
 
 
