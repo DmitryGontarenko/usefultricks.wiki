@@ -702,9 +702,10 @@ Stream API предлагает два вида методов:
 ```
 
 # Map methods
-https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
+В Java 8 для Map было добавлено несколько новых методов.  
 ### pulIfAbsent
-До Java 8:  
+`pulIfAbsent()` - позволяет добавить пару в Map, **если ее там нет**:  
+До Java 8 нам пришлось бы проверять эту условие вручную:  
 ```java
         Map<String, String> map = new HashMap<>();
         if (map.get("name") == null) {
@@ -718,6 +719,7 @@ https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
 ```
 
 ### computeIfPresent
+`computeIfPresent()` - позволяет произвести какое-либо действие со значением в Map, **если оно там есть**:  
 ```java
         Map<String, String> map = new HashMap<>();
         map.put("name", "John");
@@ -725,14 +727,17 @@ https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
         map.computeIfPresent("name", (key, value) -> key + ": " + value);
         System.out.println(map.get("name")); // name: John
 ```
+В данном случае мы объединили ключ и значение Map.  
 
 ### computeIfAbsent
+`computeIfPresent()` - позволяет произвести какое-либо действие со значением в Map, **если его там нет**:  
 ```java
         Map<String, String> map = new HashMap<>();
 
         map.computeIfAbsent("key", key -> key + ": " + "new value");
         System.out.println(map.get("key")); // key: new value
 ```
+В том случае, если значение есть, то оно как обычно выведется по ключу:  
 ```java
         Map<String, String> map = new HashMap<>();
         map.put("key", "value");
@@ -742,6 +747,7 @@ https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
 ```
 
 ### remove
+`remove()` - позволяет удалить пару из Map, если переданные для этого в метод ключ и значения полностью совпадают:  
 ```java
         Map<String, String> map = new HashMap<>();
         map.put("name", "John");
@@ -751,6 +757,7 @@ https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
 ```
 
 ### getOrDefault
+`getOrDefault()` - позволяет вернуть значение по умолчанию, если значения с переданным ключем нет:  
 ```java
         Map<String, String> map = new HashMap<>();
         map.put("name", "John");
@@ -760,6 +767,7 @@ https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
 ```
 
 ### merge
+`merge()` - позволяет по ключу объединить в Map одно значение с другим:  
 ```java
         Map<String, String> map = new HashMap<>();
         map.put("name", "John");
@@ -767,6 +775,7 @@ https://vertex-academy.com/tutorials/ru/java-8-novye-metody-map/
         map.merge("name", " Wick", (oldValue, newValue) -> oldValue + newValue);
         System.out.println(map.get("name")); // John Wick
 ```
+Если такой пары в Map нет, она будет создана:  
 ```java
         Map<String, String> map = new HashMap<>();
 
