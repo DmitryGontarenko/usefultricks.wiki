@@ -35,6 +35,7 @@
       + [average](#average)
       + [orElse](#orElse)
 + [Map methods](#Map-methods)  
++ [Data/Time API](#DataTimeAPI)
 + [Sources](#Sources)  
 
 # Static and Default Methods in Interfaces
@@ -782,6 +783,80 @@ Stream API предлагает два вида методов:
         map.merge("name", " Wick", (oldValue, newValue) -> oldValue + newValue);
         System.out.println(map.get("name")); // Wick
 ```
+
+# DataTimeAPI
+Java 8 содержит новое API для работы с датой и временем. В нем имеются неизменные, потокобезопасные классы, находящиеся в пакете java.time:  
+LocalDate - дата без времени и временных зон;  
+LocalTime - время без даты и временных зон;  
+LocalDateTime - дата и время без временных зон;  
+ZonedDateTime - дата и время с временной зоной;  
+DateTimeFormatter - формитирует даты в строки и наборот, только для классов java.time;  
+Instant - колличество секунд с Unix Epoch Time (с 00.00 01.01.1970);  
+Duration - продолжительность в секундах и наносекундах;  
+Period - период времени в годах, месяцах и днях;  
+TemporalAdjuster - корректировщих дат.  
+
+### Получить текущую дату/время.  
+Получение текущий даты/времени осуществляется с помощью статического метода `now()` для классов LocalDate, LocalTime и LocalDateTime:  
+```java
+        System.out.println(LocalDate.now()); // 2020-05-25
+        System.out.println(LocalTime.now()); // 17:01:40.762
+        System.out.println(LocalDateTime.now()); // 2020-05-25T17:01:40.762
+```
+## Задать дату/время.  
+Для установки нужной даты/времени используется статический метод `of()` для классов LocalDatem LocalTime и LocalDateTime. Значение передаваемых параметров отличаются и зависят от перечисленных классов:  
+```java
+        System.out.println(LocalDate.of(2014, 1, 1)); // 2014-01-01
+        System.out.println(LocalTime.of(12, 10)); // 12:10
+        System.out.println(LocalDateTime.of(2003, Month.JUNE, 6, 12, 10)); // 2003-06-06T12:10
+```
+
+## Добавить или отнять дату/время.  
+### LocalDate
+Для добавления в классе LocalDate существуют методы `plus()`, `plusDays()`, `plusWeeks()`, `plusMonth()` и `plusYears()`.  
+```java
+        System.out.println(LocalDate.now()); // 2020-05-25 (для сравнения)
+
+        System.out.println(LocalDate.now().plusDays(1)); // 2020-05-26
+        System.out.println(LocalDate.now().plusWeeks(2)); // 2020-06-08
+        System.out.println(LocalDate.now().plusMonths(3)); // 2020-08-25
+        System.out.println(LocalDate.now().plusYears(4)); // 2024-05-25
+
+        System.out.println(LocalDate.now().plus(Period.ofDays(5))); // 2020-05-30
+        System.out.println(LocalDate.now().plus(1, ChronoUnit.DECADES)); // 2030-05-25
+```
+Метод `plus()` принимает классы Period или Duration, либо количество того, что мы хотим добавить и ChronoUnit (Enum, который содержит значения от NANOS до FOREVER). Для LocalDate валидными из ChronoUnit являются только значения от DAYS до ERAS (т.е. только те, которые относятся к датам).   
+
+Что бы отнять значения в LocalDate существуют схожие методы - `minus()`, `minusDays()`, `minusWeeks()`, `minusMonths()` и `minusYears()`. Передача параметров для метода `minus()` действует по тем же правилам, что для и `plus()`.  
+
+Мы также можем прибавлять и отнимать отрицательные значения:  
+```java
+        System.out.println(LocalDate.now()); // 2020-05-25 (для сравнения)
+
+        System.out.println(LocalDate.now().plusDays(-5)); // 2020-05-20
+        System.out.println(LocalDate.now().minusDays(-5)); // 2020-05-30
+```
+
+### LocalTime
+Для добавления в классе LocalTime существуют методы `plus()`, `plusNanos()`, `plusSeconds()`, `plusMinutes()` и `plusHours()`.  
+```java
+        System.out.println(LocalTime.now()); // 17:56:21.484
+
+        System.out.println(LocalTime.now().plusNanos(100_000)); // 17:56:21.484100
+        System.out.println(LocalTime.now().plusSeconds(2500)); // 18:38:01.484
+        System.out.println(LocalTime.now().plusMinutes(120)); // 19:56:21.484
+        System.out.println(LocalTime.now().plusHours(12)); // 05:56:21.484
+        System.out.println(LocalTime.now().plus(Duration.ofHours(5))); // 22:56:21.484
+        System.out.println(LocalTime.now().plus(1, ChronoUnit.HALF_DAYS)); // 05:56:21.485
+```
+Значения ChronoUnit в данном случае считаются валидными от NANOS до HALF_DAYS (т.е. только значения времени). 
+ 
+Что бы отнять значения в LocalTime существуют схожие методы - `minus()`, `minusNanos()`, `minusSeconds()`, `minusMinutes()` и `minusHours()`. Передача параметров для метода `minus()` действует по тем же правилам, что для и `plus()`.  
+
+Прибавлять и отнимать отрицательные числа мы все также можем.  
+
+### LocalDateTime  
+Поскольку LocalDateTime это дата и время, то и методы для того что бы прибавлять/отнимать значения просто делегирются методам из LocalDate и LocalTime.  
 
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
