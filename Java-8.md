@@ -892,6 +892,24 @@ TemporalAdjuster - корректировщих дат.
 ```
 Стоит напомнить, что метода `compareTo()` возвращает тип `int` с результатом 1 - если второе число меньше, 0 - если равно и -1 - если больше.  
 
+# Форматирование дат
+При получении даты и времени мы можем задать собственный формат отображения.  
+Для этого используется метод `format()`, который принимает класс `DateTimeFormatter`.  
+Класс DateTimeFormatter имеет множество уже готовых форматов, но мы всегда можем задать свой собственный - используя символы даты и времени ([пример](https://docs.microsoft.com/ru-ru/office/vba/language/reference/user-interface-help/format-function-visual-basic-for-applications#date-symbols)).  
+```java
+        LocalDate localDate = LocalDate.now();
+        System.out.println(localDate.format(DateTimeFormatter.BASIC_ISO_DATE)); // 20200526
+        System.out.println(localDate.format(DateTimeFormatter.ISO_DATE)); // 2020-05-26
+        System.out.println(localDate.format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"))); // 26-мая-2020
+        System.out.println(localDate.format(DateTimeFormatter.ofPattern("dd-MMM-yyyy", Locale.FRANCE))); // 26-mai-2020
+
+        LocalTime localTime = LocalTime.now();
+        System.out.println(localTime.format(DateTimeFormatter.ofPattern("hh:mm:ss"))); // 10:09:06
+
+        LocalDateTime localDateTime = LocalDateTime.now();
+        System.out.println(localDateTime.format(DateTimeFormatter.ofPattern("E, dd-MM-yy hh:mm:ss"))); // Вт, 26-05-20 10:09:06
+```
+
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
 2. [Metanit. Лямбда-выражения](https://metanit.com/java/tutorial/9.1.php)  
