@@ -931,6 +931,46 @@ TemporalAdjuster - корректировщих дат.
         zones.forEach(System.out::println);
 ```
 
+## Duration
+Класс Duration позволяет измерить разницу во времени.  
+```java
+        Duration time = Duration.between(
+                LocalTime.now(), 
+                LocalTime.now().plusHours(1)
+        );
+        System.out.println(time.toHours()); // 1
+```
+Но существуют способы, с помощью которых можно сравнить и даты:  
+```java
+        LocalDate now = LocalDate.now(); // 2020-05-26
+        LocalDate nextBirthday = LocalDate.of(2020, 8, 2); // 2020-08-02
+
+        Duration duration = Duration.between(now.atStartOfDay(), nextBirthday.atStartOfDay());
+        System.out.println(duration.toDays()); // 68
+
+        long daysLeft = ChronoUnit.DAYS.between(now, nextBirthday);
+        System.out.println(daysLeft); // 68
+```
+
+## Period
+Класс Period позволяет получить временной промежуток между двумя датами. Но разница это будет получена в буквальном смысле, например:  
+```java
+        LocalDate now = LocalDate.now(); // 2020-05-26
+        LocalDate nextBirthday = LocalDate.of(2020, 8, 2); // 2020-08-02
+
+        Period period = Period.between(now, nextBirthday);
+        System.out.println(period.getDays()); // 7
+```
+Что бы получить "развернутый" результат временного промежутка, небоходимо будет поочередно вывести методы `period.getDays()`, `period.getMonths()` и `period.getYears()`.  
+```java
+        Period period = Period.between(now, nextBirthday);
+        System.out.println(
+                period.getDays() + "  days, " +
+                period.getMonths() + " months and " +
+                period.getYears() + " years left before the birthday"
+        ); // 7  days, 2 months and 0 years left before the birthday
+```
+
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
 2. [Metanit. Лямбда-выражения](https://metanit.com/java/tutorial/9.1.php)  
