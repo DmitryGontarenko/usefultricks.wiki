@@ -971,6 +971,29 @@ TemporalAdjuster - корректировщих дат.
         ); // 7  days, 2 months and 0 years left before the birthday
 ```
 
+## TemporalAdjusters
+Класс TemporalAdjusters позволяет получить какую-либо конкретную дату. Например, следующий понедельник месяца или последний день месяца.  
+```java
+        LocalDate localDate = LocalDate.of(2020, Month.JULY, 2);
+        TemporalAdjuster fourthFriday = TemporalAdjusters.dayOfWeekInMonth(4, DayOfWeek.FRIDAY);
+        TemporalAdjuster nextMonday = TemporalAdjusters.next(DayOfWeek.MONDAY);
+        TemporalAdjuster nextTuesday = TemporalAdjusters.nextOrSame(DayOfWeek.TUESDAY);
+        TemporalAdjuster previousMonday = TemporalAdjusters.previous(DayOfWeek.MONDAY);
+        TemporalAdjuster lastDayOfYear = TemporalAdjusters.lastDayOfYear();
+
+        System.out.println(localDate.with(fourthFriday)); // 2020-07-24
+        System.out.println(localDate.with(nextMonday)); // 2020-07-06
+        System.out.println(localDate.with(nextTuesday)); // 2020-07-07
+        System.out.println(localDate.with(previousMonday)); // 2020-06-29
+        System.out.println(localDate.with(lastDayOfYear)); // 2020-12-31
+```
+В данном примере рассматривается лишь малая часть из возможных методов.  
+Метод `dayOfWeekInMonth()` возвращает 4-ю пятницу месяца;  
+Метод `next()` возвращает следующий понедельник;  
+Метод `nextOrSame()` возвращает следующий вторник, но если условие совпадает с текущий датой, то вернется сегодяшняя дата;  
+Метод `previous()` возвращает предыдущий понедельник;  
+Метод `lastDayOfYear()` вернет дату последнего дня в году.  
+
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
 2. [Metanit. Лямбда-выражения](https://metanit.com/java/tutorial/9.1.php)  
