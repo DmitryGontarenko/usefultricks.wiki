@@ -859,7 +859,24 @@ TemporalAdjuster - корректировщих дат.
 Поскольку LocalDateTime это дата и время, то и методы для того что бы прибавлять/отнимать значения просто делегирются методам из LocalDate и LocalTime.  
 
 ## Сравнение дат
-Все три класса LocalDate. LocalTime и LocalDateTime можно сравнивать с помощью метода `compareTo()`, который переопределен в каждом из них. Сравнение идет от большей единицы к меньшей, в LocalTime от наносекунды до часа,  в LocalDate от года до дня, а в LocalDateTime от даты до времени.  
+Для сравнения даты и времени в классах LocalDate, LocalTime и LocalDateTime используются метода `isAfter()` и `isBefore()`.  
+```java
+        LocalDate today = LocalDate.now();
+        LocalDate _2018 = LocalDate.of(2017, 1, 1);
+        System.out.println(today.isAfter(_2018)); // true
+        System.out.println(today.isBefore(_2018)); // false
+
+        LocalTime now = LocalTime.now();
+        LocalTime hoursLater = now.minusHours(1);
+        System.out.println(now.isAfter(hoursLater)); // true
+        System.out.println(now.isBefore(hoursLater)); // false
+
+        LocalDateTime dateTimeNow = LocalDateTime.now();
+        LocalDateTime yearAgo = dateTimeNow.plusYears(1);
+        System.out.println(dateTimeNow.isAfter(yearAgo)); // false
+        System.out.println(dateTimeNow.isBefore(yearAgo)); // true
+```
+При сравнении используется метод `compareTo()`, который можно вызвать вручную. Он переопределен в каждом из классов (сравнивать их друг с другом нельзя). Сравнение идет от большей единицы к меньшей, в LocalTime от наносекунды до часа,  в LocalDate от года до дня, а в LocalDateTime от даты до времени.  
 ```java
         LocalDate today = LocalDate.now();
         LocalDate tomorrow = LocalDate.now().plusDays(1);
@@ -873,7 +890,7 @@ TemporalAdjuster - корректировщих дат.
         LocalDateTime localDateTime2 = LocalDateTime.now();
         System.out.println(localDateTime.compareTo(localDateTime2)); // 0 (равно)
 ```
-Стоит напомнить, что метода `compareTo()` возвращает 1 - если второе число меньше, 0 - если равно, -1 - если больше.  
+Стоит напомнить, что метода `compareTo()` возвращает тип `int` с результатом 1 - если второе число меньше, 0 - если равно и -1 - если больше.  
 
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
