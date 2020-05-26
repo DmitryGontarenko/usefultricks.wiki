@@ -858,6 +858,23 @@ TemporalAdjuster - корректировщих дат.
 ### LocalDateTime  
 Поскольку LocalDateTime это дата и время, то и методы для того что бы прибавлять/отнимать значения просто делегирются методам из LocalDate и LocalTime.  
 
+## Сравнение дат
+Все три класса LocalDate. LocalTime и LocalDateTime можно сравнивать с помощью метода `compareTo()`, который переопределен в каждом из них. Сравнение идет от большей единицы к меньшей, в LocalTime от наносекунды до часа,  в LocalDate от года до дня, а в LocalDateTime от даты до времени.  
+```java
+        LocalDate today = LocalDate.now();
+        LocalDate tomorrow = LocalDate.now().plusDays(1);
+        System.out.println(today.compareTo(tomorrow)); // -1 (больше)
+
+        LocalTime timeNow = LocalTime.now();
+        LocalTime hourLater = LocalTime.now().minusHours(1);
+        System.out.println(timeNow.compareTo(hourLater)); // 1 (меньше)
+
+        LocalDateTime localDateTime = LocalDateTime.now();
+        LocalDateTime localDateTime2 = LocalDateTime.now();
+        System.out.println(localDateTime.compareTo(localDateTime2)); // 0 (равно)
+```
+Стоит напомнить, что метода `compareTo()` возвращает 1 - если второе число меньше, 0 - если равно, -1 - если больше.  
+
 # Sources
 1. [YouTube. Лямбда-выражения в Java 8](https://www.youtube.com/watch?v=DNC6Lknn2AE)  
 2. [Metanit. Лямбда-выражения](https://metanit.com/java/tutorial/9.1.php)  
