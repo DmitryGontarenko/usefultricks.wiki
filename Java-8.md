@@ -892,7 +892,7 @@ TemporalAdjuster - корректировщих дат.
 ```
 Стоит напомнить, что метода `compareTo()` возвращает тип `int` с результатом 1 - если второе число меньше, 0 - если равно и -1 - если больше.  
 
-# Форматирование дат
+## Форматирование дат
 При получении даты и времени мы можем задать собственный формат отображения.  
 Для этого используется метод `format()`, который принимает класс `DateTimeFormatter`.  
 Класс DateTimeFormatter имеет множество уже готовых форматов, но мы всегда можем задать свой собственный - используя символы даты и времени ([пример](https://docs.microsoft.com/ru-ru/office/vba/language/reference/user-interface-help/format-function-visual-basic-for-applications#date-symbols)).  
@@ -908,6 +908,27 @@ TemporalAdjuster - корректировщих дат.
 
         LocalDateTime localDateTime = LocalDateTime.now();
         System.out.println(localDateTime.format(DateTimeFormatter.ofPattern("E, dd-MM-yy hh:mm:ss"))); // Вт, 26-05-20 10:09:06
+```
+
+## ZonedDateTime
+Для работы с временными зонами существует класс ZonedDateTime.  
+Он создается так же, как и остальные классы даты/времени, а внутри себя просто содержит LocalDateTime и ZoneId. Т.е. в нем уже существует возможность прибавить и отнять дату, сравнить дату/время или отформатировать вывод.    
+```java
+        ZonedDateTime zonedDateTime = ZonedDateTime.now();
+        System.out.println(zonedDateTime); // 2020-05-26T10:56:34.240+03:00[Europe/Moscow]
+
+        ZonedDateTime newYorkTime = ZonedDateTime.of(
+                LocalDate.of(2015, 1, 1),
+                LocalTime.of(15, 40),
+                ZoneId.of("America/New_York")
+        );
+        System.out.println(newYorkTime); // 2015-01-01T15:40-05:00[America/New_York]
+```
+
+Получить список id всех временных зон (без указания смещения по времени) можно с помощью цикла:  
+```java
+        List<String> zones = new ArrayList<>(ZoneId.getAvailableZoneIds());
+        zones.forEach(System.out::println);
 ```
 
 # Sources
