@@ -52,3 +52,66 @@ class GenericTest<T> {
         list.add("Hello");
         String text = list.get(0);
 ```
+
+## Generics extends
+Все Generics в коде существуют только в момент компиляции, а в момент выполнения (запуска программы) заменяются на тип `Object`. Тем самым Generic работают и помогают в поиске ошибок именно в моменте компиляции.   
+Исходя из этого, мы не можем вызвать у Обобщенного типа какой-либо кастомный метод (кроме методов самого класса Object).  
+
+Рассмотрим на примере - мы написали обобщенный класс и хотим вызвать в цикле метод из этого класса:  
+```java
+class Service<T> {
+    T[] array;
+
+    void display() {
+        for (T temp : array) {
+            temp.someMethod(); // Error: Cannot resolve method 'someMethod()'
+        }
+    }
+}
+```
+В таком случае мы получим ошибку компиляции, т.к. у класса Object отсутствует такой метод.  
+
+На помощью нам придет возможность наследования в Generics - `<T extends Class>`.  
+Рассмотрим готовый пример с использованием наследования:  
+```java
+/**
+ * Клиентский код
+ */
+public class GenericsApplication {
+    public static void main(String[] args) {
+        Backend[] backends = {
+                new Backend("Java"),
+                new Backend("Python")
+        };
+        Service<Developer> service = new Service<>(backends);
+        service.display(); // Developer writes Java code
+                           // Developer writes Python code
+    }
+}
+
+interface Developer {
+    void write();
+}
+
+@AllArgsConstructor
+class Backend implements Developer  {
+    private String language;
+
+    @Override
+    public void write() {
+        System.out.println("Developer writes " + language + " code");
+    }
+}
+
+@AllArgsConstructor
+class Service<T extends Developer> {
+    private T[] array;
+
+    void display() {
+        for (T temp : array) {
+            temp.write();
+        }
+    }
+}
+```
+В данном случае мы указали, что обобщенный тип `T` наследуется от типа `Developer` и может вызывать его методы.  
