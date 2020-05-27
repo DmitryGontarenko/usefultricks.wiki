@@ -1,7 +1,56 @@
++ [JVM, JRE, JDK](#JVM-JRE-JDK)
+  + [Windows Environment variables](#Windows-Environment-variables)
++ [JVM Memory Model](#JVM-Memory-Model)
+  + [Stack](#Stack)
+  + [Heap](#Heap)
+  + [JVM Generation](#JVM-Generation)
+  + [Non-heap](#Non-heap)
+  + [Minor & Major GC](#Minor--Major-GC)
+  + [Garbage Collectors](#Garbage-Collectors)
+    + [Serial GC](#Serial-GC)
+    + [Parallel GC](#Parallel-GC)
+    + [Concurrent Mark Sweep (CMS)](#Concurrent-Mark-Sweep-CMS)
+    + [G1 (Garbage First)](#g1-garbage-first)
+  + [Sources](#Sources)
++ [Access modifiers](#Access-modifiers)
++ [Data types](#Data-types)
+  + [Primitive](#Primitive)
+  + [Non-primitive](#Non-primitive)
+  + [Data types default values](#Data-types-default-values)
+  + [Wrappers](#Wrappers)
++ [Autoboxing & Unboxing](#Autoboxing--Unboxing)
+  + [Autoboxing](#Autoboxing)
+  + [Unboxing](#Unboxing)
++ [Type Casting](#Type-Casting)
++ [Overriding & Overloading](#Overriding--Overloading)
++ [Initialization block](#Initialization-block)
++ [Abstract modifier](#Abstract-modifier)
++ [Static modifier](#Static-modifier)
++ [Final modifier](#Final-modifier)
++ [Interface](#Interface)
+  + [Interface-marker](#Interface-marker)
++ [Enum](#Enum)
++ [VarArgs](#VarArgs)
++ [Array](#Array)
++ [Exceptions](#Exceptions)
+  + [Custom exceptions](#Custom-exceptions)
++ [Collections](#Collections)
+  + [List](#List)
+  + [Set](#Set)
+  + [Queue](#Queue)
+  + [Map](#Map)
++ [Object](#Object)
+  + [equals](#equals)
+  + [Сравнение строк](#String-comparison)
+  + [hashCode](#hashCode)
++ [Comparable and Comparator](#Comparable-and-Comparator)
+  + [Comparator](#Comparator)
+  + [Comparator in Java 8](#Comparator-in-Java 8)
++ [Nested classes](#Nested-classes)
+
 [Comparable and Comparator](#Comparable-and-Comparator)
 
-# Java SE
-## JVM, JRE, JDK
+# JVM, JRE, JDK
 **JVM** (Java Virtual Machine) - основная часть исполняющей системы Java, это виртуальная машина, которая исполняет байт-код Java, предварительно созданный из исходного кода Java-программы компилятором Java (javac). JVM может также использоваться для выполнения программ, написанных на других языках программирования.  
 _Программы, предназначенные для запуска на JVM, должны быть скомпилированы в виде файлов «.class». Программа может состоять из множества классов, размещённых в различных файлах. Для облегчения размещения больших программ, часть файлов вида «.class» может быть упакована вместе в так называемом «.jar»-файле (сокращение от «Java Archive»)._  
 
@@ -116,7 +165,7 @@ Minor Collect для Young Generation происходит аналогично 
 При заполнении всех регионов, G1 выполнит полную сборку мусора во всем heap с остановкой всех потоков.  
 `-XX:+UseG1GC` - запуск G1  
 
-### Источники:  
+### Sources
 [Habr: про устройство памяти и GC в целом (Дюк, вынеси мусор! Часть 1)](https://habr.com/en/post/269621/)  
 [Habr: подробно о Serial и Parallel GC (Дюк, вынеси мусор! Часть 2)](https://habr.com/en/post/269707/)  
 [Habr: подробно о CMS и G1 GC (Дюк, вынеси мусор! Часть 3)](https://habr.com/en/post/269863/)  
@@ -547,7 +596,7 @@ void method(int...array) {...} // 2
 Блоки `catch` и явный `finally` выполняются уже после того, как закрываются ресурсы в неявном `finally`;  
 _Под ресурсами подразумеваются сущности, реализующие интерфейс java.lang.Autocloseable._
 
-### Собственные исключения
+### Custom exceptions
 Так же можно создавать собственные исключения. Для этого нужно наследоваться от класса `Exception` и переопределить необходимые методы класса `Throwable`.  
 Создадим собственный класс:    
 ```java
@@ -571,8 +620,8 @@ Java Collections Framework - иерархия интерфейсов и их р�
 `Collection` - содержит простые последовательные наборы элементов. Этот интерфейс расширяет интерфейсы `List`, `Set` и `Queue`.    
 `Map` - содержит наборы пар "ключ-значение" (словари).  
 
-### Интерфейс List
-Представляет собой неупорядоченную коллекцию. Элементы такой коллекции пронумерованы, начиная с нуля, к ним можно обаратиться по индексу. Так же допустимо хранение дубликатов, результатом поиска по таким значениям будет первый найденный результат.    
+### List
+Интерфейс представляет собой неупорядоченную коллекцию. Элементы такой коллекции пронумерованы, начиная с нуля, к ним можно обаратиться по индексу. Так же допустимо хранение дубликатов, результатом поиска по таким значениям будет первый найденный результат.    
 Реализации интерфейса List:  
 + **ArrayList** - реализован в виде обычного массива.  
 `ArrayList` в сравнении с обычными массивами теряют в производительности из за возможности автоматического увеличения и сопутствующих проверок.  
@@ -580,19 +629,19 @@ Java Collections Framework - иерархия интерфейсов и их р�
 + **Vector** - динамический массив, все операции синхронизированы. Удваивает свой размер, когда заканчивается память. Не рекомендуется использовать, если не требуется достижения потокобезопасности.  
 + **Stack** - данная коллекцию является расширением `Vector`, работает про принципу LIFO.  
 
-### Интерфейс Set
-Представляет собой коллекцию, которая не может содержать дублируемые значения.  
+### Set
+Интерфейс представляет собой коллекцию, которая не может содержать дублируемые значения.  
 Реализации интерфейса Set:  
 + **HashSet** - базируется на `HashMap`. Внутри использует объект `HashMap` для хранения данных. В качестве ключа используется добавляемый элемент, а в качестве значения — объект-пустышка (`new Object()`). Данная реализация не является упорядоченной.    
 + **LinkedHashSet** - отличается от HashSet только тем, что в основе лежит `LinkedHashMap` вместо `HashSet`. Благодаря этому отличию порядок элементов при обходе коллекции является идентичным порядку добавления элементов.
 + **TreeSet** - базируется на `HashMap`.  
 
-### Интерфейс Queue
+### Queue
 Этот интерфейс описывает коллекции с предопределённым способом вставки и извлечения элементов — очереди FIFO (first-in-first-out). Помимо методов, определённых в интерфейсе `Collection`, определяет дополнительные методы для извлечения и добавления элементов в очередь.  
 Реализации интерфейса Queue:  
 + **PriorityQueue** - хранит элементы либо в естественном порядке (natural order) либо в соответсвии с `Comparator`, переданым в конструктор. Данная коллекция не поддерживает null в качестве элементов.  
 
-### Интерфейс Map  
+### Map  
 `Map<K, V>` - этот интерфейс представляет собой структуру, где каждый элемент представляет собой пару "ключ-значение". При этом все ключи уникальны в рамках объекта `Map`. Если в `Map` положить значение с одинаковым ключем, старое значение будет перезаписанно. Интерфейс `Map` НЕ расширяет интерфейс `Collections`.  
 Реализации интерфейса Map:  
 + **HashMap** - основана на хеш-таблицах. `HashMap` не синхронезирована, может содежать значения `null` для ключей и значений. Данная реализация не является упорядоченной.  
@@ -605,7 +654,7 @@ Java Collections Framework - иерархия интерфейсов и их р�
 [Справочник по Java Collections Framework](https://habr.com/en/post/237043/)  
 [Коллекции в Java](http://www.quizful.net/post/Java-Collections)  
 
-# Класс Object
+# Object
 ## equals  
 **Попробуем сравнить два объекта с помощью оператора** `==`:  
 ```java
@@ -651,7 +700,7 @@ class Car {
 System.out.println(car1.equals(car2)); // true
 ```  
 
-### Сравнение строк
+### String comparison
 Рассмотрим следующий пример сравнения с помощью оператора `==`:  
 ```java
         String text1 = "Строка для проверки";
@@ -876,7 +925,7 @@ public class EmployeesAgeComparator implements Comparator<Employees> {
 `Comparable` используется для естественной сортировки, которая будет использоваться в большестве случаев.  
 `Comparator` добавляет гибкости и позволяет создать свои собственные методы сортировки, при этом не меняя уже существующий код.  
 
-### Comparator в Java 8
+### Comparator in Java 8
 Java 8 добавила ряд изменений, которые повлияли на работу с сортировкой:  
 во-первых, добавился метод `List.sort(comparator)`, который позволяет передавать компаратор "напрямую" коллекции, например:  
 ```java
