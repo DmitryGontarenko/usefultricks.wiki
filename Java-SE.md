@@ -45,7 +45,7 @@
   + [hashCode](#hashCode)
 + [Comparable and Comparator](#Comparable-and-Comparator)
   + [Comparator](#Comparator)
-  + [Comparator in Java 8](#Comparator-in-Java 8)
+  + [Comparator in Java 8](#Comparator-in-Java-8)
 + [Nested classes](#Nested-classes)
 
 [Comparable and Comparator](#Comparable-and-Comparator)
