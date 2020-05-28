@@ -81,6 +81,41 @@ class Pair<K, V> {
 }
 ```
 
+## Generic methods
+Обобщенные методы - это методы, которые могут использовать свои собственные параметры типа. Область действия таких параметров будет ограничена методом, в котором они объявлены.  
+Параметры указываются внутри угловых скобок, перед типом возвращаемого значения, например:  
+`public static <V> int method(V value);`  
+
+Рассмотрим на примере:  
+```java
+public class GenericsApp {
+    public static void main(String[] args) {
+        Pair<Integer, String> p1 = new Pair<>(1, "Sarah");
+        Pair<Integer, String> p2 = new Pair<>(1, "Sarah");
+
+        boolean result = Service.compare(p1, p2);
+        System.out.println(result); // true
+    }
+}
+
+@AllArgsConstructor
+class Pait<K, V> {
+    private K key;
+    private V value;
+}
+
+class Service {
+    public static <K, V> boolean compare(Pair<K, V> p1, Pair<K, V> p2) {
+        return p1.getKey().equals(p2.getKey()) &&
+               p2.getValue().equals(p2.getValue());
+    }
+}
+```
+Полный синтаксис для вызова метода будет с использованием ковычек перед именем самого метода, но этого указывать не обязательно:  
+```java
+boolean result2 = Service.<Integer, String>compare(p1, p2);
+```
+
 ## Generics extends
 Все Generics в коде существуют только в момент компиляции, а в момент выполнения (запуска программы) заменяются на тип `Object`. Тем самым Generic работают и помогают в поиске ошибок именно в моменте компиляции.   
 Исходя из этого, мы не можем вызвать у Обобщенного типа какой-либо кастомный метод (кроме методов самого класса Object).  
