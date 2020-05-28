@@ -14,7 +14,14 @@ public class GenericsApplication {
 }
 
 class GenericTest<T> {
-    T obj;
+    private T obj;
+
+    /**
+     * Пример обобщенного типа в качестве возвращаемого значения
+     */
+    public T getObj() {
+        return obj;
+    }
 
     public GenericTest(T obj) {
         this.obj = obj;
