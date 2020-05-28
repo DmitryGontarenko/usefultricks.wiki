@@ -5,8 +5,8 @@ Generics (обобщения) - обобщения позволяют типам
 ```java
 public class GenericsApplication {
     public static void main(String[] args) {
-        GenericTest<String> t1 = new GenericTest("Paul");
-        GenericTest<Integer> t2 = new GenericTest(17);
+        GenericTest<String> t1 = new GenericTest<>("Paul");
+        GenericTest<Integer> t2 = new GenericTest<>(17);
 
         t1.display(); // Paul
         t2.display(); // 17
@@ -46,18 +46,39 @@ class GenericTest<T> {
         String text = (String) t1.obj; // ClassCastException: java.lang.Integer cannot be cast to java.lang.String
 ```  
 
-Рассмотрим еще один пример с коллекцией.  
-Следующий код без использования обобщений требует явного приведения типа:  
+### Multiple Type Parameters
+Generic-класс может иметь несколько параметров типа.  
+Например, создадим класс, который будет хранить пару ключ-значение:  
 ```java
-        List list = new ArrayList();
-        list.add("Hello");
-        String text = (String) list.get(0);
-```
-При использовании обобщений приведение типов не требуется:  
-```java
-        List<String> list = new ArrayList<>();
-        list.add("Hello");
-        String text = list.get(0);
+public class GenericsApplication {
+    public static void main(String[] args) {
+        Pair<String, Integer> pair1 = new Pair<>("Sarah", 18);
+        Pair<String, String> pair2 = new Pair<>("Russia", "st. Petersburg");
+
+        System.out.println("Name: " + pair1.getKey() + ", age: " + pair1.getValue()); 
+        // Name: Sarah, age: 18
+        System.out.println("Country: " + pair2.getKey() + ", city: " + pair2.getValue()); 
+        // Country: Russia, city: st. Petersburg
+    }
+}
+
+class Pair<K, V> {
+    private K key;
+    private V value;
+
+    public Pair(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+
+    public K getKey() {
+        return key;
+    }
+
+    public V getValue() {
+        return value;
+    }
+}
 ```
 
 ## Generics extends
@@ -122,3 +143,10 @@ class Service<T extends Developer> {
 }
 ```
 В данном случае мы указали, что обобщенный тип `T` наследуется от типа `Developer` и может вызывать его методы.  
+
+### The Diamond
+The Diamond (или ромб) - в Java 7+ можно заменить парамеры типа, необходимые для вызова конструктора, пустым набором параметров`<>`, если компилятор может вывести эти аргументы из контекста.  
+Например, можно создать экземпляр класса `GenericTest` следующим образом:
+```java
+        GenericTest<String> stringGenericTest = new GenericTest<>("Paul");
+```
