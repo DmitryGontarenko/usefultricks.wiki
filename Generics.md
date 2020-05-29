@@ -197,4 +197,121 @@ class F <T extends A & B, U extends C> { /* ... */ }
 ## Wildcards
 В Generics коде символ знак вопроса `?` называется wildcard и представляет неизвестный тип. Это значит
 Wildcard можно использовать в качестве типа параметра, поля или локальной переменной.  
-_Когда в одном методе, в качестве параметров передаются экземпляры Generics-классов с разными типами Generics - необходимо использовать Wildcard_
+
+Например, когда в одном методе, в качестве параметров передаются экземпляры Generics-классов с разными generics-типами - необходимо использовать Wildcard:  
+```java
+public class WildcardApp {
+    public static void main(String[] args) {
+        Employee[] arrays1 = { new Fullday(16), new Fullday(43), new Fullday(25) };
+        Employee[] arrays2 = { new Partday(24), new Partday(21), new Partday(19) };
+
+        Util<Employee> u1 = new Util<>(arrays1);
+        Util<Employee> u2 = new Util<>(arrays2);
+
+        Util.compare(u1, u2); // 20
+    }
+}
+
+interface Employee {
+    int getAge();
+}
+
+@AllArgsConstructor
+class Fullday implements Employee {
+    private int age;
+
+    @Override
+    public int getAge() {
+        return age;
+    }
+}
+
+@AllArgsConstructor
+class Partday implements Employee {
+    private int age;
+
+    @Override
+    public int getAge() {
+        return age;
+    }
+}
+
+@AllArgsConstructor
+class Util<T extends Employee> {
+    private T[] ages;
+
+    static void compare(Util<?> a1, Util<?> a2) {
+        System.out.println(a1.countAge() - a2.countAge());
+    }
+
+    private int countAge() {
+        int sum = 0;
+        for (T temp : ages) {
+            sum += temp.getAge();
+        }
+        return sum;
+    }
+}
+```
+
+Есть несколько типов Wildcard:  
++ Unbounded - тип класса для подстановки ничем не ограничивается, например `List<?>`;  
++ Upper-bounded - с помощью ключевого слова `extends`, для типа класса при подстановке указывается верхняя граница, например `List<? extends Class>`;  
++ Lower-bounded - с помощью ключевого слова `super`, для типа класса при подстановке указывается нижняя границы, например `List<? super Class>`.  
+
+Подробнее можно увидить на примере:  
+```java
+public class WildcardApp {
+    public static void main(String[] args) {
+        List<A> aList = new ArrayList<>();
+        List<B> bList = new ArrayList<>();
+        List<C> cList = new ArrayList<>();
+
+        // List<? extends A> a
+        Service.upper(aList);
+        Service.upper(bList);
+        Service.upper(cList);
+
+        // List<? super B> c
+        Service.lower(aList);
+        Service.lower(bList);
+        Service.lower(cList); // Compile Error - метод не может принять тип класса С
+
+        // List<?> list
+        Service.unbounded(aList);
+        Service.unbounded(bList);
+        Service.unbounded(cList);
+        Service.unbounded(new ArrayList<String>()); // Ошибки нет, метод может принять даже тип класса String
+    }
+}
+
+
+interface A { /* ... */  }
+
+class B implements A { /* ... */ }
+
+class C extends B { /* ... */ }
+
+class Service {
+    public static void upper(List<? extends A> a) {
+        /*
+        Данный метод в качестве параметра может принимать
+        интерфейс А и все его реализации
+         */
+    }
+
+    public static void lower(List<? super B> c) {
+        /*
+        Данный метод в качестве параметра может принимать
+        только класс B и его подклассы
+         */
+    }
+
+    public static void unbounded(List<?> list) {
+        /*
+        Данный метод в качестве параметра может принимать
+        любой тип
+         */
+    }
+}
+```
