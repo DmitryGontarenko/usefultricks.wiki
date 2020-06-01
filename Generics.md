@@ -1,3 +1,13 @@
++ [About generics](#About-generics)
+  + [Multiple Type Parameters](#Multiple-Type-Parameters)
++ [Generic methods](#Generic-methods)
++ [Generics extends](#Generics-extends)
+  + [Multiple extends](#Multiple-extends)
++ [Wildcards](#Wildcards)
++ [Polymorphism and Generics](#Polymorphism-and-Generics)
++ [Sources](#Sources)
+
+## About generics
 Generics (обобщения) - обобщения позволяют типам (классам и интерфейсам) быть параметрами при определении класов, интерфейсов и методов. Передача разных параметров дает нам возможность повторно использовать один и тот же код.  
 Еще одно преимущеста обобщений в том, что они позволяют предотвращать ошибки времени выполнения (runtime) при приобразовании типов, переводя такие ошибки в ошибки компиляции (compile exception). Это намного упрощает поиск ошибок и делает код безопаснее.  
 
@@ -316,7 +326,7 @@ class Service {
 }
 ```
 
-### Polymorphism and Generics
+## Polymorphism and Generics
 Полиморфизм в Обобщениях по разному может работать с массивами и коллекциями.  
 Например, у нас есть следующая структура классов:  
 ```java
@@ -380,3 +390,7 @@ class C implements A { /* ... */ }
     List<B> bList = new ArrayList<>();
     Service.lower(bList); // 1
 ```
+
+## Sources
+1. [SmartMe University. Обобщения](https://coursehunter.net/course/java-gr8)  
+2. [Java Documentation. Generics](https://docs.oracle.com/javase/tutorial/java/generics/index.html)  
