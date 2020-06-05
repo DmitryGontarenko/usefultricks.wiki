@@ -4,7 +4,17 @@ ORM (Object-Relational Mapping, объектно-реляционное отоб
 
 Hibernate - реализация JPA, предназначенная для решения задач объектно-реляционного отображения (ORM). Hibernate можно использоват как для создания таблиц с нуля, так и для работы с уже готовыми таблицами. Библиотека решает задачу связи классов Java с таблицами базы данных, предоставляет средства для автоматической генерации, обновления набора таблиц, построения запросов, обработки полученных, автоматизирует генерацию SQL-запросов. Hibernate использует SQL-подобный языка HQL.  
 
-### Configuration
+### Set Up
+Устанавливам Maven зависимости:  
+```xml
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>5.4.9.Final</version>
+        </dependency>
+```
+
+### Configuration Object
 Configuration Object - это первый объект Hibernate, который создается в любом Hibernate-приложении. Обычно создается только один раз во время инициализации приложения. Он представляет файл конфигурации или свойств, требуемый Hibernate.  
 Объект конфигурации предоставляет два ключевых компонента:  
 + Database Connection - соединение с базой данных устанавливается через один или несколько конфигурационных файлов - `hibernate.properties` и `hibernate.cfg.xml`;  
@@ -15,21 +25,21 @@ configuration.configure(); // чтение конфигурации из фай�
 ```
 Экземпляр класса Configuration задуман как объект времени конфигурации (configuration-time). Он создается во время конфигурации и уничтожается как только построен экземпляр класса SessionFactory.  
 
-### SessionFactory 
+### SessionFactory Object
 SessionFactory Object - после того, как экземпляр класса Configuration "прочитает" все конфигурации, приложение получит фабрику `SessionFactory` для создания объекта `Session`.  
 SessionFactory является потокобезопасным объектом и используется всеми потоками приложения. На каждую базу данных с использованием отдельного файла конфигурации потребуется один объект SessionFactory.  
 ```java
 SessionFactory sessionFactory = configuration.buildSessionFactory();
 ```
 
-### Session
+### Session Object
 Session Object - сессия используется для получения физического соединения с базой данных. Объект `Session` является легковесным и предназначен для реализации каждый раз, когда необходимо взаимодействие с базой данных.  
 Объекты сеанса не должны оставаться открытыми в течение длительного времени, потому что они обычно не являются потокобезопасными, и их следует создавать и уничтожать по мере необходимости.  
 ```java
 Session session = sessionFactory.openSession();
 ```
 
-### Transaction
+### Transaction Object
 Transaction Object - транзакция представляет собой объект для работы с базой данных, и большинство СУБД поддерживает функциональность транзакций.  
 ```java
 Transaction transaction = session.beginTransaction();
@@ -49,5 +59,49 @@ transaction.commit();
         transaction.commit();
     }
 ```
-### Query
+
+Код целиком (более правильная версия):  
+```java
+    public void saveCar(Car car) {
+        Configuration configuration = new Configuration().configure();
+        SessionFactory sessionFactory = configuration.buildSessionFactory();
+        Session session = sessionFactory.openSession();
+
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+            session.save(car);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback(); // откатываем изменения в случае ошибки
+        } finally {
+            session.close(); // закрываем сессию
+        }
+    }
+```
+### Query Object
 Query Object - объекты запросов используют SQL или язык запросов Hibernate (HQL) для извлечения данных из базы данных и создания объектов. Экземпляр Query используется для привязки параметров запроса, ограничения количества результатов, возвращаемых запросом, и, наконец, для выполнения запроса.  
+
+## Configuration
+Hibernate требуется знать - где найти информацию о маппинге, которая определяет, как Java классы связаны с таблицами базы данных. Hibernate также требует конфигурацию, которая содержит набора параметров, связанных с базой данных.  
+Вся такая информация обычно предоставляется в виде стандартного файла свойств Java с именем `hibernate.properties` или в виде файла XML с именем `hibernate.cfg.xml`.  
+
+Рассмотрим создания Hibernate конфигурации и основных параметров с помощью XML в файле `hibernate.cfg.xml`.  
+В примере используется база данных H2:   
+```xml
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.dialect">org.hibernate.dialect.H2Dialect</property>
+        <property name="connection.url">jdbc:h2:mem:testdb</property>
+        <property name="connection.driver_class">org.h2.Driver</property>
+        <property name="connection.username">sa</property>
+        <property name="connection.password"></property>
+    </session-factory>
+</hibernate-configuration>
+```
