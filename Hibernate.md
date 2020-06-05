@@ -152,7 +152,7 @@ create table CAR (
 ```
 Таким образом, мы получили конфигурацию, в которой объект класса `Car` полностью сопостовим с таблицой `CAR` из базы данных.  
 
-### Examples
+### Examples 1
 После создания таблицы `CAR`, класса `Car`, а также конфигурационных файлов `hibernate.cfg.xml` и `Car.hbm.xml` - рассмотрим несколько методов для работы с БД на реальном примере:  
 ```java
 public class Controller {
@@ -209,3 +209,74 @@ public class Controller {
     }
 }
 ```
+
+## Annotations
+В примерах ранее было показано, как Hibernate использует XML-файл конфигурации для маппинга данных из POJO-классов в таблицы базы данных и наоборот.  
+Hibernate-аннотации - это удобный способ маппинга POJO и таблиц, без использования XML-файлов.  
+
+### Examples 2
+Создадим таблицу для хранения информации о сотрудниках:  
+```sql
+create table DEVELOPER (
+    id int primary key auto_increment not null,
+    first_name varchar(50),
+    last_name varchar(50),
+    salary int
+);
+```
+А теперь создадим класс `Developer`, который будет сопоставим с созданный таблицей:  
+```java
+@Data // lombok аннотация
+@NoArgsConstructor // lombok аннотация
+@Entity
+@Table(name = "DEVELOPER")
+public class Developer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "first_name")
+    private String firstName;
+
+    @Column(name = "last_name")
+    private String lastName;
+
+    @Column(name = "salary")
+    private int salary;
+
+    public Developer(String firstName, String lastName, int salary) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.salary = salary;
+    }
+}
+```
+
+А тепрепь используем данную сущность в методе добавления:  
+```java
+public class DeveloperController {
+    private static SessionFactory sessionFactory;
+
+    public void add() {
+        sessionFactory = new Configuration()
+                .configure()
+                .addAnnotatedClass(Developer.class) // добавляем нужный класс
+                .buildSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+            session.save(new Developer("Sarah", "Li", 120000));
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+}
+```
+Важно отметить, что в том случае, когда мы используем аннотируемый класс, а не XML-файл конфигураций - при создании фабрики необходимо указывать класс с помощью метода `.addAnnotatedClass(Class.class)`. В остальном же все аналогично ситуации, когда мы используем XML для маппинга.  
