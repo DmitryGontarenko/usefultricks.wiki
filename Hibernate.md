@@ -102,6 +102,51 @@ Hibernate требуется знать - где найти информацию
         <property name="connection.driver_class">org.h2.Driver</property>
         <property name="connection.username">sa</property>
         <property name="connection.password"></property>
+
+      <!-- List of XML mapping files -->
+      <mapping resource = "Car.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
+```
+Тэг `<mapping/>` содержит в себе ссылку на файл с маппингом.  
+Маппинг классов будет рассмотрен ниже.  
+
+## Class Mapping
+### Persistent Class
+Классы Java, чьи объекты или экземпляры будут храниться в таблицах базы данных, называются постоянными классами в Hibernate. Hibernate работает лучше всего, если эти классы следуют некоторым простым правилам, также известным как модель программирования Plain Old Java Object (POJO).  
+Это значит, что Java класс должен иметь конструктор без параметров, приватные поля с геттерами и сеттарами. А также все классы должны иметь идентификатор, для наиболее удобного идентифицирования объекта в базе данных.  
+
+## Mapping Files
+Объектно-реляционное отображение можно определить в XML файле `<classname>.hbm.xml`, ссылка на который будет указана в файле конфигураций `hibernate.cfg.xml`.  
+
+Для начала, создадим POJO класс:  
+```java
+@Data
+public class Car {
+    private Long id;
+    private String name;
+}
+```
+
+Данный класс соответствует таблице `CAR` в БД:  
+```sql
+create table CAR (
+    id int,
+    name varchar(255)
+);
+```
+
+Теперь создадим файл `Car.hbm.xml` с маппинг конфигурацией:  
+```xml
+<?xml version = "1.0" encoding = "utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name = "com.home.hibernate.model.Car" table = "CAR">
+        <id name = "id" type = "long" column = "id"/>
+        <property name = "name" column = "name" type = "string"/>
+    </class>
+</hibernate-mapping>
 ```
