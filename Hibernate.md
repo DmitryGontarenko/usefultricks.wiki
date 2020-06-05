@@ -40,7 +40,7 @@ transaction.commit();
 Код целиком:  
 ```java
     public void saveCar(Car car) {
-        Configuration configuration = new Configuration().configure().addAnnotatedClass(Games.class);
+        Configuration configuration = new Configuration().configure();
         SessionFactory sessionFactory = configuration.buildSessionFactory();
         Session session = sessionFactory.openSession();
 
@@ -49,3 +49,5 @@ transaction.commit();
         transaction.commit();
     }
 ```
+### Query
+Query Object - объекты запросов используют SQL или язык запросов Hibernate (HQL) для извлечения данных из базы данных и создания объектов. Экземпляр Query используется для привязки параметров запроса, ограничения количества результатов, возвращаемых запросом, и, наконец, для выполнения запроса.  
