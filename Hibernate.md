@@ -252,7 +252,7 @@ public class Developer {
 }
 ```
 
-А тепрепь используем данную сущность в методе добавления:  
+А тепрепь используем данную сущность в методе для добавления записи в БД:  
 ```java
 public class DeveloperController {
     private static SessionFactory sessionFactory;
