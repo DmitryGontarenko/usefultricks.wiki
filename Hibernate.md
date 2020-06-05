@@ -151,3 +151,61 @@ create table CAR (
 </hibernate-mapping>
 ```
 Таким образом, мы получили конфигурацию, в которой объект класса `Car` полностью сопостовим с таблицой `CAR` из базы данных.  
+
+### Examples
+Рассмотрим несколько методов для работы с БД на реальном примере:  
+```java
+public class Controller {
+    private static SessionFactory sessionFactory;
+
+    public void addAndDelete() {
+        sessionFactory = new Configuration().configure().buildSessionFactory();
+
+        add(new Car(3L, "BMW")); // добавляем запись в БД
+        delete(1L); // удаляем записи из БД
+    }
+
+    /**
+     * Добавляет запись в БД
+     * @param car объект для добавления
+     */
+    private void add(Car car) {
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+            session.save(car);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+
+    /**
+     * Удаляет запись из БД по ID
+     * @param id идентификатор для удаления
+     */
+    private void delete(Long id) {
+        Session session = sessionFactory.openSession();
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+            Car car = session.get(Car.class, id);
+            session.delete(car);
+            transaction.commit();
+        } catch (HibernateException e) {
+            if (transaction != null)
+                transaction.rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+}
+```
