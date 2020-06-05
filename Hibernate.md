@@ -21,3 +21,31 @@ SessionFactory является потокобезопасным объекто�
 ```java
 SessionFactory sessionFactory = configuration.buildSessionFactory();
 ```
+
+### Session
+Session Object - сессия используется для получения физического соединения с базой данных. Объект `Session` является легковесным и предназначен для реализации каждый раз, когда необходимо взаимодействие с базой данных.  
+Объекты сеанса не должны оставаться открытыми в течение длительного времени, потому что они обычно не являются потокобезопасными, и их следует создавать и уничтожать по мере необходимости.  
+```java
+Session session = sessionFactory.openSession();
+```
+
+### Transaction
+Transaction Object - транзакция представляет собой объект для работы с базой данных, и большинство СУБД поддерживает функциональность транзакций.  
+```java
+Transaction transaction = session.beginTransaction();
+session.save(car); // какое-либо взаимодействие с БД, например запись объекта Car в соответствующую таблицу
+transaction.commit();
+```
+
+Код целиком:  
+```java
+    public void saveCar(Car car) {
+        Configuration configuration = new Configuration().configure().addAnnotatedClass(Games.class);
+        SessionFactory sessionFactory = configuration.buildSessionFactory();
+        Session session = sessionFactory.openSession();
+
+        Transaction transaction = session.beginTransaction();
+        session.save(car);
+        transaction.commit();
+    }
+```
