@@ -404,3 +404,15 @@ Hibernate поддерживает **именованные параметры**
 
             System.out.println("Rows affected = " + result); // Rows affected = 1
 ```
+
+### INSERT
+HQL поддерживает вставку значений только как результат другого запроса - `INSERT INTO ... SELECT ... `.  
+Для вставки значений необходимо вызвать метод `executeUpdate()`.  
+```java
+            Query query = session
+                    .createQuery("INSERT INTO Developer(name, salary) " +
+                    "SELECT name, salary FROM BackupDeveloper");
+            int result = query.executeUpdate();
+
+            System.out.println("Rows affected = " + result); // Rows affected = 1
+```
