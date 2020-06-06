@@ -416,3 +416,32 @@ HQL поддерживает вставку значений только как
 
             System.out.println("Rows affected = " + result); // Rows affected = 1
 ```
+
+### Aggregate Methods
+HQL поддерживает следующие агрегатные функции:  `avg()`,`count()`,`max()`,`min()`,`sum()`.  
+Поддерживается также и ключевое слово `distinct`, которое учитывает только уникальные значения.  
+
+Следующий код выведет нам число уникальных имен в таблице Developer:  
+```java
+            Query<Long> query = session
+                    .createQuery("SELECT count(distinct name) FROM Developer", Long.class);
+            List<Long> results = query.list();
+
+            System.out.println(results); // 3
+```
+
+### Pagination using Query
+Существует возможность изменить нумерацию результирующей коллекции, получаемой значения из запроса.  
+Для этого существуют два метода:  
+1. `setFirstResult()` - этот метод принимает целое число, которое будет указывать первый элемент коллекции. По умолчанию нумерация в коллекции начинается с 0-ого элемента, с помощью этого метода можно установить любое значение начала коллекции. 
+2.  `setMaxResults()` - с помощью этого метода можно ограничить число получаемых результатов из запроса.  
+
+Рассмотрим этим методы на примере:  
+```java
+            Query<Developer> query = session.createQuery("FROM Developer", Developer.class);
+            query.setFirstResult(1); // счетчик коллекции смещается на 1
+            query.setMaxResults(1); // максимальный результат - 1
+            List<Developer> results = query.list();
+
+            System.out.println(results.size()); // 1
+```
