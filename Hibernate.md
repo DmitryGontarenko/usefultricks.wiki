@@ -279,3 +279,97 @@ public class DeveloperController {
 }
 ```
 Важно отметить, что в том случае, когда мы используем аннотируемый класс, а не XML-файл конфигураций - при создании фабрики необходимо указывать класс с помощью метода `.addAnnotatedClass(Class.class)`. В остальном же все аналогично ситуации, когда мы используем XML для маппинга.  
+
+## HQL  
+Hibernate Query Language (HQL) - это объектно-ориентированный язык запросов, похожий на SQL, но вместо работы с таблицами и столбцами HQL работает с постоянными объектами и их свойствами. HQL-запросы преобразуются Hibernate в обычные SQL-запросы, которые, в свою очередь, выполняют действия с базой данных.  
+
+Рассмотрим несколько пример HQL, но для начала создадим сущность Developer для тестирования.  
+Таблица в базе данных:  
+```sql
+create table DEVELOPER (
+    id int primary key auto_increment not null,
+    name varchar(50),
+    salary varchar(50)
+);
+
+insert into DEVELOPER (id, name, salary) values (1, 'John', 75000);
+insert into DEVELOPER (id, name, salary) values (2, 'Katy', 99000);
+insert into DEVELOPER (id, name, salary) values (3, 'Sarah', 69000);
+```
+POJO класс:  
+```java
+@Entity
+@Table(name = "DEVELOPER")
+public class Developer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "salary")
+    private int salary;
+
+    // constructors, getters, setters...
+}
+```
+
+Все команды будут выполнены в рамках транзакции. Код создания сессии и транзакций не будет указан в целях экономии места, его примеры можно найти в начале.  
+### FROM
+```java
+            Query<Developer> query = session.createQuery("FROM Developer", Developer.class);
+            List<Developer> results = query.list();
+
+            for (Developer result : results) {
+                System.out.println(result.getName()); // John, Katy, Sarah
+            }
+```
+Важно отметить, что в параметрах запроса (метод `createQuery()`) мы указываем наименования класса `Developer`, а не таблицы `DEVELOPER`.  
+Таким образом, в параметры запроса можно передавать полный путь до класса:  
+```java
+Query<Developer> query = session.createQuery("from com.home.hibernate.model.Developer");
+```
+
+### SELECT
+В HQL можно использовать алиасы, как с ключевым словом `AS`, так и без него.  
+```java
+            Query<String> query = session.createQuery("SELECT D.name FROM Developer D", String.class);
+            List<String> results = query.list();
+
+            for (String result : results) {
+                System.out.println(result); // John, Katy, Sarah
+            }
+```
+
+### WHERE
+```java
+            Query<Developer> query = session.createQuery("FROM Developer D WHERE D.id = 3", Developer.class);
+            List<Developer> results = query.list();
+
+            System.out.println(results); // [Developer{id=3, name='Sarah', salary=69000}]
+```
+
+### ORDER BY
+```java
+           Query<Developer> query = session
+                    .createQuery("FROM Developer D WHERE D.salary > 70000 " +
+                            "ORDER BY D.id DESC", Developer.class);
+            List<Developer> results = query.list();
+
+            for (Developer result : results) {
+                System.out.println(result.getName()); // Katy. John
+                System.out.println(result.getSalary()); // 99000, 75000
+            }
+```
+
+### GROUP BY
+```java
+            Query<Object[]> query = session
+                    .createQuery("SELECT name, MAX(salary) FROM Developer GROUP BY name", Object[].class);
+            List<Object[]> results = query.list();
+
+            for (Object[] result : results) {
+                System.out.println(result[0] + " " + result[1]);
+            }
+```
