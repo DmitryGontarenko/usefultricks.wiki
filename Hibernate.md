@@ -373,3 +373,34 @@ Query<Developer> query = session.createQuery("from com.home.hibernate.model.Deve
                 System.out.println(result[0] + " " + result[1]);
             }
 ```
+
+### Using Named Parameters
+Hibernate поддерживает **именованные параметры** в своих HQL-запросах. Это позволяет передавать значения в HQL запрос в качестве параметра.  
+```java
+            Query<Developer> query = session.createQuery("FROM Developer WHERE id = :developer_id", Developer.class);
+            query.setParameter("developer_id", 1);
+            List<Developer> results = query.list();
+
+            System.out.println(results); // [Developer{id=1, name='John', salary=75000}]
+```
+
+### UPDATE 
+Для обновления значений необходимо вызвать метод `executeUpdate()`.  
+```java
+            Query query = session
+                    .createQuery("UPDATE Developer SET salary = :dev_salary WHERE id = :dev_id");
+            query.setParameter("dev_id", 1);
+            query.setParameter("dev_salary", 100_000);
+            int result = query.executeUpdate();
+
+            System.out.println("Rows affected = " + result); // Rows affected = 1
+```
+
+### DELETE
+Для удаления значений необходимо вызвать метод `executeUpdate()`.  
+```java
+            Query query = session.createQuery("DELETE FROM Developer WHERE id = 2");
+            int result = query.executeUpdate();
+
+            System.out.println("Rows affected = " + result); // Rows affected = 1
+```
