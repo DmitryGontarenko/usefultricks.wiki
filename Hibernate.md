@@ -430,6 +430,41 @@ HQL поддерживает следующие агрегатные функц�
             System.out.println(results); // 3
 ```
 
+### Named Queries
+Hibernate имеет поддержку именованых запросов. Такие запросы создаются для каждой модели в отдельности и вызываются по имени.  
+Рассмотрим на примере. Для нашего POJO класса добавим аннотацию `@NamedQueries`, которая будет содержать в себе перечень запросов:  
+```java
+@Entity
+@Table(name = "DEVELOPER")
+@NamedQueries({
+        @NamedQuery(name = "Developer.findAll", query = "FROM Developer"),
+        @NamedQuery(name = "Developer.findById", query = "SELECT d FROM Developer d WHERE d.id = :id")
+})
+public class Developer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "salary")
+    private int salary;
+
+    // constructors, getters, setters...
+}
+```
+А теперь воспользуемся этими запросами:  
+```java
+            Query<Developer> findAll = session.createNamedQuery("Developer.findAll", Developer.class);
+            List<Developer> developers = findAll.list();
+
+            Query<Developer> findById = session.createNamedQuery("Developer.findById", Developer.class)
+                    .setParameter("id", 1);
+            Developer developer = findById.getSingleResult();
+```
+Таким образом, мы получили коллекцию из объектов Developer для запроса findAll и один объект Developer для запроса findById.  
+
 ### Pagination using Query
 Существует возможность изменить нумерацию результирующей коллекции, получаемой значения из запроса.  
 Для этого существуют два метода:  
