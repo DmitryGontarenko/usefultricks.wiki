@@ -1,6 +1,8 @@
-Apache CollectionUtils
+## Apache CollectionUtils
 
-Maven Dependencies
+### Dependencies
+
+Maven  
 ```xml
     <dependency>
       <groupId>org.apache.commons</groupId>
@@ -30,6 +32,17 @@ Maven Dependencies
         CollectionUtils.addIgnoreNull(stringList, null);
         System.out.println(stringList); // [hello]
 ```
+### Collating Lists
+Метод `CollectionUtils.collate()` объединяет две коллекции (без сортировки).  
+С помощью дополнительного аргумента можно исключить наличие дубликатов.  
+```java
+        List<String> stringListOne = Arrays.asList("A", "B", "B");
+        List<String> stringListTwo = Arrays.asList("D", "C");
+
+        CollectionUtils.collate(stringListOne, stringListTwo); // [A, B, B, D, C]
+        CollectionUtils.collate(stringListOne, stringListTwo, false); // [A, B, D, C]
+```
+
 ### Checking Inclusion
 Метод `CollectionUtils.isSubCollection()` проверяет, является ли содержимое первой коллекции - частью содержимого второй коллекции:  
 ```java
