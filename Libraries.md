@@ -1,3 +1,50 @@
+## Apache StringUtils
+### Dependencies
+Maven
+```xml
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.8</version>
+        </dependency>
+```
+### Checking for Empty and Blank
+С помощью методов `isEmpty` и `isNotEmpty`, а также методов, которые принимают последовательность строк - `isAllEmpty`, `isAnyEmpty` и `isNoneEmpty`, можно проверить строку на null. Данные методы вернут true, если переданная строка равна null или не содержит символов.
+```java
+StringUtils.isEmpty("") // true
+
+StringUtils.isAllEmpty(null, "") // true
+StringUtils.isAnyEmpty("hello", "") // true
+
+StringUtils.isNotEmpty("hello") // true
+StringUtils.isNoneEmpty("hello", "country") // true
+```
+
+Методы `isBlank` и `isNotBlank` проверяют, содержит ли переданная строка пустое значение:  
+```java
+StringUtils.isBlank("  ") // true
+StringUtils.isNotBlank("hello") // true
+```
+### Contains
+Методы `contains`, `containsAny` и `containsNone` проверяют, содержит ли строка какой-либо символ или подстроку из переданного набора:  
+```java
+String cosmos = "cosmos.com";
+
+StringUtils.contains(cosmos, "c") // true
+StringUtils.containsAny(cosmos, "c", "s", "h") // true
+StringUtils.containsNone(cosmos, "h") // true
+
+StringUtils.containsIgnoreCase(cosmos, "COSMOS")  // true
+```
+
+Методы `isAllLowerCase`, `isAllUpperCase` и `isMixedCase` проверяют регистр переданной строки:  
+```java
+StringUtils.isAllLowerCase("city") // true
+StringUtils.isAllUpperCase("CITY") // true
+StringUtils.isMixedCase("City") // true
+```
+
+
 ## Apache CollectionUtils
 
 ### Dependencies
