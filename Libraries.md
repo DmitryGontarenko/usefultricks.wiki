@@ -25,6 +25,7 @@ StringUtils.isNoneEmpty("hello", "country") // true
 StringUtils.isBlank("  ") // true
 StringUtils.isNotBlank("hello") // true
 ```
+
 ### Contains
 Методы `contains`, `containsAny` и `containsNone` проверяют, содержит ли строка какой-либо символ или подстроку из переданного набора:  
 ```java
@@ -37,12 +38,41 @@ StringUtils.containsNone(cosmos, "h") // true
 StringUtils.containsIgnoreCase(cosmos, "COSMOS")  // true
 ```
 
-Методы `isAllLowerCase`, `isAllUpperCase` и `isMixedCase` проверяют регистр переданной строки:  
+### Case Changing
+С помощью методов `upperCase`, `lowerCase`, `swapCase`, `capitalize` и `uncapitalize` можно менять регистр переданной строки:  
+```java
+StringUtils.upperCase("cosmos")  // COSMOS
+StringUtils.lowerCase("COSMOS")  // cosmos
+StringUtils.swapCase("cosmos.COM") // COSMOS.com
+StringUtils.capitalize("cosmos") // Cosmos
+StringUtils.uncapitalize("Cosmos") // cosmos
+```
+
+### Checking case
+С помощью методов `isAllLowerCase`, `isAllUpperCase` и `isMixedCase` можно проверить регистр переданной строки:  
 ```java
 StringUtils.isAllLowerCase("city") // true
 StringUtils.isAllUpperCase("CITY") // true
 StringUtils.isMixedCase("City") // true
 ```
+
+### Appending and Prepending
+Метод `appendIfMissing` добавляет суффикс, если строка не заканчивается одним из переданных суффиксов.  
+Аналогично, метод `prependIfMissing` доавляет префикс к началу заданной строки.  
+```java
+StringUtils.appendIfMissing("cosmos.com", ".com")  // cosmos.com
+StringUtils.prependIfMissing("cosmos.com", "www.") // www.cosmos.com
+
+StringUtils.appendIfMissingIgnoreCase("cosmos.COM", ".com") // cosmos.COM
+StringUtils.prependIfMissingIgnoreCase(WWW.cosmos, "www.") //  WWW.cosmos.com
+```
+
+Метод `countMatches` подсчитывает, сколько раз символ или подстрока встречаются в переданной строке:  
+```java
+StringUtils.countMatches("cosmos.com", "os") // 2
+```
+
+
 
 
 ## Apache CollectionUtils
