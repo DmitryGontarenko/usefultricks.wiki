@@ -1,4 +1,6 @@
 ## Apache StringUtils
+Данная библиотека помогает в работе над строками.  
+Все методы имеют имеют проверку на null.  
 ### Dependencies
 Maven
 ```xml
@@ -24,6 +26,16 @@ StringUtils.isNoneEmpty("hello", "country") // true
 ```java
 StringUtils.isBlank("  ") // true
 StringUtils.isNotBlank("hello") // true
+```
+
+### Equals
+Методы `equals` и `equalsAny` сранивают одну строку с другой (или с набором строк):
+```java
+StringUtils.equals("Cosmos", "Cosmos") // true
+StringUtils.equalsAny("Cosmos", "Cosmos", "Space") // true
+
+StringUtils.equalsIgnoreCase("Cosmos", "COSMOS") // true
+StringUtils.equalsAnyIgnoreCase("Cosmos", "COSMOS", "SPACE") // true
 ```
 
 ### Contains
@@ -67,6 +79,8 @@ StringUtils.appendIfMissingIgnoreCase("cosmos.COM", ".com") // cosmos.COM
 StringUtils.prependIfMissingIgnoreCase(WWW.cosmos, "www.") //  WWW.cosmos.com
 ```
 
+
+
 ### Reverse
 Метод `reverse` определяет обртный порядок символов в строке:  
 ```java
@@ -95,6 +109,16 @@ StringUtils.rotate("abc", 1) // // cab
 StringUtils.difference("This color is white", "This color is orange")  // orange
 ```
 
+### Stripping and Trimming
+Метод `trim` удаляет из начала и конца строки лишнии пробелы и управляющии символы.  
+Данный метод делегирует функцию `trim()` в String и добавляет обработку на null.  
+```java
+StringUtils.trim("\n Cosmos ") // Cosmos
+```
+Метод `strip` удаляет указанный символ из начала и конца строки:  
+```java
+ StringUtils.strip("+++Cosmos+++", "+") // Cosmos
+```
 
 ## Apache CollectionUtils
 
