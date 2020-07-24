@@ -67,12 +67,33 @@ StringUtils.appendIfMissingIgnoreCase("cosmos.COM", ".com") // cosmos.COM
 StringUtils.prependIfMissingIgnoreCase(WWW.cosmos, "www.") //  WWW.cosmos.com
 ```
 
+### Reverse
+Метод `reverse` определяет обртный порядок символов в строке:  
+```java
+ StringUtils.reverse("dell") // lled
+```
+Метод `reverseDelimited` меняет порядок групп строк по указанному разделителю: 
+```java
+StringUtils.reverseDelimited("www.dell.com", '.') //  com.dell.www
+```
+
+### Count Matches
 Метод `countMatches` подсчитывает, сколько раз символ или подстрока встречаются в переданной строке:  
 ```java
 StringUtils.countMatches("cosmos.com", "os") // 2
 ```
 
+### Rotate
+Метод `rotate` сдвигает символы переданной строки на указанную позицию вправо:  
+```java
+StringUtils.rotate("abc", 1) // // cab
+```
 
+### Difference
+Метод `difference` сравнивает две строки и возвращает остаток второй строки, начиная с позиции, где она отличается от первой:  
+```java
+StringUtils.difference("This color is white", "This color is orange")  // orange
+```
 
 
 ## Apache CollectionUtils
