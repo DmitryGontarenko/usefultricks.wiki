@@ -79,10 +79,8 @@ StringUtils.appendIfMissingIgnoreCase("cosmos.COM", ".com") // cosmos.COM
 StringUtils.prependIfMissingIgnoreCase(WWW.cosmos, "www.") //  WWW.cosmos.com
 ```
 
-
-
 ### Reverse
-Метод `reverse` определяет обртный порядок символов в строке:  
+Метод `reverse` определяет обратный порядок символов в строке:  
 ```java
  StringUtils.reverse("dell") // lled
 ```
@@ -120,8 +118,106 @@ StringUtils.trim("\n Cosmos ") // Cosmos
  StringUtils.strip("+++Cosmos+++", "+") // Cosmos
 ```
 
-## Apache CollectionUtils
+### startsWith, endsWith
+С помощью методов `startsWith`, `endsWith` и `startsWithAny`, `endsWithAny` можно проверить наличие префикса или суффикса в строке:  
+```java
+StringUtils.startsWith("cosmos.com", "cosmo") // true
+StringUtils.endsWith("cosmos.com", ".com") // true
 
+StringUtils.startsWithAny("cosmos.com", "cosmo", "mars") // true
+StringUtils.endsWithAny("cosmos.com", ".com", ".ru") // true
+```
+### indexOf
+Метод `indexOf` возвращает индекс первого результата для указанной подстроки или -1, если она не встречается в строке.  
+Метод `lastIndexOf` работает аналогично, только возвращает индекс для последнего найденного результата.  
+```java
+StringUtils.indexOf("cosmos.com", "c") // 0
+StringUtils.lastIndexOf("cosmos.com", "c") // 7
+```
+
+### substring
+Метод `substring` возвращает подстроку из указанной строки. Для этого указывается индекс начала (и конца) строки:  
+```java
+StringUtils.substring("cosmos.com", 3) // mos.com
+StringUtils.substring("cosmos.com", 3, 6) // mos
+```
+С помощью методов `substringBefore` и `substringAfter` можно получить подстроку до или после указанного разделителя (вернется первый результат):  
+```java
+StringUtils.substringBefore("www.cosmos.com", ".") // www
+StringUtils.substringAfter("www.cosmos.com", ".") // cosmos.com
+```
+С помощью методов `substringBeforeLast` и `substringAfterLast` можно получить подстроку до или после указанного разделителя (вернется последний результат):  
+```java
+StringUtils.substringBeforeLast("www.cosmos.com", ".") // www.cosmos
+StringUtils.substringAfterLast("www.cosmos.com", ".") // com
+```
+
+### left, right, mid
+Метод `left` возвращает крайние левые символы строки в указанном количестве:  
+```java
+StringUtils.left("cosmos.com", 3) // cos
+```
+Метод `right` возвращает крайние правые символы строки в указанном количестве:  
+```java
+StringUtils.right("cosmos.com", 3) // com
+```
+С помощью `mid` можно получить подстроку из любого места строки. Для этого необходимо указать индекс первого символа и количество возвращаемых символов:  
+```java
+StringUtils.mid("cosmos.com", 3, 7) // mos.com
+```
+
+### split, join
+Метод `split` разделяет строку с помощью указанного разделителя и помещает в массив строк:  
+```java
+String[] splitArray = StringUtils.split("www.cosmos.com", "."); // [www, cosmos, com]
+```
+Метод `join` объединяет элементы массива через указанный разделитель в строку:  
+```java
+String joinString = StringUtils.join(splitArray, "."); // www.cosmos.com
+```
+
+### remove
+Метод `remove` удаляет из строки все указанные подстроки.  
+Метод `removeStart` удаляет подстроку, только если она находится в начале строки (не путать с первым результатом).  
+Метод `removeEnd` удаляет подстроку, только если она находится в конце строки.  
+```java
+StringUtils.remove("/cosmos.com/", "/") // cosmos.com
+StringUtils.removeStart("/cosmos.com/", "/") // cosmos.com/
+StringUtils.removeEnd("/cosmos.com/", "/") // /cosmos.com
+```
+
+### replace
+Метод `replace` находит и заменяет указанную подстроку в исходной строке:  
+```java
+StringUtils.replace("cosmos.com", "com", "ru") // cosmos.ru
+```
+
+### leftPad, rightPad, center
+С помощью методов `leftPad`, `rightPad` и `center` можно задавать отступы влево, вправо или по центру строки:  
+```java
+StringUtils.leftPad("cosmos.com", 12) // "  cosmos.com"
+StringUtils.rightPad("cosmos.com", 12) // "cosmos.com  "
+StringUtils.center("cosmos.com", 12) // " cosmos.com "
+```
+
+### repeat
+С помощью метода `repeat` можно продублировать строку указанное количество раз:  
+```java
+StringUtils.repeat("cosmos.com", 3) // cosmos.comcosmos.comcosmos.com
+StringUtils.repeat("cosmos.com", ", ",3) // cosmos.com, cosmos.com, cosmos.com
+```
+
+### defaultString
+Метод `defaultString` вернет либо переданную строку, либо пустое значение "", если переданная строка будет содержать null:  
+```java
+String text = null;
+StringUtils.defaultString(text); // ""
+```
+
+## Sources
+[StringUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/StringUtils.html)
+
+## Apache CollectionUtils
 ### Dependencies
 
 Maven  
