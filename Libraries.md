@@ -1,6 +1,35 @@
+# Apache Common
++ [Apache StringUtils](apache-stringutils)
++ [Apache CollectionUtils](#apache-collectionutils)
+
 ## Apache StringUtils
 Данная библиотека помогает в работе над строками.  
-Все методы имеют имеют проверку на null.  
+Все ее методы имеют проверку на null.  
+
++ [Dependencies](#Dependencies)
++ [Checking for Empty and Blank](#checking-for-empty-and-blank)
++ [Equals](#Equals)
++ [Contains](#Contains)
++ [Case Changing](#case-changing)
++ [Checking case](#checking-case)
++ [Appending and Prepending](#appending-and-prepending)
++ [Reverse](#Reverse)
++ [Count Matches](#count-matches)
++ [Rotate](#Rotate)
++ [Difference](#Difference)
++ [Stripping and Trimming](#stripping-and-trimming)
++ [startsWith, endsWith](#startswith-endswith)
++ [indexOf](#indexOf)
++ [substring](#substring)
++ [left, right, mid](#left-right-mid)
++ [split, join](#split-join)
++ [remove](#remove)
++ [replace](#replace)
++ [leftPad, rightPad, center](#leftpad-rightpad-center)
++ [repeat](#repeat)
++ [defaultString](#defaultString)
++ [Sources](#Sources)
+
 ### Dependencies
 Maven
 ```xml
@@ -218,8 +247,18 @@ StringUtils.defaultString(text); // ""
 [StringUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/StringUtils.html)
 
 ## Apache CollectionUtils
-### Dependencies
+Apache CollectionUtils представляет собой набор служебных методов для общих операций, которые охватывают широкий спектр вариантов использования и помогают избежать написания стандартного кода.  
 
++ [Dependencies](#Dependencies)
++ [isEmpty](#isEmpty)
++ [isEqual](#isEqual)
++ [Adding Only Non-Null Elements](#adding-only-non-null-elements)
++ [Collating Lists](#collating-lists)
++ [Intersection of Collections](#intersection-of-collections)
++ [Subtracting Collections](#subtracting-collections)
++ [Union of Collections](#union-of-collections)
+
+### Dependencies
 Maven  
 ```xml
     <dependency>
@@ -228,13 +267,13 @@ Maven
       <version>4.1</version>
     </dependency>
 ```
-### Checking for Non-Empty
+### isEmpty
 С помощью методов `CollectionUtils.isEmpty()` и `CollectionUtils.isNotEmpty()` можно проверять коллекцию на **null**:  
 ```java
         CollectionUtils.isEmpty(Arrays.asList()); // true
         CollectionUtils.isNotEmpty(Arrays.asList("Hello")); // true
 ```
-### Checking Equals
+### isEqual
 Метод `CollectionUtils.isEqualCollection()` сравнивает две коллекции по размеру, а затем по содержимому:  
 ```java
         List<String> stringListOne = Arrays.asList("Mazda", "BMW");
