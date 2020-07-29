@@ -1,6 +1,7 @@
 # Apache Common
 + [Apache StringUtils](apache-stringutils)
 + [Apache CollectionUtils](#apache-collectionutils)
++ [Apache BooleanUtils](#apache-booleanUtils)
 + [Apache ArrayUtils](#apache-arrayutils)
 + [Sources](#sources)
 
@@ -8,7 +9,7 @@
 Данная библиотека помогает в работе над строками.  
 Все ее методы имеют проверку на null.  
 
-+ [Dependencies](#Dependencies)
++ [Dependencies](#StringUtils-Dependencies)
 + [Checking for Empty and Blank](#checking-for-empty-and-blank)
 + [Equals](#Equals)
 + [Contains](#Contains)
@@ -31,7 +32,7 @@
 + [repeat](#repeat)
 + [defaultString](#defaultString)
 
-### Dependencies
+### StringUtils Dependencies
 Maven
 ```xml
         <dependency>
@@ -247,7 +248,7 @@ StringUtils.defaultString(text); // ""
 ## Apache CollectionUtils
 Apache CollectionUtils представляет собой набор служебных методов для общих операций, которые охватывают широкий спектр вариантов использования и помогают избежать написания стандартного кода.  
 
-+ [Dependencies](#Dependencies)
++ [Dependencies](#CollectionUtils-Dependencies)
 + [isEmpty](#isEmpty)
 + [isEqual](#isEqual)
 + [Adding Only Non-Null Elements](#adding-only-non-null-elements)
@@ -256,7 +257,7 @@ Apache CollectionUtils представляет собой набор служе
 + [Subtracting Collections](#subtracting-collections)
 + [Union of Collections](#union-of-collections)
 
-### Dependencies
+### CollectionUtils Dependencies
 Maven  
 ```xml
     <dependency>
@@ -334,10 +335,52 @@ Maven
         CollectionUtils.union(intListOne , intListTwo) // [1, 2, 3, 4, 5]
 ```
 
+## Apache BooleanUtils
+Данная библиотека предоставляет собой служебные методы для работы с логическими примитивами и логическими объектами.  
+
++ [Dependencies](#booleanutils-dependencies)
++ [isTrue, isFalse](#istrue-isfalse)
++ [negate](#negate)
++ [Convert toString](#convert-tostring)
+
+### BooleanUtils Dependencies
+Maven
+```xml
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.10</version>
+        </dependency>
+```
+
+### isTrue, isFalse
+Методы `isTrue`, `isFalse` и `isNotTrue`,`isNotFalse` проверяют переданное логическое значение на true/false, при передачи null всегда будут возвращать false:  
+```java
+BooleanUtils.isTrue(true) // true
+BooleanUtils.isFalse(false) // true
+
+BooleanUtils.isNotTrue(false) // true
+BooleanUtils.isNotFalse(true) // true
+```
+
+## negate
+Метод `negate` вернет противоположное переданному логическое значение:  
+```java
+BooleanUtils.negate(false) // true
+```
+
+## Convert toString
+Методы `toStringOnOff`, `toStringTrueFalse` и `toStringYesNo` конвертируют переданное логическое значение и возвращают его в соответствующем формате:  
+```java
+BooleanUtils.toStringOnOff(trueVar); // on
+BooleanUtils.toStringTrueFalse(trueVar; // true
+BooleanUtils.toStringYesNo(trueVar); // yes
+```
+
 ## Apache ArrayUtils
 Данная библиотека предоставляет служебные методы для работы с массивами.  
 
-+ [Dependencies](#dependencies)
++ [Dependencies](#ArrayUtils-Dependencies)
 + [add](#add)
 + [insert](#insert)
 + [remove](#remove)
@@ -349,7 +392,7 @@ Maven
 + [isEmpty](#check-array-empty)
 + [clone](#clone)
 
-### Dependencies
+### ArrayUtils Dependencies
 Maven
 ```xml
         <dependency>
