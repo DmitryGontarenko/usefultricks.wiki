@@ -1,6 +1,7 @@
 # Apache Common
 + [Apache StringUtils](apache-stringutils)
 + [Apache CollectionUtils](#apache-collectionutils)
++ [Apache ArrayUtils](#apache-arrayutils)
 
 ## Apache StringUtils
 Данная библиотека помогает в работе над строками.  
@@ -336,7 +337,28 @@ Maven
         CollectionUtils.union(intListOne , intListTwo) // [1, 2, 3, 4, 5]
 ```
 
-## ArrayUtils
+## Apache ArrayUtils
+Данная библиотека предоставляет служебные методы для работы с массивами.  
+
++ [Dependencies](#dependencies)
++ [add](#add)
++ [remove](#remove)
++ [removeElement](#removeElement)
++ [contains](#contains)
++ [subarray](#subarray)
++ [shift](#shift)
++ [reverse](#reverse)
+
+### Dependencies
+Maven
+```xml
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.10</version>
+        </dependency>
+```
+
 ### add
 С помощью методов `add` и `addAll` можно добавить новый элемент в конец массива. Метод копирует переданный массив и возвращает новый, с переданными элементами:  
 ```java
