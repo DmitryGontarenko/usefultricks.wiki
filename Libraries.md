@@ -372,9 +372,9 @@ BooleanUtils.negate(false) // true
 ## Convert toString
 Методы `toStringOnOff`, `toStringTrueFalse` и `toStringYesNo` конвертируют переданное логическое значение и возвращают его в соответствующем формате:  
 ```java
-BooleanUtils.toStringOnOff(trueVar); // on
-BooleanUtils.toStringTrueFalse(trueVar; // true
-BooleanUtils.toStringYesNo(trueVar); // yes
+BooleanUtils.toStringOnOff(true); // on
+BooleanUtils.toStringTrueFalse(true); // true
+BooleanUtils.toStringYesNo(true); // yes
 ```
 
 ## Apache ArrayUtils
