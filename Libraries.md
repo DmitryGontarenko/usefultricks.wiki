@@ -349,8 +349,9 @@ Maven
 + [subarray](#subarray)
 + [shift](#shift)
 + [reverse](#reverse)
-+ [isEmpty](#isEmpty)
++ [isEmpty](#check-array-empty)
 + [clone](#clone)
++ [Sources](#Sources)
 
 ### Dependencies
 Maven
@@ -450,7 +451,7 @@ int[] oldArray = {1, 2, 3};
 int[] cloneArray = ArrayUtils.clone(oldArray); // 1, 2, 3
 ```
 
-### isEmpty
+### Check Array Empty
 Методы `isEmpty` и `isNotEmpty` проверяют переданный массив на пустоту или null:  
 ```java
 int[] oldArray = {};
