@@ -335,3 +335,22 @@ Maven
 
         CollectionUtils.union(intListOne , intListTwo) // [1, 2, 3, 4, 5]
 ```
+
+## ArrayUtils
+### add
+С помощью методов `add` и `addAll` можно добавить новый элемент в конец массива. Метод скопирует переданный массив и вернет новый, с переданными элементами:  
+```java
+int[] oldArray = {1, 2, 3};
+
+int[] newArrayOne = ArrayUtils.add(oldArray, 4); // 1, 2, 3, 4
+int[] newArrayTwo = ArrayUtils.addAll(oldArray, 4, 5, 6); // // 1, 2, 3, 4, 5, 6
+```
+
+### remove
+Методы `remove` `removeAll` удаляют элементы по индексу из переданного массива. Метод скопирует переданный массив и вернет новый, где будут удалены указанные элементы:  
+```java
+int[] oldArray = {1, 2, 3};
+
+int[] newArrayOne = ArrayUtils.remove(oldArray, 2); // 1, 2
+int[] newArrayTwo = ArrayUtils.removeAll(oldArray, 1, 2); // 1
+```
