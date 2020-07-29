@@ -2,6 +2,7 @@
 + [Apache StringUtils](apache-stringutils)
 + [Apache CollectionUtils](#apache-collectionutils)
 + [Apache ArrayUtils](#apache-arrayutils)
++ [Sources](#sources)
 
 ## Apache StringUtils
 Данная библиотека помогает в работе над строками.  
@@ -29,7 +30,6 @@
 + [leftPad, rightPad, center](#leftpad-rightpad-center)
 + [repeat](#repeat)
 + [defaultString](#defaultString)
-+ [Sources](#Sources)
 
 ### Dependencies
 Maven
@@ -244,9 +244,6 @@ String text = null;
 StringUtils.defaultString(text); // ""
 ```
 
-## Sources
-[StringUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/StringUtils.html)
-
 ## Apache CollectionUtils
 Apache CollectionUtils представляет собой набор служебных методов для общих операций, которые охватывают широкий спектр вариантов использования и помогают избежать написания стандартного кода.  
 
@@ -351,7 +348,6 @@ Maven
 + [reverse](#reverse)
 + [isEmpty](#check-array-empty)
 + [clone](#clone)
-+ [Sources](#arrayutils-sources)
 
 ### Dependencies
 Maven
@@ -468,5 +464,6 @@ int[] arraySecond = {1, 2, 3};
 ArrayUtils.isSameLength(arrayFirst, arraySecond); // true
 ```
 
-### ArrayUtils Sources
-[ArrayUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/ArrayUtils.html)
+## Sources
+[StringUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/StringUtils.html)  
+[ArrayUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/ArrayUtils.html)  
