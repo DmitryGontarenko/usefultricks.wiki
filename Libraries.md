@@ -370,3 +370,35 @@ int[] oldArray = {1, 2, 3, 3};
 
 int[] newArray = ArrayUtils.removeAllOccurences(oldArray, 3); // 1, 2
 ```
+
+### contains
+Метод `contains` проверяет, существует ли значение в переданном массиве:
+```java
+int[] oldArray = {1, 2, 3, 3};
+
+ArrayUtils.contains(oldArray, 3) // true
+```
+
+### subarray
+Метод `subarray` возвращает новый массив, который будет содержать только элементы в пределах указанного диапазона:  
+```java
+int[] oldArray = {1, 2, 3, 4, 5};
+
+ArrayUtils.subarray(oldArray, 3, 5) // 2, 3
+```
+
+### shift
+Метод `shift` сдвигает элементы массива по заданному значению, этот метод вносит изменения в указанный массив:  
+```java
+int[] oldArray = {1, 2, 3};
+
+ArrayUtils.shift(oldArray, 1); // 3, 1, 2
+```
+
+### reverse
+Метод `reverse` задает обратный порядок элементов в массиве (можно указать диапазон), этот метод вносит изменения в указанный массив:  
+```java
+int[] oldArray = {1, 2, 3};
+
+ArrayUtils.reverse(oldArray); // 3, 2, 1
+```
