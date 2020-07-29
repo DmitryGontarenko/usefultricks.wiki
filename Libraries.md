@@ -342,12 +342,15 @@ Maven
 
 + [Dependencies](#dependencies)
 + [add](#add)
++ [insert](#insert)
 + [remove](#remove)
 + [removeElement](#removeElement)
 + [contains](#contains)
 + [subarray](#subarray)
 + [shift](#shift)
 + [reverse](#reverse)
++ [isEmpty](#isEmpty)
++ [clone](#clone)
 
 ### Dependencies
 Maven
@@ -366,6 +369,20 @@ int[] oldArray = {1, 2, 3};
 
 int[] newArrayOne = ArrayUtils.add(oldArray, 4); // 1, 2, 3, 4
 int[] newArrayTwo = ArrayUtils.addAll(oldArray, 4, 5, 6); // // 1, 2, 3, 4, 5, 6
+```
+Метод `addFirst` копирует указанный массив и добавляет элемент в начало нового массива:  
+```java
+int[] oldArray = {1, 2, 3};
+
+int[] newArray = ArrayUtils.addFirst(oldArray, 0); // 0, 1, 2, 3
+```
+
+### insert
+Метод `insert` копирует указанный массив и вставляет элементы в новый массив по заданному индексу (начиная с нуля):  
+```java
+int[] oldArray = {1, 2, 3};
+
+int[] newArray = ArrayUtils.insert(0, oldArray, 1); // 1, 1, 2, 3
 ```
 
 ### remove
@@ -424,3 +441,31 @@ int[] oldArray = {1, 2, 3};
 
 ArrayUtils.reverse(oldArray); // 3, 2, 1
 ```
+
+### clone
+Метод `clone` клонирует указанный массив:  
+```java
+int[] oldArray = {1, 2, 3};
+
+int[] cloneArray = ArrayUtils.clone(oldArray); // 1, 2, 3
+```
+
+### isEmpty
+Методы `isEmpty` и `isNotEmpty` проверяют переданный массив на пустоту или null:  
+```java
+int[] oldArray = {};
+
+ArrayUtils.isEmpty(oldArray) // true
+ArrayUtils.isNotEmpty(oldArray) // false
+```
+
+### isSameLength
+Метод `isSameLength` сравнивает два массива по длинне:  
+```java
+int[] arrayFirst = {1, 2, 3};
+int[] arraySecond = {1, 2, 3};
+ArrayUtils.isSameLength(arrayFirst, arraySecond); // true
+```
+
+### Sources
+[ArrayUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/ArrayUtils.html)
