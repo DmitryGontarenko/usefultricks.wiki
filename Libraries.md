@@ -351,7 +351,7 @@ Maven
 + [reverse](#reverse)
 + [isEmpty](#check-array-empty)
 + [clone](#clone)
-+ [Sources](#Sources)
++ [Sources](#arrayutils-sources)
 
 ### Dependencies
 Maven
@@ -468,5 +468,5 @@ int[] arraySecond = {1, 2, 3};
 ArrayUtils.isSameLength(arrayFirst, arraySecond); // true
 ```
 
-### Sources
+### ArrayUtils Sources
 [ArrayUtils документация](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/ArrayUtils.html)
