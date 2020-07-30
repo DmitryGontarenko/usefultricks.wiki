@@ -71,5 +71,54 @@ public class WebBankParameters {
 ```
 Как показывает результат, веб-модель успешно принимает значения из полей dto-класса.  
 
+### Simple Example with Spring Boot
+Для этого примера воспользуемся моделями, созданными [ранее](#create-classes).  
+Создаем класс `BankParametersMapper` и наследуемся от класса `ConfigurableMapper` для конфигурирования маппера:  
+```java
+@Component
+public class BankParametersMapper extends ConfigurableMapper {
+    
+    @Override
+    protected void configure(MapperFactory factory) {
+        factory.classMap(WebBankParameters.class, BankParameters.class)
+                .field("name", "firstName")
+                .field("address", "personalInfo.address")
+                .field("phone", "personalInfo.phoneNumber")
+                .byDefault()
+                .register();
+    }
+}
+```
+Реализуем необходимые методы интерфейса в сервисе `BankParametersServiceImpl` и внедряем зависимость `MapperFacade`:  
+```java
+@Service
+public class BankParametersServiceImpl implements BankParametersService {
+
+    @Autowired
+    private MapperFacade mapperFacade;
+
+    @Override
+    public WebBankParameters getItem() {
+        return mapperFacade.map(getBankParameters(), WebBankParameters.class);
+    }
+
+    ...
+}
+```
+Реализация маппера готова, теперь можно проверить его работу через контроллер `BankParametersController`:  
+```java
+@RestController
+public class BankParametersController {
+
+    @Autowired
+    private BankParametersService bankParametersService;
+
+    @GetMapping("/")
+    public WebBankParameters getItem() {
+        return bankParametersService.getItem(); // {"name":"John","phone":"8915675543","address":"Monday str."}
+    }
+}
+```
+
 ### Sources
 [User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
