@@ -71,7 +71,7 @@ public class WebBankParameters {
 ```
 Как показывает результат, веб-модель успешно принимает значения из полей dto-класса.  
 
-### Simple Example with Spring Boot
+## Simple Example with Spring Boot
 Для этого примера воспользуемся моделями, созданными [ранее](#create-classes).  
 Создаем класс `BankParametersMapper` и наследуемся от класса `ConfigurableMapper` для конфигурирования маппера:  
 ```java
@@ -120,5 +120,81 @@ public class BankParametersController {
 }
 ```
 
+### Mapper test
+Работу созданного меппера можно проверить с помощью теста.  
+Для начала нам понадобится подключить несколько новых зависимостей - JUnit, Spring-test, Spring-boot-test, Unitils-core и Podam:  
+```xml
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-test</artifactId>
+            <version>2.1.8.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>4.3.12.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.12</version>
+        </dependency>
+        <dependency>
+            <groupId>uk.co.jemos.podam</groupId>
+            <artifactId>podam</artifactId>
+            <version>7.1.0.RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.unitils</groupId>
+            <artifactId>unitils-core</artifactId>
+            <version>3.4.2</version>
+        </dependency>
+```
+
+Создадим класс `MapperTest`, который будет инициализировать PodamFactory и содержать в себе MapperFacade:  
+```java
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringBootTest
+public class MapperTest {
+    @Autowired
+    protected MapperFacade mapperFacade;
+    private PodamFactory factory;
+
+    @Before
+    public void initPodamFactory() {
+        factory = new PodamFactoryImpl();
+    }
+
+    protected PodamFactory podamFactory() {
+        return factory;
+    }
+}
+```
+Теперь создадим класс `BankParametersMapperTest` для тестирования конкретных классов и наследуемся от ранее созданного `MapperTest`:  
+```java
+@ComponentScan("com.home.springorika")
+public class BankParametersMapperTest extends MapperTest {
+
+    @Test
+    public void testMapWebToDto() {
+        PodamFactory factory = podamFactory();
+        BankParameters dtoObject = factory.manufacturePojo(BankParameters.class);
+        WebBankParameters webObject = mapperFacade.map(dtoObject, WebBankParameters.class);
+        BankParameters resultObject = mapperFacade.map(webObject, BankParameters.class);
+        ReflectionAssert.assertReflectionEquals(dtoObject, resultObject);
+    }
+}
+```
+Podam API с момощью метода `manufacturePojo` будет заполнять поля класса `BankParameters` рандомными значениями, поэтому нам надо исключить те поля из заполнения, которые мы не будем маппить на веб-модель.  
+Один из способов исключить поля из заполнения - это проставить аннотацию `@PodamExclude` над нужными полями:  
+```java
+    @PodamExclude
+    private String secondName;
+    ...
+    @PodamExclude
+    private String email;
+```
+Теперь можно запустить тест `testMapWebToDto()` и убедиться в его успешном выполнении.  
+
 ### Sources
-[User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
+[Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
