@@ -1,4 +1,12 @@
-### About
++ [About](#About)
++ [Dependency](#Dependency)
++ [Create Classes](#Create-Classes)
++ [Simple Example](#Simple-Example)
++ [Simple Example with Spring Boot](#Simple-Example-with-Spring-Boot)
+  + [Mapper test](#Mapper-test)
++ [Sources](#Sources)
+
+## About
 Orika Mapper - это среда для маппинга данных из одной модели к другой.  
 Это может полезно при разработке многослойных приложений.  
 
@@ -12,7 +20,7 @@ Maven
         </dependency>
 ```
 
-### Create Classes
+## Create Classes
 Создадим два класса для дальнейшей работы с маппером.  
 `BankParameters` - будет играть роль DTO слоя, который используется для передачи данных между подсистемами/слоями приложения.  
 ```java
