@@ -89,7 +89,7 @@ public class BankParametersMapper extends ConfigurableMapper {
     }
 }
 ```
-Создадим интерфейс и реализуем все его необходимые методы в сервисе `BankParametersServiceImpl` и внедряем зависимость `MapperFacade`:  
+Создадим интерфейс и реализуем все его необходимые методы в сервисе `BankParametersServiceImpl`, а так же внедрим зависимость `MapperFacade`:  
 ```java
 @Service
 public class BankParametersServiceImpl implements BankParametersService {
