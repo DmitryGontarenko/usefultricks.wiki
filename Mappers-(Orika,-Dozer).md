@@ -217,7 +217,8 @@ public class BankParametersMapperTest extends MapperTest {
 + [About Dozer](#About-Dozer)
 + [Dozer dependency](#Dozer-dependency)
 + [Dozer Create Classes](#Dozer-Create-Classes)
-+ [XML Mapping](#XML-Mapping)
++ [Dozer Simple Example](#Dozer-Simple-Example)
+  + [XML Mapping](#XML-Mapping)
 + [Dozer Sources](#Dozer-Sources)
 
 ## About Dozer
@@ -237,7 +238,7 @@ Maven
 ## Dozer Create Classes
 Для тестировани маппера создадим [два класса](#create-classes).  
 
-## Simple Example
+## Dozer Simple Example
 Рассмотрим Dozer на простом примере.  
 Создадим экземпляр класса `DozerBeanMapper` (который реализует интерфейс `Mapper`), а затем реализуем метод `BeanMappingBuilder#configure()` для настройки маппинга двух моделей с разным наименованием полей.  
 В том случае, если поля имеют одинаковые названия, маппинг происходит автоматически.  
