@@ -269,5 +269,50 @@ Maven
 ```
 Как показывает результат, веб-модель успешно принимает значения из полей dto-класса.  
 
+### XML Mapping
+С помощью XML конфигурации можно также настроить сопостовление полей классов.  
+Создадим файл `dozer_mapping.xml` в resources:  
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<mappings xmlns="http://dozer.sourceforge.net"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://dozer.sourceforge.net
+      http://dozer.sourceforge.net/schema/beanmapping.xsd">
+    <mapping>
+        <class-a>com.home.orica.model.WebBankParameters</class-a>
+        <class-b>com.home.orica.model.BankParameters</class-b>
+        <field>
+            <a>name</a>
+            <b>firstName</b>
+        </field>
+        <field>
+            <a>address</a>
+            <b>personalInfo.address</b>
+        </field>
+        <field>
+            <a>phone</a>
+            <b>personalInfo.phoneNumber</b>
+        </field>
+    </mapping>
+</mappings>
+```
+
+Теперь создадим метод `configureMapper`, для удобного добавления путей файлов-конфигураций:  
+```java
+    private void configureMapper(String... mappingFileUrls) {
+        mapper.setMappingFiles(Arrays.asList(mappingFileUrls));
+    }
+```
+
+И наконец добавим путь и наименование созданного нами xml файла в конфигурацию маппера:  
+```java
+        ... 
+
+        configureMapper("dozer_mapping.xml");
+        WebBankParameters webBankParameters = mapper.map(bankParameters, WebBankParameters.class);
+        System.out.println(webBankParameters); // WebBankParameters(name=John, phone=8915675543, address=Monday str.)
+```
+
 ### Dozer Sources
 [Dozer. Официальная документация](http://dozer.sourceforge.net/documentation/about.html)  
+[Baeldung. A Guide to Mapping With Dozer](https://www.baeldung.com/dozer)  
