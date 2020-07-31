@@ -214,9 +214,11 @@ public class BankParametersMapperTest extends MapperTest {
 [Orika. Официальная документация](https://orika-mapper.github.io/orika-docs/index.html)  
 
 # Dozer
-+ [About Dozer](#About)
-+ [Dozer dependency](#Dependency)
-+ [Dozer Sources](#Sources)
++ [About Dozer](#About-Dozer)
++ [Dozer dependency](#Dozer-dependency)
++ [Dozer Create Classes](#Dozer-Create-Classes)
++ [XML Mapping](#XML-Mapping)
++ [Dozer Sources](#Dozer-Sources)
 
 ## About Dozer
 Dozer - это среда для маппинга данных из одной модели к другой.  
@@ -232,7 +234,7 @@ Maven
         </dependency>
 ```
 
-## Create Classes
+## Dozer Create Classes
 Для тестировани маппера создадим [два класса](#create-classes).  
 
 ## Simple Example
