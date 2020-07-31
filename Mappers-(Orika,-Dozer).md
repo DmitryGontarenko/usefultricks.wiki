@@ -237,10 +237,10 @@ Maven
 
 ## Simple Example
 Рассмотрим Dozer на простом примере.  
-Инициализируем интерфейс `Mapper`, а затем реализуем метод `BeanMappingBuilder#configure()` для настройки маппинга двух моделей с разным наименованием полей.  
+Создадим экземпляр класса `DozerBeanMapper` (который реализует интерфейс `Mapper`), а затем реализуем метод `BeanMappingBuilder#configure()` для настройки маппинга двух моделей с разным наименованием полей.  
 В том случае, если поля имеют одинаковые названия, маппинг происходит автоматически.  
 ```java
-        Mapper mapper = new DozerBeanMapper();
+        DozerBeanMapper mapper = new DozerBeanMapper();
 
         // конфигурируем сопостовления полей
         BeanMappingBuilder builder = new BeanMappingBuilder() {
@@ -252,7 +252,7 @@ Maven
                         .fields("phone", "personalInfo.phoneNumber");
             }
         };
-        ((DozerBeanMapper) mapper).addMapping(builder);
+        mapper.addMapping(builder);
 ```
 
 Теперь создадим экземпляр dto-класса и передадим его для маппинга:   
