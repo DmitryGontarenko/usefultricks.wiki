@@ -1,5 +1,5 @@
-+ [Dozer](#Dozer)
 + [Orika Mapper](#Orika-Mapper)
++ [Dozer](#Dozer)
 
 # Orika Mapper
 + [About](#About)
@@ -211,7 +211,7 @@ public class BankParametersMapperTest extends MapperTest {
 Готово! Теперь можно запустить тест `testMapWebToDto()` и убедиться в его успешном выполнении.  
 
 ### Sources
-[Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
+[Orika. Официальная документация](https://orika-mapper.github.io/orika-docs/index.html)  
 
 # Dozer
 + [About Dozer](#About)
@@ -269,3 +269,6 @@ Maven
 Как показывает результат, веб-модель успешно принимает значения из полей dto-класса.  
 
 ### Dozer Sources
+[Dozer. Официальная документация](http://dozer.sourceforge.net/documentation/about.html)  
+[Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
+[Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
