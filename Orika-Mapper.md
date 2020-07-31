@@ -176,9 +176,18 @@ public class MapperTest {
     protected PodamFactory podamFactory() {
         return factory;
     }
+
+    protected void addExcludedFields(Class<?> pojoClass, String... fieldNames) {
+        for (String fieldName : fieldNames) {
+            ((AbstractClassInfoStrategy) podamFactory().getClassStrategy()).addExcludedField(pojoClass, fieldName);
+        }
+    }
 }
 ```
-Теперь создадим класс `BankParametersMapperTest` для тестирования конкретных классов и наследуемся от ранее созданного `MapperTest`:  
+В метод `addExcludedFields` можно будет добавлять поля, которые не должны заполняться данными.  
+Исключить поля из заполнения можно еще одним способом - установкой аннотации `@PodamExclude` над полем. Но установка дополнительных аннотаций для dto-слоя не приветствуется, поэтому воспользуемся нашим более универсальным методом.  
+
+Создадим класс `BankParametersMapperTest` для тестирования конкретных классов и наследуемся от ранее созданного `MapperTest`, а так же исключим из заполнения те поля, которых нет в веб-моделе:   
 ```java
 @ComponentScan("com.home.springorika")
 public class BankParametersMapperTest extends MapperTest {
@@ -186,6 +195,8 @@ public class BankParametersMapperTest extends MapperTest {
     @Test
     public void testMapWebToDto() {
         PodamFactory factory = podamFactory();
+        addExcludedFields(BankParameters.class, "secondName");
+        addExcludedFields(PersonalInfo.class, "email");
         BankParameters dtoObject = factory.manufacturePojo(BankParameters.class);
         WebBankParameters webObject = mapperFacade.map(dtoObject, WebBankParameters.class);
         BankParameters resultObject = mapperFacade.map(webObject, BankParameters.class);
@@ -193,16 +204,7 @@ public class BankParametersMapperTest extends MapperTest {
     }
 }
 ```
-Podam API с момощью метода `manufacturePojo` будет заполнять поля класса `BankParameters` рандомными значениями, поэтому нам надо исключить те поля из заполнения, которые мы не будем маппить на веб-модель.  
-Один из способов исключить поля из заполнения - это проставить аннотацию `@PodamExclude` над нужными полями:  
-```java
-    @PodamExclude
-    private String secondName;
-    ...
-    @PodamExclude
-    private String email;
-```
-Теперь можно запустить тест `testMapWebToDto()` и убедиться в его успешном выполнении.  
+Готово! Теперь можно запустить тест `testMapWebToDto()` и убедиться в его успешном выполнении.  
 
 ### Sources
 [Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
