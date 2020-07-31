@@ -1,3 +1,7 @@
++ [Dozer](#Dozer)
++ [Orika Mapper](#Orika-Mapper)
+
+# Orika Mapper
 + [About](#About)
 + [Dependency](#Dependency)
 + [Create Classes](#Create-Classes)
@@ -208,3 +212,60 @@ public class BankParametersMapperTest extends MapperTest {
 
 ### Sources
 [Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
+
+# Dozer
++ [About Dozer](#About)
++ [Dozer dependency](#Dependency)
++ [Dozer Sources](#Sources)
+
+## About Dozer
+Dozer - это среда для маппинга данных из одной модели к другой.  
+Это может полезно при разработке многослойных приложений.  
+
+### Dozer dependency
+Maven
+```xml
+        <dependency>
+            <groupId>net.sf.dozer</groupId>
+            <artifactId>dozer</artifactId>
+            <version>5.4.0</version>
+        </dependency>
+```
+
+Для тестировани маппера создадим [два класса](#create-classes).  
+
+## Simple Example
+Рассмотрим Dozer на простом примере.  
+Инициализируем интерфейс `Mapper`, а затем реализуем метод `BeanMappingBuilder#configure()` для настройки маппинга двух моделей с разным наименованием полей.  
+В том случае, если поля имеют одинаковые названия, маппинг происходит автоматически.  
+```java
+        Mapper mapper = new DozerBeanMapper();
+
+        // конфигурируем сопостовления полей
+        BeanMappingBuilder builder = new BeanMappingBuilder() {
+            @Override
+            protected void configure() {
+                mapping(WebBankParameters.class, BankParameters.class)
+                        .fields("name", "firstName")
+                        .fields("address", "personalInfo.address")
+                        .fields("phone", "personalInfo.phoneNumber");
+            }
+        };
+        ((DozerBeanMapper) mapper).addMapping(builder);
+```
+
+Теперь создадим экземпляр dto-класса и передадим его для маппинга:   
+```java
+        BankParameters bankParameters = new BankParameters(
+                "John", "Tuesday",
+                new PersonalInfo("8915675543",
+                        "email@gmail.com",
+                        "Monday str.")
+        );
+
+        WebBankParameters webBankParameters = mapper.map(bankParameters, WebBankParameters.class);
+        System.out.println(webBankParameters); // WebBankParameters(name=John, phone=8915675543, address=Monday str.)
+```
+Как показывает результат, веб-модель успешно принимает значения из полей dto-класса.  
+
+### Dozer Sources
