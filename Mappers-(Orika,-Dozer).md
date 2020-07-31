@@ -232,6 +232,7 @@ Maven
         </dependency>
 ```
 
+## Create Classes
 Для тестировани маппера создадим [два класса](#create-classes).  
 
 ## Simple Example
@@ -270,5 +271,3 @@ Maven
 
 ### Dozer Sources
 [Dozer. Официальная документация](http://dozer.sourceforge.net/documentation/about.html)  
-[Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
-[Orika User Guide](https://orika-mapper.github.io/orika-docs/index.html)  
