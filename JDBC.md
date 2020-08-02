@@ -17,6 +17,9 @@ DriverManager -  позволяет подключиться к базе дан�
 ```java
         Connection connection =  DriverManager.getConnection("jdbc:h2:mem:testdb", "sa", ""); // URL, user, password
 ```
+Соединение с БД происходит с помощью метода `getConnection()`.  
+После необходимых операций с БД, соединение нужно закрыть - это можно сделать с помощью метода `connection.close()`. Закрывать соединение лучше всего в блоке `finally` или же использовать при работе с БД конструкцию `try-with-resources`. 
+
 Напишем более удобный метод для последующего использования:  
 ```java
     public Connection getConnection() throws SQLException {
@@ -24,12 +27,12 @@ DriverManager -  позволяет подключиться к базе дан�
     }
 ```
 
-Statements (выражений) существует 3 вида:  
-+ Statement: SQL выражение, которое не содержит параметров
-+ PreparedStatement : SQL выражение, содержащее входные параметры
-+ CallableStatement : SQL выражение с возможностью получить возвращаемое значение из хранимых процедур.  
+Как только соединение установлено, мы можем взаимодействовать с базой данных. Интерфейсы JDBC `Statement`, `PreparedStatement` и `CallableStatement` определяют методы и свойства, которые позволяют отправлять команды SQL и получать из БД.   
++ `Statemen` - SQL выражение, которое не содержит параметров
++ `PreparedStatement` - SQL выражение, содержащее входные параметры
++ `CallableStatement` - SQL выражение с возможностью получить возвращаемое значение из хранимых процедур.  
 
-Имея подключение к БД, мы можем выполнить какой-нибудь запрос с помощью объектов Statements.  
+Выполним создание и заполнение таблицы с помощью Statements.  
 Воспользуемся конструкцией `try-with-resources`, которая автоматически будет закрывать соединение с БД.  
 ```java
         try(Connection connection = getConnection()) {
@@ -40,7 +43,8 @@ Statements (выражений) существует 3 вида:
                     "INSERT INTO Person VALUES (1, 'Sarah');");
         }
 ```
-Метод `executeUpdate` используется для операций INSERT, UPDATE и DELETE.  
+Метод `executeUpdate()` возвращает количество строк, затронутых SQL операцией. Используется для операций INSERT, UPDATE и DELETE.  
+
 
 С помощью `PreparedStatement` выполним запрос с параметрами:  
 ```java
@@ -50,12 +54,19 @@ Statements (выражений) существует 3 вида:
             selectTable.execute();
 ```
 JDBC не поддерживает именованные параметры для `PreparedStatement`, поэтому сами параметры указываются знаками вопроса, а обращаться к ним возможно только по индексу (начиная с 1).  
+Метод `execute()` выполняет SQL операцию и возвращает true, если можно получить объект ResultSet.   
 
 Что бы получить результат запроса, воспользуемся объектов ResultSet.  
-ResultSet содержит методы для получения и манипуляции результатами выполненных запросов.  
+ResultSet содержит методы для получения и манипуляции результатами выполненных запросов с использованием `Statement`. К тому же он работает как итератор, что позволит перемещаться по его данным.  
 ```java
             ResultSet resultSet = selectTable.getResultSet();
             while (resultSet.next()) {
                 System.out.println(resultSet.getString("name")); // Sarah
             }
+
+            ResultSet resultSet1 = statement.executeQuery("SELECT * FROM Person");
+            while (resultSet1.next()) {
+                System.out.println(resultSet1.getString("name")); // Sarah
+            }
 ```
+Метод `executeQuery()` возвращает ResultSet, он предназначен для получения результатов операции SELECT.  
