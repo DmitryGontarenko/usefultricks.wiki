@@ -32,6 +32,8 @@ DriverManager -  позволяет подключиться к базе дан�
 + `PreparedStatement` - SQL выражение, содержащее входные параметры
 + `CallableStatement` - SQL выражение с возможностью получить возвращаемое значение из хранимых процедур.  
 
+Подобно объекту `Connection`, объект `Statement` после необходимых с ним операций тоже следует закрывать - `statement.close();`.  
+
 Выполним создание и заполнение таблицы с помощью Statements.  
 Воспользуемся конструкцией `try-with-resources`, которая автоматически будет закрывать соединение с БД.  
 ```java
@@ -45,21 +47,21 @@ DriverManager -  позволяет подключиться к базе дан�
 ```
 Метод `executeUpdate()` возвращает количество строк, затронутых SQL операцией. Используется для операций INSERT, UPDATE и DELETE.  
 
-
 С помощью `PreparedStatement` выполним запрос с параметрами:  
 ```java
-            PreparedStatement selectTable = connection.prepareStatement(
+            PreparedStatement preparedStatement = connection.prepareStatement(
                     "SELECT * FROM Person WHERE name = ?");
-            selectTable.setString(1, "Sarah");
-            selectTable.execute();
+            preparedStatement.setString(1, "Sarah");
+            preparedStatement.execute();
 ```
 JDBC не поддерживает именованные параметры для `PreparedStatement`, поэтому сами параметры указываются знаками вопроса, а обращаться к ним возможно только по индексу (начиная с 1).  
 Метод `execute()` выполняет SQL операцию и возвращает true, если можно получить объект ResultSet.   
+Как и в случае с `Connection` и `Statement`, объект `PreparedStatement` после работы тоже следует закрывать - `preparedStatement.close()`.  
 
 Что бы получить результат запроса, воспользуемся объектов ResultSet.  
 ResultSet содержит методы для получения и манипуляции результатами выполненных запросов с использованием `Statement`. К тому же он работает как итератор, что позволит перемещаться по его данным.  
 ```java
-            ResultSet resultSet = selectTable.getResultSet();
+            ResultSet resultSet = preparedStatement.getResultSet();
             while (resultSet.next()) {
                 System.out.println(resultSet.getString("name")); // Sarah
             }
@@ -70,3 +72,19 @@ ResultSet содержит методы для получения и манип�
             }
 ```
 Метод `executeQuery()` возвращает ResultSet, он предназначен для получения результатов операции SELECT.  
+
+CallableStatement служит для получения хранимый процедуры.   
+В отличии от объекта `PreparedStatement`, который использует только IN параметр, `CallableStatement` может использовать IN, OUT и INOUT параметры.  
+IN параметр устанавливается с помощью метода `setXXX()`.  
+OUT и INOUT параметры устанавливаются с помощью метода `registerOutParameter()`, атрибутом которого будет тип, ожидаемый от процедуры.  
+
+Рассмотрим на примере. Представим, что у нас есть хранимая процедура, которая называется `getSum`, она принимает на вход два параметра и возвращает результат их сложения.  
+```java
+            CallableStatement callableStatement = connection.prepareCall("{?= call getSum(?,?)}");
+            callableStatement.setInt(2, 5); // устанавливаем 1й параметр
+            callableStatement.setInt(3, 5); // устанавливаем 2й параметр
+            callableStatement.registerOutParameter(1, Types.INTEGER); // устанавливаем тип возврата int
+
+            System.out.println(callableStatement.getInt(1)); // получаем результат 10
+```
+Объект `CallableStatement` также следует закрывать - `callableStatement.close()`.  
