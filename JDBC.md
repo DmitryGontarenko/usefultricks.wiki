@@ -58,6 +58,7 @@ JDBC не поддерживает именованные параметры д�
 Метод `execute()` выполняет SQL операцию и возвращает true, если можно получить объект ResultSet.   
 Как и в случае с `Connection` и `Statement`, объект `PreparedStatement` после работы тоже следует закрывать - `preparedStatement.close()`.  
 
+### ResultSet
 Что бы получить результат запроса, воспользуемся объектов ResultSet.  
 ResultSet содержит методы для получения и манипуляции результатами выполненных запросов с использованием `Statement`. К тому же он работает как итератор, что позволит перемещаться по его данным.  
 ```java
@@ -88,9 +89,45 @@ ResultSet содержит методы для получения и манип�
                 System.out.println(resultSet.getString("name")); // Sarah
             }
 ```
-Такой код вернул нам одинаковый результат, т.к. таблица Person имеет два столбца - id и name, следовательно у столбца name индекс равен 2.  
+Такой код вернул нам одинаковый результат, т.к. таблица Person имеет два столбца - id и name, следовательно, у столбца name индекс равен 2.  
 Далее мы уже конкретно указали имя столбца - name.   
 
+**Обновление ResultSet**  
+Интерфейс ResultSet содержит набор методов обновления для обновления данных.  
+Как и в случае с get-методами, для каждого типа данных есть два метода обновления, рассмотрим их на примере типа `String`:  
++ `updateString(String columnLabel, String x)` - изменяет столбец в указанном столбце на значение `x`;  
++ `updateString(int columnIndex, String x)` изменяет столбец в указанном по индексу столбце на значение `x`.   
+
+Помимо `updateString()` существует еще множество методов обновления различных типов - boolean, byte, short, int, long, float, double, BigDecimal, Date, Time, Timestamp, Clob, Blob и т.д.  
+
+Важно учесть, что обновление строки изменяет столбцы текущей строки только в объекте ResultSet, но не в самой БД. Чтобы обновить изменения строки в базе данных, нужно вызвать один из следующих методов:  
+`void updateRow()` - обновляет строку в базе данных текущим значением;  
+`void deleteRow()` - удаляет текущую строку из базы данных;  
+`void refreshRow()` - обновляет данные в ResultSet, чтобы отразить любые недавние изменения в базе данных;  
+`void insertRow()` - .  
+
+Рассмотрим на примере:  
+```java
+        try (Connection connection = getConnection()) {
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            statement.executeUpdate(
+                    "CREATE TABLE Person (id int primary key auto_increment, name varchar(64));");
+            statement.executeUpdate(
+                    "INSERT INTO Person VALUES (1, 'Sarah'), (2, 'Peter');");
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+
+            while (resultSet.next()) {
+                System.out.println(resultSet.getString(2)); // получаем первичный результат - Sarah, Peter
+                String newName = "new_" + resultSet.getString("name"); // получаем имя с приставкой new_
+                resultSet.updateString("name", newName); // обновляем значение столбца name новым именем
+                resultSet.updateRow(); // применяем обновление для строки
+                System.out.println(resultSet.getString(2)); // получаем результат после обновления - new_Sarah, new_Peter
+            }
+        }
+```
+
+
+### CallableStatement
 CallableStatement служит для получения хранимый процедуры.   
 В отличии от объекта `PreparedStatement`, который использует только IN параметр, `CallableStatement` может использовать IN, OUT и INOUT параметры.  
 IN параметр устанавливается с помощью метода `setXXX()`.  
