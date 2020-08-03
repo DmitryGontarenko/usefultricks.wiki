@@ -184,11 +184,41 @@ ResultSet.TYPE_SCROLL_SENSITIVE - курсор может двигать впе�
 
 Второй атрибут `resultSetConcurrency` может иметь следующие значения:  
 ResultSet.CONCUR_READ_ONLY - создает объект ResultSet только для чтения. Установлен по умолчанию.  
-ResultSet.CONCUR_UPDATABLE - создает обновляемый набор результатов.  
+ResultSet.CONCUR_UPDATABLE - создает объект ResultSet с возможностью изменения.  
 
 Третий атрибут `resultSetHoldability` может иметь следующие значения:  
 ResultSet.CLOSE_CURSORS_AT_COMMIT - все экземпляры ResultSet закрываются при вызове метода `connection.commit()` для соединения, создавшего ResultSet.  
 ResultSet.HOLD_CURSORS_OVER_COMMIT - все экземпляры ResultSet остаются открытыми при вызове метода `connection.commit()` для соединения, создавшего ResultSet.  
+
+Рассмотрим на примере:  
+```java
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            ...
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+            resultSet.last(); // двигаем курсор
+            resultSet.deleteRow(); // удаляем строку
+```
+Установив в качестве атрибутов параметры `TYPE_SCROLL_INSENSITIVE` и `CONCUR_UPDATABLE` мы получили возможность двигать курсор в наборе результатов, а также вносить изменения в изначальный набор результатов.  
+
+**Навигация по ResultSet**  
+Интерфейс ResultSet имеет ряд методов для перемещения курсора:  
+`void beforeFirst()` - перемещает курсор прямо перед первой строкой;  
+`void afterLast()` - перемещает курсор сразу после первой строкой;  
+`void first()` - перемещает курсор на первую строку;  
+`void last()` - перемещает курсор на последнюю строку;  
+`boolean next()` - перемещает курсор на одну строку вперед;  
+`boolean previous()` - перемещает курсор на одну строку назад;  
+`boolean absolute(int row)` - перемещает курсор к указанному номеру строки;  
+`boolean relative(int row)` - перемещает курсор к указанному номеру строки относительно положению курсора;  
+
+`void moveToInsertRow()` - перемещает курсор на специальную строку вставки. Текущее положение курсора запоминается;  
+`void moveToCurrentRow()` - перемещает курсор на на его обычную (запомненную) позицию;  
+
+boolean isBeforeFirst
+boolean isAfterLast
+boolean isFirst
+boolean isLast
+int getRow()
 
 ### CallableStatement
 CallableStatement служит для получения хранимый процедуры.   
