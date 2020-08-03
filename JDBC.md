@@ -146,6 +146,21 @@ ResultSet содержит методы для получения и манип�
                 System.out.println(newResultSet.getString(2)); // Sarah, Peter, Kate
             }
 ```
+Удаляем строку с помощью метода `deleteRow()`:  
+```java
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person"); // имеем 2 строки
+            resultSet.last(); // перемещаем курсор на последнюю строку
+            resultSet.deleteRow(); // удаляем строку
+            resultSet.beforeFirst(); // перемещаем курсор в начало
+
+            // Аналогично предыдущему примеру, для просмотра результата
+            // открываем новое соединение
+            resultSet.close();
+            ResultSet newResultSet = statement.executeQuery("SELECT * FROM Person");
+            while (newResultSet.next()) {
+                System.out.println(newResultSet.getString(2)); // Sarah
+            }
+```
 
 ### CallableStatement
 CallableStatement служит для получения хранимый процедуры.   
