@@ -178,13 +178,17 @@ JDBC не поддерживает именованные параметры д�
 + `Statement createStatement(int resultSetType, int resultSetConcurrency, int resultSetHoldability)`.  
 
 Первый атрибут `resultSetType` может иметь следующие значения:  
-`ResultSet.TYPE_FORWARD_ONLY` - курсор может двигаться только вперед. Установлен по умолчанию.  
-`ResultSet.TYPE_SCROLL_INSENSITIVE` - курсор может двигать вперед и назад, и набор результатов не чувствителен к изменениям, внесенным другими в базу данных, которые происходят после создания объекта ResultSet.  
-`ResultSet.TYPE_SCROLL_SENSITIVE` - Курсор может двигать вперед и назад, и набор результатов чувствителен к изменениям, внесенным другими в базу данных, которые происходят после создания объекта ResultSet.  
+ResultSet.TYPE_FORWARD_ONLY - курсор может двигаться только вперед. Установлен по умолчанию.  
+ResultSet.TYPE_SCROLL_INSENSITIVE - курсор может двигать вперед и назад, и набор результатов не чувствителен к изменениям, внесенным другими в базу данных, которые происходят после создания объекта ResultSet.  
+ResultSet.TYPE_SCROLL_SENSITIVE - курсор может двигать вперед и назад, и набор результатов чувствителен к изменениям, внесенным другими в базу данных, которые происходят после создания объекта ResultSet.  
 
 Второй атрибут `resultSetConcurrency` может иметь следующие значения:  
-`ResultSet.CONCUR_READ_ONLY` - создает объект ResultSet только для чтения. Установлен по умолчанию.  
-`ResultSet.CONCUR_UPDATABLE` - создает обновляемый набор результатов.  
+ResultSet.CONCUR_READ_ONLY - создает объект ResultSet только для чтения. Установлен по умолчанию.  
+ResultSet.CONCUR_UPDATABLE - создает обновляемый набор результатов.  
+
+Третий атрибут `resultSetHoldability` может иметь следующие значения:  
+ResultSet.CLOSE_CURSORS_AT_COMMIT - все экземпляры ResultSet закрываются при вызове метода `connection.commit()` для соединения, создавшего ResultSet.  
+ResultSet.HOLD_CURSORS_OVER_COMMIT - все экземпляры ResultSet остаются открытыми при вызове метода `connection.commit()` для соединения, создавшего ResultSet.  
 
 ### CallableStatement
 CallableStatement служит для получения хранимый процедуры.   
