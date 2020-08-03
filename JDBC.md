@@ -214,11 +214,31 @@ ResultSet.HOLD_CURSORS_OVER_COMMIT - все экземпляры ResultSet ос�
 `void moveToInsertRow()` - перемещает курсор на специальную строку вставки. Текущее положение курсора запоминается;  
 `void moveToCurrentRow()` - перемещает курсор на на его обычную (запомненную) позицию;  
 
-boolean isBeforeFirst
-boolean isAfterLast
-boolean isFirst
-boolean isLast
-int getRow()
+Проверки:  
+`boolean isBeforeFirst` - находится ли курсор перед первой строкой;  
+`boolean isAfterLast` -  находится ли курсор за последней строкой;  
+`boolean isFirst` -  находится ли курсор на первой строке;  
+`boolean isLast` -  находится ли курсор на последней строке;  
+`int getRow()` -  получить номер строки, где находится курсор.  
+
+Рассмотрим на примере:  
+```java
+        try (Connection connection = getConnection()) {
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            statement.executeUpdate(
+                    "CREATE TABLE Person (id int primary key auto_increment, name varchar(64));");
+            statement.executeUpdate(
+                    "INSERT INTO Person VALUES (1, 'Sarah'), (2, 'Peter'), (3, 'Kate');");
+
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+            System.out.println(resultSet.isBeforeFirst()); // true
+            resultSet.next(); // перемещаем курсор на одну строку вперед
+            resultSet.relative(2); // перемещаем курсор еще на две строки
+            System.out.println(resultSet.getRow()); // 3
+            System.out.println(resultSet.isLast()); // true
+            System.out.println(resultSet.getString("name")); // Kate
+        }
+```
 
 ### CallableStatement
 CallableStatement служит для получения хранимый процедуры.   
