@@ -101,12 +101,13 @@ ResultSet содержит методы для получения и манип�
 Помимо `updateString()` существует еще множество методов обновления различных типов - boolean, byte, short, int, long, float, double, BigDecimal, Date, Time, Timestamp, Clob, Blob и т.д.  
 
 Важно учесть, что обновление строки изменяет столбцы текущей строки только в объекте ResultSet, но не в самой БД. Чтобы обновить изменения строки в базе данных, нужно вызвать один из следующих методов:  
-`void updateRow()` - обновляет строку в базе данных текущим значением;  
+`void updateRow()` - обновляет текущую строку в базе данных текущим значением;  
 `void deleteRow()` - удаляет текущую строку из базы данных;  
 `void refreshRow()` - обновляет данные в ResultSet, чтобы отразить любые недавние изменения в базе данных;  
-`void insertRow()` - .  
+`void insertRow()` - вставляет новую строку в базу данных. Этот метод перемещает курсор на специальную строку вставки, это некий буфер, в котором новая строка может быть "построена" для обновления с помощью методов обновления.  
 
-Рассмотрим на примере:  
+Рассмотрим на примере.  
+Создадим таблицу и заполним ее:  
 ```java
         try (Connection connection = getConnection()) {
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
@@ -114,8 +115,11 @@ ResultSet содержит методы для получения и манип�
                     "CREATE TABLE Person (id int primary key auto_increment, name varchar(64));");
             statement.executeUpdate(
                     "INSERT INTO Person VALUES (1, 'Sarah'), (2, 'Peter');");
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
 
+```
+Обновим строку с помощью метода `updateRow()`:  
+```java
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
             while (resultSet.next()) {
                 System.out.println(resultSet.getString(2)); // получаем первичный результат - Sarah, Peter
                 String newName = "new_" + resultSet.getString("name"); // получаем имя с приставкой new_
@@ -123,9 +127,24 @@ ResultSet содержит методы для получения и манип�
                 resultSet.updateRow(); // применяем обновление для строки
                 System.out.println(resultSet.getString(2)); // получаем результат после обновления - new_Sarah, new_Peter
             }
-        }
 ```
+Вставим новую строку с помощью метода `insertRow()`:  
+```java
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+            resultSet.moveToInsertRow(); // перемещаем курсор на строку вставки 
+            resultSet.updateInt("id", 3); // заполняем идентификатор
+            resultSet.updateString("name", "Kate"); // заполняем имя
+            resultSet.insertRow(); // вставляем новую строку
 
+            // Строка должна быть успешно вставлена, но т.к. мы вставили новую строку,
+            // а не обновили существующую, для просмотра обновленных данных таблицы
+            // нам необходимо сделать новый запрос к БД. 
+            resultSet.close();
+            ResultSet newResultSet = statement.executeQuery("SELECT * FROM Person");
+            while (newResultSet.next()) {
+                System.out.println(newResultSet.getString(2)); // Sarah, Peter, Kate
+            }
+```
 
 ### CallableStatement
 CallableStatement служит для получения хранимый процедуры.   
