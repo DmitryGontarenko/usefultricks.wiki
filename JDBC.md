@@ -73,6 +73,24 @@ ResultSet содержит методы для получения и манип�
 ```
 Метод `executeQuery()` возвращает ResultSet, он предназначен для получения результатов операции SELECT.  
 
+Мы получили строковое значение Sarah по имени столбца `name`.  
+Помимо `getString()` существует еще множество get-методов  для получения различных типов - boolean, byte, short, int, long, float, double, BigDecimal, Date, Time, Timestamp, Clob, Blob и т.д.  
+
+Существует две версии для каждого из возможных get-методов, рассмотрим на примере типа `int`:  
++ `int getInt(String columnName)` - возвращает значение по имени столбца;
++ `int getInt(int columnIndex)` - возвращает индекс столбца (начиная с 1) текущей строки.  
+
+Попробуем с помощью этих двух методов получить данные:  
+```java
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+            while (resultSet.next()) {
+                System.out.println(resultSet.getString(2)); // Sarah
+                System.out.println(resultSet.getString("name")); // Sarah
+            }
+```
+Такой код вернул нам одинаковый результат, т.к. таблица Person имеет два столбца - id и name, следовательно у столбца name индекс равен 2.  
+Далее мы уже конкретно указали имя столбца - name.   
+
 CallableStatement служит для получения хранимый процедуры.   
 В отличии от объекта `PreparedStatement`, который использует только IN параметр, `CallableStatement` может использовать IN, OUT и INOUT параметры.  
 IN параметр устанавливается с помощью метода `setXXX()`.  
