@@ -1,5 +1,7 @@
+## About
 JDBC (Java DataBase Connectivity) -  это стандарт взаимодействия Java-приложений с различными СУБД, реализованный в виде пакетов java.sql и javax.sql, входящих в состав Java SE.  
 
+**Dependency**  
 Для примера будем использовать базу данных H2:  
 ```xml
     <dependency>
@@ -9,6 +11,7 @@ JDBC (Java DataBase Connectivity) -  это стандарт взаимодей�
     </dependency>
 ```
 
+## Connection
 Существует два способа установить соединение с БД:  
 + Через DriverManager
 + Через DataSource
@@ -27,6 +30,7 @@ DriverManager -  позволяет подключиться к базе дан�
     }
 ```
 
+## Statement
 Как только соединение установлено, мы можем взаимодействовать с базой данных. Интерфейсы JDBC `Statement`, `PreparedStatement` и `CallableStatement` определяют методы и свойства, которые позволяют отправлять команды SQL и получать из БД.   
 + `Statemen` - SQL выражение, которое не содержит параметров
 + `PreparedStatement` - SQL выражение, содержащее входные параметры
@@ -391,3 +395,6 @@ _The commit behavior of executeBatch is always implementation-defined when an er
             connection.commit();
         }
 ```
+
+## Resources
+[Tutorialspoint. Learn JDBC](https://www.tutorialspoint.com/jdbc/index.htm)  
