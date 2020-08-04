@@ -1,6 +1,13 @@
 ## About
 JDBC (Java DataBase Connectivity) -  это стандарт взаимодействия Java-приложений с различными СУБД, реализованный в виде пакетов `java.sql` и `javax.sql`, входящих в состав Java SE.  
 
++ [Connection](#Connection)
++ [Statement](#Statement)
++ [ResultSet](#ResultSet)
++ [Transaction](#Transaction)
++ [Batch Processing](#Batch-Processing)
++ [Resources](#Resources)
+
 **Dependency**  
 Для примера будем использовать базу данных H2:  
 ```xml
