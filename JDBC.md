@@ -256,3 +256,48 @@ OUT и INOUT параметры устанавливаются с помощью
             System.out.println(callableStatement.getInt(1)); // получаем результат 10
 ```
 Объект `CallableStatement` также следует закрывать - `callableStatement.close()`.  
+
+### Transaction
+По умолчанию JDBC-соединение находится в режиме автоматической транзакции (фиксации изменений).  
+Автоматическая транзакция означает, что каждая отдельная SQL операция рассматривается как транзакция и автоматически фиксируется сразу после ее выполнения.  
+Транзакции позволяют контролировать, когда изменения применяются к базе данных. Транзакция может обрабатывать одну SQL операцию или группу SQL операций как одну логическую единицу, и в случае сбоя любой операции происходит откат всей транзакции.  
+Чтобы разрешить возможность ручной транзакции, нужно отключить режим автоматической фиксации - `connection.setAutoCommit(false)`.  
+Зафиксировать внесенные изменения можно с помощью метода `connection.commit()`.  
+Откатить изменения можно с помощью метода `connection.rollback()`.  
+
+Рассмотрим на примере:  
+```java
+        Connection connection = null;
+        Statement statement = null;
+        try {
+            connection = getConnection();
+
+            connection.setAutoCommit(false); // отключаем авто-транзакцию
+            statement = connection.createStatement();
+            statement.executeUpdate(
+                    "CREATE TABLE Person (id int primary key auto_increment, name varchar(64));");
+            statement.executeUpdate(
+                    "INSERT INTO Person VALUES (1, 'Sarah');");
+            connection.commit(); // применяем транзакцию
+
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+            while(resultSet.next()) {
+                System.out.println(resultSet.getString("name")); // Sarah
+            }
+
+            // закрываем соединения
+            resultSet.close();
+            statement.close();
+            connection.close();
+        } catch (SQLException se) {
+            try { if (connection != null) { connection.rollback(); } // откатываем изменения
+            } catch (SQLException seRollback) { se.printStackTrace(); }
+        } finally {
+            try { if (statement != null) { statement.close(); }
+            } catch (SQLException seStatement) { }
+            try { if (connection != null) { connection.close(); }
+            } catch (SQLException eConnection) { }
+        }
+    }
+```
+Важно помнить, что `connection.close()`, в зависимости от БД, может откатить или зафиксировать транзакцию автоматически. Поэтому настоятельно рекомендуется, что бы приложение явно зафиксировало или откатило активную транзакцию до закрытия соединения.  
