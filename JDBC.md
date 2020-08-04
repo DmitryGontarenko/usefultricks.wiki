@@ -346,7 +346,6 @@ OUT и INOUT параметры устанавливаются с помощью
 
             ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
             while(resultSet.next()) {
-                System.out.println(resultSet.wasNull());
                 System.out.println(resultSet.getString("name")); // Sarah
             }
         }
@@ -356,3 +355,39 @@ _Calling the method executeBatch closes the calling Statement object’s current
 
 Так же можно заметить, что в примере выключена автоматическая фиксация изменений `connection.setAutoCommit(false)`. Так как согласно спецификации JDBC точное поведение пакетного выполнения с включенной автоматической фиксацией зависит от базы данных и ее драйвера, и лучше не делать предположений о точном поведении и отключать авто-фиксацию при использовании пакетной обработки.  
 _The commit behavior of executeBatch is always implementation-defined when an error occurs and auto-commit is true._  
+
+**Пакетная обработка с объектом PreparedStatement**  
+Пакетная обработка с объектом `PreparedStatement` немного отличается от `Statement`.  
+Рассмотрим на примере:  
+```java
+        try {
+            connection = getConnection();
+            connection.setAutoCommit(false); // отключаем авто-транзакции
+            statement = connection.createStatement();
+
+            // проверяем, поддерживает ли драйвера H2 пакетное обновление
+            DatabaseMetaData metaData = connection.getMetaData();
+            boolean isBatchUpdatable = metaData.supportsBatchUpdates();
+            if (isBatchUpdatable) {
+                statement.executeUpdate("CREATE TABLE Person (id int primary key auto_increment, name varchar(64));");
+
+                PreparedStatement preparedStatement = connection.prepareStatement(
+                        "INSERT INTO Person (id, name) VALUES (?, ?)");
+                preparedStatement.setInt(1, 1);
+                preparedStatement.setString(2, "Sarah");
+                preparedStatement.addBatch();
+
+                preparedStatement.setInt(1, 2);
+                preparedStatement.setString(2, "Peter");
+                preparedStatement.addBatch();
+
+                preparedStatement.executeBatch();
+
+                ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+                while(resultSet.next()) {
+                    System.out.println(resultSet.getString("name")); // Sarah, Peter
+                }
+            }
+            connection.commit();
+        }
+```
