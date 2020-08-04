@@ -317,3 +317,42 @@ OUT и INOUT параметры устанавливаются с помощью
             connection.rollback(savepoint); // откатываем транзакцию то точки сохранения
 ```
 
+### Batch Processing
+Пакетная обработка позволяет группировать связанные SQL операторы в пакет и отправлять их одним вызовом в базу данных.  
+Отправляя несколько SQL операторов в базу данных одновременно, снижается объем обращений к БД и тем самым повышается производительность.  
+
+Рассмотрим методы для работы с пакетами:  
++ Драйверы JDBC может не поддержимать функцию пакетной вставки. Что бы проверить это, необходимо использовать метод `supportsBatchUpdates()` объекта `DatabaseMetaData`. 
++ `void addBatch(String sql)` - метод предназначен для добавления SQL операторов в пакет. Он может быть вызван для объектов Statement, PreparedStatement и CallableStatement;  
++ `int[] executeBatch()` - метод выполняет передачу всех существующих операторов в базу данных. Возвращает массив целых чисел, который содержит счетчик обновления для каждого из элементов пакета;  
++ `void clearBatch()` - удаляет все ранее добавленные пакеты.  
+
+Рассмотрим на примере:  
+```java
+        try {
+            connection = getConnection();
+            connection.setAutoCommit(false); // отключаем авто-транзакции
+            statement = connection.createStatement();
+
+            // проверяем, поддерживает ли драйвер БД пакетное обновление
+            DatabaseMetaData metaData = connection.getMetaData();
+            boolean isBatchUpdatable = metaData.supportsBatchUpdates();
+            if (isBatchUpdatable) {
+                statement.addBatch("CREATE TABLE Person (id int primary key auto_increment, name varchar(64));");
+                statement.addBatch("INSERT INTO Person (id, name) VALUES (1, 'Sarah');");
+                statement.executeBatch();
+            }
+            connection.commit();
+
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM Person");
+            while(resultSet.next()) {
+                System.out.println(resultSet.wasNull());
+                System.out.println(resultSet.getString("name")); // Sarah
+            }
+        }
+```
+В данном примере мы не производим очистку пакетов `statement.clearBatch()`, т.к. в документации написано, что вызов `statement.executeBatch()` автоматически очищает набор пакетов у объектов `Statement`.  
+_Calling the method executeBatch closes the calling Statement object’s current result set if one is open. The statement’s batch is reset to empty once executeBatch returns._  
+
+Так же можно заметить, что в примере выключена автоматическая фиксация изменений `connection.setAutoCommit(false)`. Так как согласно спецификации JDBC точное поведение пакетного выполнения с включенной автоматической фиксацией зависит от базы данных и ее драйвера, и лучше не делать предположений о точном поведении и отключать авто-фиксацию при использовании пакетной обработки.  
+_The commit behavior of executeBatch is always implementation-defined when an error occurs and auto-commit is true._  
