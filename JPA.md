@@ -147,7 +147,6 @@ Cоздадим EntityManager, CriteriaBuilder, откроем транзакц�
 
 Рассмотрим на примере:  
 ```java
-        CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Person> query = criteriaBuilder.createQuery(Person.class);
         Root<Person> fromPerson = query.from(Person.class);
         query.select(fromPerson);
