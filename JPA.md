@@ -69,7 +69,7 @@ public class Computer {
 ## Criteria API
 Criteria API - JPA инструмент для динамического построения запросов. Эти запросы являются типобезопасными.  
 
-Рассмотрим на примерах.  
+Рассмотрим на примерах, предварительно настроев приложение.  
 В качестве БД подключим H2, а ORM - Hibernate:  
 ```xml
         <dependency>
@@ -94,7 +94,7 @@ public class Person {
     private String name;
     private int age;
 ```
-Для настройки подключения к БД и определения сущности в resources/META-INF создадим persistence.xml:
+Для настройки БД и сущности в resources/META-INF создадим persistence.xml:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence"
@@ -139,6 +139,23 @@ Cоздадим EntityManager, CriteriaBuilder, откроем транзакц�
 Для установки корня запроса вызывается метод `CriteriaQuery.from`, корневой объект указывает - откуда будут браться данные.    
 Вызываем `CriteriaQuery.select` для установки типа списка результатов.  
 Запрос выполняется с помощью `TypedQuery.getResultList`, этот метод возвращает коллекцию сущностей.  
+
+**Пагинация**  
+К запросам, которые возвращает метод `createQuery()` можно применить два метода фильтрации:    
+`setFirstResult()` - указывает, сколько результатов нужно игнорировать от начала списка результатов.  
+`setMaxResults()` - ограничивает количество возвращаемых объектов.  
+
+Рассмотрим на примере:  
+```java
+        CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Person> query = criteriaBuilder.createQuery(Person.class);
+        Root<Person> fromPerson = query.from(Person.class);
+        query.select(fromPerson);
+        List<Person> resultList = entityManager.createQuery(query)
+                .setFirstResult(0) // значение по умолчанию
+                .setMaxResults(10) // коллекция будет содержать максимум 10 результатов
+                .getResultList();
+```
 
 **Установка ограничений**  
 Ограничения устанавливаются с помощью вызова `СriteriaBuilder.equal` или `СriteriaBuilder.like`.  
