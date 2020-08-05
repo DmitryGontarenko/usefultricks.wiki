@@ -66,6 +66,36 @@ public class Computer {
 ```
 Параметр `mappedBy` аннотации `@OneToOne` указывает, какое поле в классе `Developer` будет хранить объект типа `Computer`.  
 
+## JPQL
+JPQL (Java Persistence Query Language) - язык запросов, который позволяет создавать запросы к базе данных на основе модели сущностей. Его структура и синтаксис похожи на SQL.  
+При работе с БД JPQL преобразуется с помощью Hibernate или другой ORM в обычный SQL.  
+
+Для начала создадим и заполним две сущности:
+```java
+        Person kate = new Person("Kate", 23,
+                new Passport("234", "44-55"));
+        Person john = new Person("John", 32,
+                new Passport("488", "11-87"));
+        entityManager.persist(kate);
+        entityManager.persist(john);
+```
+
+**FROM**  
+Что бы получить значение всех сущностей, можно воспользоваться сокращеный вариантом FROM - `FROM Person`.  
+Вариант целиком будет выглядеть так - `SELECT p FROM Person p`.  
+В запросе мы ссылаемся на сущность Person, а не на таблицу.  
+
+Рассмотрим пример:  
+```java
+        Query fromPerson = entityManager.createQuery("SELECT p FROM Person p");
+        System.out.println(fromPerson.getResultList());
+
+        // output:
+        // [Person{id=1, name='Kate', age=23, passport=Passport{id=2, number='234', code='44-55'}}, 
+        // Person{id=3, name='John', age=32, passport=Passport{id=4, number='488', code='11-87'}}]
+```
+
+
 ## Criteria API
 Criteria API - JPA инструмент для динамического построения запросов. Эти запросы являются типобезопасными.  
 
