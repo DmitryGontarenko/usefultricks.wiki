@@ -65,3 +65,135 @@ public class Computer {
 }
 ```
 Параметр `mappedBy` аннотации `@OneToOne` указывает, какое поле в классе `Developer` будет хранить объект типа `Computer`.  
+
+## Criteria API
+Criteria API - JPA инструмент для динамического построения запросов. Эти запросы являются типобезопасными.  
+
+Рассмотрим на примерах.  
+В качестве БД подключим H2, а ORM - Hibernate:  
+```xml
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>1.4.191</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>5.4.9.Final</version>
+        </dependency>
+```
+Создадим сущность:  
+```java
+@Entity
+public class Person {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
+    private int age;
+```
+Для настройки подключения к БД и определения сущности в resources/META-INF создадим persistence.xml:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+             http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+    <persistence-unit name="JpaExample">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>com.home.jpa.model.Person</class>
+        <properties>
+            <property name="javax.persistence.jdbc.url" value="jdbc:h2:mem:testdb"/>
+            <property name="javax.persistence.jdbc.user" value="sa"/>
+            <property name="javax.persistence.jdbc.password" value=""/>
+            <property name="javax.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+```
+Cоздадим EntityManager, CriteriaBuilder, откроем транзакцию и заполним сущность Person значениями.  
+```java
+        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("JpaExample");
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        entityManager.getTransaction().begin();
+
+        Person kate = new Person("Kate", 23);
+        entityManager.persist(kate);
+
+        CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
+```
+
+Создадим запрос, который будет возвращать все сущности заданного класса из базы данных.  
+Он будет эквивалентен JPQL запросу `from Person`.  
+```java
+        CriteriaQuery<Person> query = criteriaBuilder.createQuery(Person.class);
+        Root<Person> fromPerson = query.from(Person.class);
+        query.select(fromPerson);
+        List<Person> resultList = entityManager.createQuery(query).getResultList(); // all results...
+```
+Создаем `CriteriaQuery`, который параметризируется типом, который этот запрос возвращает.  
+Для установки корня запроса вызывается метод `CriteriaQuery.from`, корневой объект указывает - откуда будут браться данные.    
+Вызываем `CriteriaQuery.select` для установки типа списка результатов.  
+Запрос выполняется с помощью `TypedQuery.getResultList`, этот метод возвращает коллекцию сущностей.  
+
+**Установка ограничений**  
+Ограничения устанавливаются с помощью вызова `СriteriaBuilder.equal` или `СriteriaBuilder.like`.  
+
+Рассмотрим на примере запрос с equal.  
+Он будет эквивалентен JPQL запросу `from Person as p where p.name='Kate'`.  
+```java
+        CriteriaQuery<Person> query = criteriaBuilder.createQuery(Person.class);
+        Root<Person> fromPerson = query.from(Person.class);
+        query.select(fromPerson);
+        query.where(criteriaBuilder.equal(fromPerson.get("name"), "Kate"));
+        List<Person> resultList = entityManager.createQuery(query).getResultList();  // all results...
+```
+В данном случае вернутся все сущности, у которых поле `name` содержит значение _Kate_.  
+
+Рассмотрим на примере запрос с like.  
+Он будет эквивалентен JPQL запросу `from Person as p where p.name like 'Jo%'`.   
+```java
+        query.where(criteriaBuilder.like(fromPerson.get("name"), "Jo%"));
+```
+В данном случае вернутся все сущности, у которых поле `name` содержит значения, начинающиеся с подстроки _Jo_.  
+
+В предыдущих примерах мы прописывали наименование сущностей вручную, это не является типобезопасным. Например, если в сущности `Person` поле `name` как то измениться, запрос при выполнении вернет ошибку.  
+Эту проблему может решить Metamodel.  
+
+### Metamodel  
+Metamodel создает специальные описательные классы, которые могут использоваться в Criteria API (похоже на генерацию сущностей в JOOQ).  
+
+Воспользуемся генератором от Hibernate.  
+```xml
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-jpamodelgen</artifactId>
+            <version>5.4.2.Final</version>
+            <scope>provided</scope>
+        </dependency>
+```
+
+Вот так выглядит сгенерированная мето-модель класса Person:  
+```java
+@Generated(value = "org.hibernate.jpamodelgen.JPAMetaModelEntityProcessor")
+@StaticMetamodel(Person.class)
+public abstract class Person_ {
+	public static volatile SingularAttribute<Person, String> name;
+	public static volatile SingularAttribute<Person, Long> id;
+	public static volatile SingularAttribute<Person, Integer> age;
+	public static final String NAME = "name";
+	public static final String ID = "id";
+	public static final String AGE = "age";
+}
+```
+Все сущности будут генерироваться с нижним подчеркиванием в конце. Что бы класс был сгенерирован, он должен иметь аннотацию `@Entity`, т.е. помечен как сущность.  
+
+Теперь, при составлении Criteria запросов, мы можем использовать сгенерированные сущности и в случае каких-либо изменений полей сущности, получим ошибку во время компиляции.  
+Рассмотрим на примере:    
+```java
+query.where(criteriaBuilder.equal(fromPerson.get(Person_.NAME), "Kate"));
+```
