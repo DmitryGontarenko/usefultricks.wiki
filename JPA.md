@@ -70,14 +70,18 @@ public class Computer {
 JPQL (Java Persistence Query Language) - язык запросов, который позволяет создавать запросы к базе данных на основе модели сущностей. Его структура и синтаксис похожи на SQL.  
 При работе с БД JPQL преобразуется с помощью Hibernate или другой ORM в обычный SQL.  
 
-Для начала создадим и заполним две сущности:
+Сущность, используемая в примерах:
 ```java
-        Person kate = new Person("Kate", 23,
-                new Passport("234", "44-55"));
-        Person john = new Person("John", 32,
-                new Passport("488", "11-87"));
-        entityManager.persist(kate);
-        entityManager.persist(john);
+@Entity
+public class Person {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
+    private int age;
+    @OneToMany(mappedBy = "person", fetch = FetchType.EAGER)
+    private List<Phone> phoneNumbers;
+}
 ```
 
 **FROM**  
@@ -85,16 +89,24 @@ JPQL (Java Persistence Query Language) - язык запросов, которы
 Вариант целиком будет выглядеть так - `SELECT p FROM Person p`.  
 В запросе мы ссылаемся на сущность Person, а не на таблицу.  
 
-Рассмотрим пример:  
+Пример:  
 ```java
         Query fromPerson = entityManager.createQuery("SELECT p FROM Person p");
-        System.out.println(fromPerson.getResultList());
-
-        // output:
-        // [Person{id=1, name='Kate', age=23, passport=Passport{id=2, number='234', code='44-55'}}, 
-        // Person{id=3, name='John', age=32, passport=Passport{id=4, number='488', code='11-87'}}]
 ```
 
+**WHERE**  
+Для ограничения выбранных сущностей используется оператор `WHERE`.  
+Список функций, поддерживаемых WHERE на языке JPQL:  
++ Операции сравнения - `=, >, <, >=, <=`, не равно `<>`;  
++ BETWEEN - `SELECT p FROM Person p WHERE p.age BETWEEN 18 AND 32`;   
++ LIKE - `SELECT p FROM Person p WHERE p.name LIKE 'Jo%'`;   
++ (NOT) IN - `SELECT p FROM Person p WHERE p.name IN('Kate', 'John')`;  
++ IS (NOT) NULL - проверяет поля на null `SELECT p FROM Person p WHERE p.name IS NULL`;  
++ SIZE - проверят количество элементов в коллекции `SELECT p FROM Person p WHERE SIZE(p.phoneNumbers) = 2`;  
++ IS (NOT) EMPTY - проверяет коллекцию на наличие значений `SELECT p FROM Person p WHERE p.phoneNumbers is NOT EMPTY`;  
++ (NOT) MEMBER OF - определяет, является ли значение частью коллекции `SELECT p FROM Person p WHERE '111-111' MEMBER OF p.phoneNumbers`;  
+
+**SELECT**  
 
 ## Criteria API
 Criteria API - JPA инструмент для динамического построения запросов. Эти запросы являются типобезопасными.  
