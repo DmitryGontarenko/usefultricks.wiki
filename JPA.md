@@ -103,10 +103,30 @@ public class Person {
 + (NOT) IN - `SELECT p FROM Person p WHERE p.name IN('Kate', 'John')`;  
 + IS (NOT) NULL - проверяет поля на null `SELECT p FROM Person p WHERE p.name IS NULL`;  
 + SIZE - проверят количество элементов в коллекции `SELECT p FROM Person p WHERE SIZE(p.phoneNumbers) = 2`;  
-+ IS (NOT) EMPTY - проверяет коллекцию на наличие значений `SELECT p FROM Person p WHERE p.phoneNumbers is NOT EMPTY`;  
++ IS (NOT) EMPTY - проверяет коллекцию на наличие значений `SELECT p FROM Person p WHERE p.phoneNumbers IS NOT EMPTY`;  
 + (NOT) MEMBER OF - определяет, является ли значение частью коллекции `SELECT p FROM Person p WHERE '111-111' MEMBER OF p.phoneNumbers`;  
 
 **SELECT**  
+Для выборки полей сущности существует оператор `SELECT`, его работа схожа с аналогичным оператором в SQL.  
+Особенности SELECT на языке JPQL:  
++ В JPQL запросе мы ссылаемся не на таблицу, а на сущность - `SELECT p FROM Person p`.  
+И соответственно мы используем наименование полей сущности, а не столбцов таблицы - `SELECT p.phoneNumbers FROM Person p`.  
++ В JPQL есть возможность использовать ссылку на конструктор - `SELECT new com.home.jpa.model.Person(p.name, p.age) FROM Person p`.  
+В таком случае, вернутся только указанные в конструкторе поля.  
++ С помощью оператора `DISTINCT` можно получить только уникальные значения полей - `SELECT DISTINCT a.lastName FROM Author a`.  
+
+**ORDER BY**  
+Оператор ORDER BY работает аналогично SQL оператору.  
+С помощью него можно проводить сортировку по возрастанию (ASC) или убыванию (DESC).  
+`SELECT p FROM Person p ORDER BY p.name DESC`.  
+
+**GROUP BY, HAVING**  
+Операторы GROUP BY и HAVING работают аналогично SQL операторам.  
+Подробнее об их возможностях можно почитать [здесь](https://github.com/DmitryGontarenko/usefultricks/wiki/SQL#group-by).  
+`SELECT p.name, MAX(p.age) FROM Person p GROUP BY p.name HAVING p.name LIKE 'Ka%'`.  
+
+**Others**  
+Также JPQL поддерживает (LEFT) JOIN, Полиморфизм (ссылка на сущность будет содержать все ее подклассы) и Downcasting (с помощью оператора TREAT), Множество функций (математические функции, получение даты/времени, функции работы со строкой), Подзапросы (только с оператором WHERE) и Параметризацию параметров.  
 
 ## Criteria API
 Criteria API - JPA инструмент для динамического построения запросов. Эти запросы являются типобезопасными.  
