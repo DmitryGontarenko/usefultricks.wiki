@@ -88,6 +88,7 @@ public class Person {
     private Long id;
     ...
 ```
+Аннотация `@SequenceGenerator` позволяет определить имя генератора, имя и схему последовательности, а также начальне значение и диапазон присваемого значения.  
 
 # Relationships in JPA
 ## Annotations
