@@ -90,6 +90,38 @@ public class Person {
 ```
 Аннотация `@SequenceGenerator` позволяет определить имя генератора, имя и схему последовательности, а также начальне значение и диапазон присваемого значения.  
 
+**GenerationType.TABLE** - стратегия TABLE использует таблицу БД для генерации уникальных идентификаторов. В такой таблице должно быть два столбца - в одном хранится имя последовательности, в другом - последнее присвоенное значение идентификатора.  
+Для каждого объекта последовательности должна быть отдельная строка в таблице.  
+Последовательность таблиц является наболее "переносимымы" решением, поскольку использует обычную таблицу БД, и в отличии от стратегий SEQUENCE и IDENTITY, ее можно использовать в любой базе данных.  
+
+Рассмотрим на примере, для начала создадим таблицу в БД и проинициализируем ее объектом последовательности:  
+```sql
+create table person_seq_store (
+	seq_name varchar(255) primary key,
+	seq_value bigint not null
+);
+
+insert into person_seq_store values ('PERSON.ID.PK', 0);
+```
+Затем применим ее для нашего идентификатора:  
+```java
+@Entity
+public class Person {
+    @Id
+    @TableGenerator(name = "person_table_gen", table = "person_seq_store",
+            pkColumnName = "seq_name", pkColumnValue = "PERSON.ID.PK",
+            valueColumnName = "seq_value")
+    @GeneratedValue(strategy = GenerationType.TABLE, generator = "person_table_gen")
+    private Long id;
+    ...
+```
+Аннотация `@TableGenerator` позволяет определить следующие параметры:  
++ `name` - имя конкретного генератора;  
++ `table` - имя таблицы, в которой хранятся значение последовательностей;  
++ `pkColumnName` - имя столбца, в котором хранятся имена последовательностей;  
++ `pkColumnValue` - имя конкретной последовательности;  
++ `valueColumnName` - имя столбца, в котором хранятся значения последовательности.  
+
 # Relationships in JPA
 ## Annotations
 @OneToOne  
