@@ -2,7 +2,10 @@
 JPA (Java Persistence API) – спецификация, которая предоставляет возможность сохранять в удобном виде Java-объекты в базе данных.
 Спецификация является лишь описание Java API. Грубо говоря, в ней указано, какими средставами мы должны быть обеспечены (какие интерйсы мы должны реализовать), что бы реализовать концепцию ORM.  
 Саму реализацию таких средств спецификация не описывает. Это дает возможность использовать для одной спецификации разные реализации.
-Существует несколько реализаций этой спецификации, одна из самых популярных использует это Hibernate.  
+Существует несколько реализаций этой спецификации, одна из самых популярных это Hibernate.  
+
+**В данной теме будет рассмотрена реализация JPA с помощью Hibernate, а в качестве базы данных будет использоваться PostgreSQL и H2.**   
+**Это может отразится на тех или иных примерах.**  
 
 ### Identifier 
 Значение естественных ключей создаются естественным образом, при создании записи.  
@@ -52,11 +55,39 @@ _org.postgresql.util.PSQLException: ERROR: duplicate key value violates unique c
 Следующее число в последовательности равно 5, но таблица уже имеет запись с таким идентификатором.  
 
 Тем не менее, даже после ошибки последовательность увеличиться на шаг.  
-Что бы исправить данную ситуацию можно "перезагрузить" последовательность:  
+Что бы исправить данную ситуацию можно "перезагрузить" последовательность:
 ```sql
 alter sequence person_id_seq restart with 10;
+```  
+
+
+**GenerationType.SEQUENCE** - стратегия SEQUENCE использует объект последовательности ([SEQUENCE](https://github.com/DmitryGontarenko/usefultricks/wiki/SQL#sequence)) из базы данных для генерации идетификаторов.  
+При использовании данной стратегии будет задействована последовательность Hibernate по умолчанию - `hibernate_sequence`.  
+Пример:  
+```java
+@Entity
+public class Person {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+    ...
 ```
 
+Или же можно создать свою последовательность, указав ее с помощью аннотации `@SequenceGenerator`.  
+Создадим последовательность, которая начинается со 100 с шагом 5:  
+```sql
+create sequence person_seq start 100 increment by 5; 
+```
+Применим ее для нашего идентификатора:  
+```java
+@Entity
+public class Person {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "person_generator")
+    @SequenceGenerator(name = "person_generator", sequenceName = "person_seq", allocationSize = 5)
+    private Long id;
+    ...
+```
 
 # Relationships in JPA
 ## Annotations
