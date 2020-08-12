@@ -8,7 +8,7 @@ JPA (Java Persistence API) – спецификация, которая пред
 **Это может отразится на тех или иных примерах.**  
 
 ### Identifier 
-Первичный ключ может быть естественным или суррогатным.  
+Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
 Подробнее о ключах можно почитать в разделе [SQL](https://github.com/DmitryGontarenko/usefultricks/wiki/SQL#keys).  
 
 Значение **естественных ключей** создаются естественным образом, при создании записи.  
@@ -83,7 +83,6 @@ _org.postgresql.util.PSQLException: ERROR: duplicate key value violates unique c
 alter sequence person_id_seq restart with 10;
 ```  
 
-
 **GenerationType.SEQUENCE** - стратегия SEQUENCE использует объект последовательности ([SEQUENCE](https://github.com/DmitryGontarenko/usefultricks/wiki/SQL#sequence)) из базы данных для генерации идетификаторов.  
 При использовании данной стратегии будет задействована последовательность Hibernate по умолчанию - `hibernate_sequence`.  
 Пример:  
@@ -144,6 +143,48 @@ public class Person {
 + `pkColumnName` - имя столбца, в котором хранятся имена последовательностей;  
 + `pkColumnValue` - имя конкретной последовательности;  
 + `valueColumnName` - имя столбца, в котором хранятся значения последовательности.  
+
+Во всех перечисленных выше примерах использовались **простые первичные ключи**, то есть состоящие из одного столбца.  
+Теперь рассмотрим **составные первичные ключи**, они могут состоять из более чем одного столбца.  
+
+Создадим таблицу с составным первичным ключем:  
+```sql
+create table passport (
+	series varchar(50),
+	number varchar(50),
+	name varchar(255),
+	primary key(serial, number)
+);
+```
+Далее в коде программы необходимо создать класс-ключа:  
+```java
+@EqualsAndHashCode
+public class PassportKey implements Serializable {
+    static final long serialVersionUID = 1L;
+    private String series;
+    private String number;
+}
+```
+Такой класс должен отвечать требованиям JPA:  
++ быть `public`;  
++ иметь конструктор по умолчанию;  
++ иметь перегруженные `equals()` и `hashCode()`;  
++ реализовывать интерфейс `Serializable`.  
+
+Класс составного первичного ключа может быть связан с классом сущности следующим способом:  
+```java
+@Entity
+@IdClass(PassportKey.class)
+public class Passport {
+    @Id
+    private String series;
+    @Id
+    private String number;
+    private String name;
+    ...
+```
+Требуется добавить соответствующие поля составного ключа в класс сущности и обозначить их аннотацией `@Id`, а также определить класс ключа с помощью аннотации `@IdClass` над классом сущностью.  
+Типы полей класса ключа должны полностью совпадать с именами и типами полей класса сущности.  
 
 # Relationships in JPA
 ## Annotations
