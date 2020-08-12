@@ -7,7 +7,14 @@ JPA (Java Persistence API) – спецификация, которая пред
 **В данной теме будет рассмотрена реализация JPA с помощью Hibernate, а в качестве базы данных будет использоваться PostgreSQL и H2.**   
 **Это может отразится на тех или иных примерах.**  
 
-+ [OneToOne](#OneToOne)
++ [Identifier](#Identifier)
++ [Relationship](#Relationship)
+  + [OneToOne](#OneToOne)
+  + [ManyToOne](#ManyToOne)
+  + [ManyToMany](#ManyToMany)
++ [JPQL](#JPQL)
++ [Criteria API](#criteria-api)
+  + [Metamodel](#Metamodel)
 
 ## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
@@ -296,10 +303,10 @@ public class Address {
     private List<Person> persons;
     ...
 ```
-Со стороны владеемого объекта `Address` требуется указать аннотацию `@OneToMany` и задать параметр `mappedBy`, в котором указывается имя поля в объекте-владельце (классе `Person`), которое ссылается на владеемый объект (то есть поле `address`).  
+Со стороны владеемого объекта `Address` требуется указать аннотацию `@OneToMany` и задать параметр `mappedBy`, в котором указывается имя поля в объекте-владельце (классе `Person`), которое ссылается на владеемый объект.  
 _Аннотация `@OneToMany` в этом случае применяется не к одному объекту (как было реализовано со связью 1:1), а к коллекции типа Person (владеющего объекта). Так как несколько людей могут иметь один и тот же адрес, следовательно для одного адреса может существовать коллекция/список из разных людей._   
 
-Делая запрос по идентификатору таблицы Person, получаем следующий результат:  
+Сделаем запрос по идентификатору Person и Address:  
 ```java
         Person person = entityManager.find(Person.class, 1L);
         System.out.println(person);
@@ -307,66 +314,57 @@ _Аннотация `@OneToMany` в этом случае применяется
 //        Person{id=1, name='John', 
 //        passport=Passport{id=1, serial='342', number='2424'}, 
 //        address=Address{id=10, country='Russia', city='st.Petersburg'}}
+
+        Address address = entityManager.find(Address.class, 10L);
+        List<Person> persons = address.getPersons();
+        System.out.println(persons);
+
+//      [Person{id=1, name='John', ... }]},
+//      Person{id=2, name='Kate', ... }]}]
 ```
+Как видно на результате, сущность `Person` содержит только один адрес, а сущность `Address` - коллекцию из нескольких значений типа `Person`.  
 
-### deprecated
-Создадим таблицы:  
-```sql
-create table COMPUTER (
-    id int primary key auto_increment,
-    model varchar(50),
-
-    constraint pk_computer primary key(id)
-);
-
-create table DEVELOPER (
-    id int auto_increment,
-    name varchar(50),
-    salary int,
-    computer_id int not null,
-
-    constraint pk_developer primary key(id),
-    constraint fk_developer_computer_id foreign key (computer_id) references COMPUTER(id)
-);
-```
-
-Создадим сущности:  
+### ManyToMany
+Для реализации связи многие ко многим используется аннотация `@ManyToMany`.  
+Добавим ссылку на хобби к существующей сущности `Person`:  
 ```java
 @Entity
-@Table(name = "DEVELOPER")
-public class Developer {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
-
-    @Column(name = "name")
-    private String name;
-
-    @Column(name = "salary")
-    private int salary;
-
-    @OneToOne(optional = false, cascade = CascadeType.ALL)
-    @JoinColumn(name = "computer_id", referencedColumnName = "id")
-    private Computer computer;
-}
+@Table(name = "tb_person")
+public class Person {
+    ...
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinTable(name = "tb_crs_person_hobby",
+        joinColumns = @JoinColumn(name = "person_id"),
+        inverseJoinColumns = @JoinColumn(name = "hobby_id"))
+    private List<Hobby> hobbies;
+    ...
 ```
-В параметре `name` аннотации `@JoinColumn` задается имя столбца, в котором будет храниться ссылка внешний объект (в данном случае `Computer`).  
+
+Связь М:М с обоих сторон представлена коллекцией объектов. Так как напрямую в реляционных базах данных такая связь не поддерживается, JPA реализует её с помощью кросс-таблицы, которая описывается аннотацией `@JoinTable` у объекта владельца. Параметр `name` задаёт имя кросс-таблицы, `joinColumns` — имя столбца, связанного с классом владельцем (`Person`), `inverseJoinColumns` — имя столбца, связанного с владеемым классом (`Hobby`).
+
+Сущность `Hobby`:  
 ```java
 @Entity
-@Table(name = "COMPUTER")
-public class Computer {
+@Table(name = "tb_hobby")
+public class Hobby {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
-
-    @Column(name = "model")
-    private String model;
-
-    @OneToOne(mappedBy = "computer")
-    private Developer developer;
-}
+    @GeneratedValue
+    @ManyToMany(mappedBy = "hobbies")
+    private List<Person> persons;
+    ...
 ```
-Параметр `mappedBy` аннотации `@OneToOne` указывает, какое поле в классе `Developer` будет хранить объект типа `Computer`.  
+Во владеемом классе аннотацией `@ManyToMany` должно отмечаться поле с коллекцией объектов класса владельца. Параметр `mappedBy` указывает на имя поля в классе владельце (`Person`), которое ссылается на владеемый объект.    
+
+Делая запрос по идентификатору таблицы Person, получаем следующий результат:  
+```java
+        Person person = entityManager.find(Person.class, 1L);
+        System.out.println(person);
+
+//        Person{id=1, name='John', passport=Passport{id=1, serial='342', number='2424'}, 
+//        address=Address{id=10, country='Russia', city='st.Petersburg'}, 
+//        hobbies=[Hobby{id=1, name='guitar'}, Hobby{id=2, name='chess'}, Hobby{id=3, name='languages'}]} 
+```
+Результат этого запроса полностью возвращает все данные из таблицы `tb_person`, а также из всех связанных с нею таблиц.  
 
 ## JPQL
 JPQL (Java Persistence Query Language) - язык запросов, который позволяет создавать запросы к базе данных на основе модели сущностей. Его структура и синтаксис похожи на SQL.  
