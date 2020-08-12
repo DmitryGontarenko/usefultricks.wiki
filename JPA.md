@@ -7,6 +7,8 @@ JPA (Java Persistence API) – спецификация, которая пред
 **В данной теме будет рассмотрена реализация JPA с помощью Hibernate, а в качестве базы данных будет использоваться PostgreSQL и H2.**   
 **Это может отразится на тех или иных примерах.**  
 
++ [OneToOne](#OneToOne)
+
 ## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
 Подробнее о ключах можно почитать в разделе [SQL](https://github.com/DmitryGontarenko/usefultricks/wiki/SQL#keys).  
@@ -227,8 +229,9 @@ create table tb_crs_person_hobby (
 Таблица `tb_person` имеет связь М:1 с таблицей `address_id`. Потому что люди могут иметь одинаковые адреса.  
 Таблица `tb_crs_person_hobby` является кросс-таблицей и обеспечивает связь М:М между таблицами `tb_person` и `tb_hobby`. Поле `tb_crs_person_hobby.person_id` связана М:1 с таблицей `tb_person`, а поле `tb_crs_person_hobby.hobby_id` связано М:1 с таблицей `tb_hobby`.  
 
+### OneToOne
 Для реализации связи один к одному используется аннотация `@OneToOne`.  
-Для начала создадим сущность Person:  
+Для начала создадим сущность `Person`:  
 ```java
 @Entity
 @Table(name = "tb_person")
@@ -236,15 +239,14 @@ public class Person {
     @Id
     @GeneratedValue
     private Long id;
-    private String name;
-
     @OneToOne(optional = false, cascade = CascadeType.ALL)
     @JoinColumn(name = "passport_id")
     private Passport passport;
+    ...
 ```
 В данном случае владелец связи 1:1 - это поле `passport` объекта `Person`, к нему, помимо аннотации `@OneToOne`, добавляется аннотация `@JoinColumn`, в которой задается имя столбца.  
 
-Сущность Passport:  
+Сущность `Passport`:  
 ```java
 @Entity
 @Table(name = "tb_passport")
@@ -252,12 +254,56 @@ public class Passport {
     @Id
     @GeneratedValue
     private Long id;
-    private String serial;
-    private String number;
     @OneToOne(optional = false, mappedBy = "passport")
     private Person person;
+    ...
 ```
-Со стороны владеемого объекта (паспорта) не требуется указания имени столбца, но в аннотации `@OneToOne` требуется задать параметр `mappedBy`, в котором указывается имя поля в объекте-владельце (классе Person), которое ссылается на владеемый объект (то есть passport).  
+Со стороны владеемого объекта (паспорта) не требуется указания имени столбца, но в аннотации `@OneToOne` требуется задать параметр `mappedBy`, в котором указывается имя поля в объекте-владельце (классе `Person`), которое ссылается на владеемый объект (то есть поле `passport`).  
+
+Делая запрос по идентификатору таблицы Person, получаем следующий результат:  
+```java
+        Person person = entityManager.find(Person.class, 1L);
+        System.out.println(person); 
+
+//        Person{id=1, name='John', 
+//        passport=Passport{id=1, serial='342', number='2424'}}
+```
+
+### ManyToOne
+Для реализации связи многие к одному используется аннотация `@ManyToOne`.  
+Добавим ссылку на адрес к существующей сущности `Person`:  
+```java
+@Entity
+@Table(name = "tb_person")
+public class Person {
+    ...
+    @ManyToOne
+    @JoinColumn(name = "address_id")
+    private Address address;
+    ...
+```
+Сущность `Address`:  
+```java
+@Entity
+@Table(name = "tb_address")
+public class Address {
+    @Id
+    @GeneratedValue
+    private Long id;
+    @OneToMany(mappedBy = "address", fetch = FetchType.EAGER)
+    private List<Person> persons;
+    ...
+```
+
+Делая запрос по идентификатору таблицы Person, получаем следующий результат:  
+```java
+        Person person = entityManager.find(Person.class, 1L);
+        System.out.println(person);
+
+//        Person{id=1, name='John', 
+//        passport=Passport{id=1, serial='342', number='2424'}, 
+//        address=Address{id=10, country='Russia', city='st.Petersburg'}}
+```
 
 ### deprecated
 Создадим таблицы:  
