@@ -15,6 +15,7 @@ JPA (Java Persistence API) – спецификация, которая пред
 + [JPQL](#JPQL)
 + [Criteria API](#criteria-api)
   + [Metamodel](#Metamodel)
++ [Sources](#Sources)
 
 ## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
@@ -575,3 +576,6 @@ public abstract class Person_ {
 ```java
 query.where(criteriaBuilder.equal(fromPerson.get(Person_.NAME), "Kate"));
 ```
+
+## Sources
+[EasyJava. Java JPA](https://easyjava.ru/category/data/jpa/)
