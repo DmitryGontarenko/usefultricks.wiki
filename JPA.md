@@ -1,4 +1,4 @@
-### About
+## About
 JPA (Java Persistence API) – спецификация, которая предоставляет возможность сохранять в удобном виде Java-объекты в базе данных.
 Спецификация является лишь описание Java API. Грубо говоря, в ней указано, какими средставами мы должны быть обеспечены (какие интерйсы мы должны реализовать), что бы реализовать концепцию ORM.  
 Саму реализацию таких средств спецификация не описывает. Это дает возможность использовать для одной спецификации разные реализации.
@@ -7,7 +7,7 @@ JPA (Java Persistence API) – спецификация, которая пред
 **В данной теме будет рассмотрена реализация JPA с помощью Hibernate, а в качестве базы данных будет использоваться PostgreSQL и H2.**   
 **Это может отразится на тех или иных примерах.**  
 
-### Identifier 
+## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
 Подробнее о ключах можно почитать в разделе [SQL](https://github.com/DmitryGontarenko/usefultricks/wiki/SQL#keys).  
 
@@ -186,16 +186,80 @@ public class Passport {
 Требуется добавить соответствующие поля составного ключа в класс сущности и обозначить их аннотацией `@Id`, а также определить класс ключа с помощью аннотации `@IdClass` над классом сущностью.  
 Типы полей класса ключа должны полностью совпадать с именами и типами полей класса сущности.  
 
-# Relationships in JPA
-## Annotations
-@OneToOne  
-@JoinColumn
+## Relationship
+Создадим набор связанных между собой таблиц для последующих примеров:  
+```sql
+create table tb_address (
+	id serial primary key,
+	country varchar(255),
+	city varchar(255)
+);
+create table tb_hobby (
+	id serial primary key,
+	name varchar(255)
+);
+create table tb_passport (
+	id serial primary key,
+	serial varchar (255),
+	number varchar(255)
+);
+create table tb_person (
+	id serial primary key,
+	name varchar(255),
+	address_id bigint,
+	passport_id bigint,
 
-## One-To-One
+	constraint fk_person_address foreign key (address_id) references tb_address (id),
+	constraint fk_person_passport foreign key (passport_id) references tb_passport (id),
+	constraint uk_person_passport unique (passport_id)
+);
+create table tb_crs_person_hobby (
+	id serial primary key,
+	person_id bigint,
+	hobby_id bigint,
+	
+	constraint fk_crs_person foreign key (person_id) references tb_person (id),
+	constraint fk_crs_hobby foreign key (hobby_id) references tb_hobby (id)
+);
+```
+В этом примере главной таблицей является `tb_person`.  
+Таблица `tb_person` имеет связь 1:1 с таблицей `tb_passport`. Внешним ключом является поле `tb_person.passport_id` - оно уникально, потому что два человека не могут иметь одинаковый паспорт, такое условие и обеспечивает реализацию отношения 1:1.  
+Таблица `tb_person` имеет связь М:1 с таблицей `address_id`. Потому что люди могут иметь одинаковые адреса.  
+Таблица `tb_crs_person_hobby` является кросс-таблицей и обеспечивает связь М:М между таблицами `tb_person` и `tb_hobby`. Поле `tb_crs_person_hobby.person_id` связана М:1 с таблицей `tb_person`, а поле `tb_crs_person_hobby.hobby_id` связано М:1 с таблицей `tb_hobby`.  
 
-Рассмотрим связь один к одному на примере сущностей Developer и Computer, где у разработчика есть только один компьютер и один компьютер принадлежит только одному разработчику.  
+Для реализации связи один к одному используется аннотация `@OneToOne`.  
+Для начала создадим сущность Person:  
+```java
+@Entity
+@Table(name = "tb_person")
+public class Person {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
 
-### Using a Foreign Key
+    @OneToOne(optional = false, cascade = CascadeType.ALL)
+    @JoinColumn(name = "passport_id")
+    private Passport passport;
+```
+В данном случае владелец связи 1:1 - это поле `passport` объекта `Person`, к нему, помимо аннотации `@OneToOne`, добавляется аннотация `@JoinColumn`, в которой задается имя столбца.  
+
+Сущность Passport:  
+```java
+@Entity
+@Table(name = "tb_passport")
+public class Passport {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String serial;
+    private String number;
+    @OneToOne(optional = false, mappedBy = "passport")
+    private Person person;
+```
+Со стороны владеемого объекта (паспорта) не требуется указания имени столбца, но в аннотации `@OneToOne` требуется задать параметр `mappedBy`, в котором указывается имя поля в объекте-владельце (классе Person), которое ссылается на владеемый объект (то есть passport).  
+
+### deprecated
 Создадим таблицы:  
 ```sql
 create table COMPUTER (
