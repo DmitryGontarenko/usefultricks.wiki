@@ -7,6 +7,7 @@ JPA (Java Persistence API) – спецификация, которая пред
 **В данной теме будет рассмотрена реализация JPA с помощью Hibernate, а в качестве базы данных будет использоваться PostgreSQL и H2.**   
 **Это может отразится на тех или иных примерах.**  
 
++ [Configuration](#Configuration)
 + [Identifier](#Identifier)
 + [Relationship](#Relationship)
   + [OneToOne](#OneToOne)
@@ -16,6 +17,59 @@ JPA (Java Persistence API) – спецификация, которая пред
 + [Criteria API](#criteria-api)
   + [Metamodel](#Metamodel)
 + [Sources](#Sources)
+
+## Configuration
+Для работы с JPA нам нужна непосредственно ее реализация, а также база данных, с объектами которой мы будем работать.  
+Возьмем для этих целей Hibernate и PostgreSQL:  
+```xml
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>5.4.9.Final</version>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.2.12</version>
+        </dependency>
+```
+Создадим Java-сущность:  
+```java
+public class Person {
+    private Long id;
+    private String name;
+    private String age;
+}
+```
+Теперь нам необходимо сконфигурировать JPA.  
+В нем мы должны описать хотя бы один **Persistence Unit** (объект состояния) - это некая логическая группа, которая включает в себя описание конфигурации сущностей, на основе которой будет построена фабрика объектов `EntityManagerFactory` и менеджер объектов `EntityManager`; а также методанные (в формате аннотаций или XML), которые определяют отображение Java-классов в базе данных.  
+
+Описание конфигурации Persistence Unit определяется в файле `persistence.xml`, он должен быть расположен в каталоге `src/main/resources/META-INF/`.  
+Создадим такой файл для нашего примера:  
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+             http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+
+    <persistence-unit name="JpaExample">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>com.home.jpaconfig.Person</class>
+        <properties>
+            <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/jpatest"/>
+            <property name="javax.persistence.jdbc.user" value="postgres"/>
+            <property name="javax.persistence.jdbc.password" value="123"/>
+            <property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+```
+`persistence-unit.name` - имя объекта состояния, используется для последующей идентификации в фабрике объектов EntityManagerFactory.  
+`provider` - в качестве провайдера указывается тот, кто конкретно реализует JPA.  
+`class` - по всем классам, добавленым в этот тэг, будут производиться поиск на предмет аннотаций `@Entity`, `@Embeddable`, `@MappedSuperclass` или `@Converter`, и любые аннотации методанных для маппинга с БД, найденные в этих классах, будут обработаны.  
+`property` - содержит набор стандартных JPA конфигураций. Но также может принимать и провайдер-специфичные конфигурации.  
 
 ## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
