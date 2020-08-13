@@ -73,18 +73,42 @@ public class Person {
 
 Управление сущностями (работа с БД) начинается с создания фабрики `EntityManagerFactory`, которая отвечает за маппинг объектов с БД, конфигурацию соеденения и т.д. Создание фабрики довольно дорогая операция, поэтому желательно создавать ее один раз на все приложение:  
 ```java
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("JpaExample");
+EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("JpaExample");
 ```
 В качестве параметра, который передается в метод `createEntityManagerFactory`, используется имя Persistence Unit, указанное в файле `persistence.xml`.  
 
 С помошью фабрики можно создавать объекты управления `EntityManager`, при помощи которых можно управлять сущностями:  
 ```java
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
+ EntityManager entityManager = entityManagerFactory.createEntityManager();
 ```
 
 ### Persistence Context
 EntityManager - это интерфейс, который позволяет нам взаимодействовать с Persistence Context. Всякий раз, когда мы используем EntityManager, мы фактически взаимодействуем с Persistence Context.  
 https://www.baeldung.com/jpa-hibernate-persistence-context
+
+### Entity Lifecycle
+Любая сущность под управлением `EntityManager` имеет строго определенное состояние и строго определенные правила перехода из одного состояния в другое. Экземпляр сущности можно охарактеризовать как new, managed, detached или removed.  
+
+Рассмотрим операции `EntityManager` для управления сущностями подробнее:  
+1. Когда будущая сущность создается с помощью оператора `new`, про нее `EntityManager` еще не знает. Такая сущность называется **new**. 
+```java
+        Person person = new Person();
+``` 
+2. В состоянии new сущность для нас бесполезна, поэтому мы отдаем её под управление `EntityManager`. Такая сущность называется **managed**.  
+```java
+        entityManager.persist(person);
+```
+3. Сущность находится в состоянии **detached**, когда теряет связь с `EntityManager` и соответственно с Persistence Context. Следовательно пропадет и синхронизация с БД.  
+Переход в это состояние может произойти: при явном вызове метода - `entityManager.detach(person)`, при закрытии объекта управления - `entityManager.close()`, сброса контекста управления `entityManager.clear()`.  
+4. Сущность может быть удалена и получить состояние **removed**. Что бы удалить обект из базы данных, он должен быть с начало получен, а затем удален в активной транзакции:  
+```java
+        Person personSeven = entityManager.find(Person.class, 7L);
+
+        entityManager.getTransaction().begin();
+        entityManager.remove(personSeven);
+        entityManager.getTransaction().commit();
+``` 
+![EntityManager](https://user-images.githubusercontent.com/44118088/90136734-4bc3e000-dd7d-11ea-8686-450d5f26b53c.jpg)
 
 ## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
