@@ -67,9 +67,24 @@ public class Person {
 </persistence>
 ```
 `persistence-unit.name` - имя объекта состояния, используется для последующей идентификации в фабрике объектов EntityManagerFactory.  
-`provider` - в качестве провайдера указывается тот, кто конкретно реализует JPA.  
+`provider` - в качестве провайдера указывается тот, кто конкретно реализует JPA (провайдер должен быть указан до перечисления классов).  
 `class` - по всем классам, добавленым в этот тэг, будут производиться поиск на предмет аннотаций `@Entity`, `@Embeddable`, `@MappedSuperclass` или `@Converter`, и любые аннотации методанных для маппинга с БД, найденные в этих классах, будут обработаны.  
 `property` - содержит набор стандартных JPA конфигураций. Но также может принимать и провайдер-специфичные конфигурации.  
+
+Управление сущностями (работа с БД) начинается с создания фабрики `EntityManagerFactory`, которая отвечает за маппинг объектов с БД, конфигурацию соеденения и т.д. Создание фабрики довольно дорогая операция, поэтому желательно создавать ее один раз на все приложение:  
+```java
+        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("JpaExample");
+```
+В качестве параметра, который передается в метод `createEntityManagerFactory`, используется имя Persistence Unit, указанное в файле `persistence.xml`.  
+
+С помошью фабрики можно создавать объекты управления `EntityManager`, при помощи которых можно управлять сущностями:  
+```java
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+```
+
+### Persistence Context
+EntityManager - это интерфейс, который позволяет нам взаимодействовать с Persistence Context. Всякий раз, когда мы используем EntityManager, мы фактически взаимодействуем с Persistence Context.  
+https://www.baeldung.com/jpa-hibernate-persistence-context
 
 ## Identifier 
 Первичный ключ может быть естественным или суррогатным, а также простыми или составными.  
@@ -632,4 +647,5 @@ query.where(criteriaBuilder.equal(fromPerson.get(Person_.NAME), "Kate"));
 ```
 
 ## Sources
-[EasyJava. Java JPA](https://easyjava.ru/category/data/jpa/)
+[EasyJava. Java JPA](https://easyjava.ru/category/data/jpa/)  
+[Документация. JSR 338: Java Persistence API, Version 2.2](https://download.oracle.com/otn-pub/jcp/persistence-2_2-mrel-spec/JavaPersistence.pdf?AuthParam=1597309568_b7ae0dcb84c7e6614efcbc2742e3eece)  
