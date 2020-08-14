@@ -18,6 +18,28 @@ JPA (Java Persistence API) – спецификация, которая пред
   + [Metamodel](#Metamodel)
 + [Sources](#Sources)
 
+## Annotations
+```sql
+create table tb_user (
+  id serial primary key,
+  username varchar(255),
+  role varchar(255),
+  last_updated timestamp
+);
+```
+
+**@Temporal**  
+Аннотация `@Temporal` может быть указана для полей типа `Date` или `Calendar`.  
+С помощью данной аннотации можно описать ожидаемую временную точность в базе данных. Временная точность представлена в трех типах - _TIME_, _DATE_ и _TIMESTAMP_ (т.е. время, дата или и то, и другое).  
+
+Пример:  
+```java
+    @Column(name = "last_updated")
+    @Temporal(TemporalType.DATE)
+    private Date lastUpdated;
+```
+В данном случае в базу данных будет записана только дата, без времени.  
+
 ## Configuration
 Для работы с JPA нам нужна непосредственно ее реализация, а также база данных, с объектами которой мы будем работать.  
 Возьмем для этих целей Hibernate и PostgreSQL:  
