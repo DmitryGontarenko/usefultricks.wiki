@@ -790,3 +790,4 @@ query.where(criteriaBuilder.equal(fromPerson.get(Person_.NAME), "Kate"));
 ## Sources
 [EasyJava. Java JPA](https://easyjava.ru/category/data/jpa/)  
 [Документация. JSR 338: Java Persistence API, Version 2.2](https://download.oracle.com/otn-pub/jcp/persistence-2_2-mrel-spec/JavaPersistence.pdf?AuthParam=1597309568_b7ae0dcb84c7e6614efcbc2742e3eece)  
+[Wikibooks. Java Persistence](https://en.wikibooks.org/wiki/Java_Persistence)  
