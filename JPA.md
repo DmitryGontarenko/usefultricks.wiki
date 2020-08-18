@@ -19,13 +19,21 @@ JPA (Java Persistence API) – спецификация, которая пред
 + [Sources](#Sources)
 
 ## Annotations
-Создадим таблицу в БД для тестовых примеров с помощью данного SQL скрипта:  
+Создадим таблицы в БД для тестовых примеров с помощью данного SQL скрипта:  
 ```sql
 create table tb_user (
   id serial primary key,
   username varchar(255),
   role varchar(255),
   last_updated timestamp
+);
+
+create table tb_phone (
+  id serial primary key,
+  phone_number varchar(50),
+  user_id bigint,
+
+  constraint fk_phone_user foreign key (user_id) references tb_user (id)
 );
 ```
 
@@ -56,6 +64,41 @@ public enum Role {
     private Role role;
 ```
 В данном случае в базе данных будут сохранены наименование элементов, а не их порядковый номер.  
+
+**@ElementCollection, @CollectionTable**  
+Аннотация `@ElementCollection` позволяет отображать в сущности несколько нестандартных коллекций. Ее можно использовать для определения отношения 1:М с коллекцией Embeddable-объектов или коллекцией базовых значений (String, Integer и т.д.)  
+Значения ElementCollection всегда хранятся в отдельной таблице, которая определяетсяс помощью аннотации `@CollectionTable`.  
+
+Описание встроенных объектов для сущности похоже на описание связи в аннотации `@OneToMany`, за исключением того, что целевая таблица является Embeddable-объектом, а не сущностью. Это позволяет проще определять коллекцию базовых типов, не требуя от них определяния обратного сопоставления (как в аннотации `@ManyToOne`).  
+Еще одним отличием ElementCollection от OneToMany является то, что целевые объекты нельзя получать или сохранять напрямую независимо от их родительского объекта. Отсутствует политика каскадирования, целевые объекты всегда сохраняются, изменяются и удаляются вместе со своимм родителями.  
+
+Создаем класс `Phone` и помечаем его аннотацией `@Embeddable`:  
+```java
+@Embeddable
+public class Phone {
+    @Column(name = "phone_number")
+    private String phoneNumber;
+}
+```
+
+Добавляем в нашу сущность `User` коллекцию типа `Phone`:  
+```java
+    @ElementCollection
+    @CollectionTable(name = "tb_phone", joinColumns = @JoinColumn(name = "user_id"))
+    private List<Phone> phones;
+```
+
+Как было написано выше, при любом изменении родителя - целевой встроенный объект также будет изменен. Попробуем его удалить:  
+```java
+        User user = entityManager.find(User.class, 3L);
+        entityManager.remove(user);
+
+/* Логи Hibernate:
+Hibernate: select user0_.id as id1_2_0_, user0_.last_updated as last_upd2_2_0_, user0_.username as username3_2_0_, user0_.role as role4_2_0_ from tb_user user0_ where user0_.id=?
+Hibernate: delete from tb_phone where user_id=?
+Hibernate: delete from tb_user where id=? */
+```
+Как видно по логам Hibernate, была удалена не только сущность `User`, но и ее встроенный объект `Phone`.  
 
 ## Configuration
 Для работы с JPA нам нужна непосредственно ее реализация, а также база данных, с объектами которой мы будем работать.  
