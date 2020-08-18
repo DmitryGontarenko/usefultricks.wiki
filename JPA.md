@@ -72,6 +72,7 @@ public enum Role {
 Описание встроенных объектов для сущности похоже на описание связи в аннотации `@OneToMany`, за исключением того, что целевая таблица является Embeddable-объектом, а не сущностью. Это позволяет проще определять коллекцию базовых типов, не требуя от них определяния обратного сопоставления (как в аннотации `@ManyToOne`).  
 Еще одним отличием ElementCollection от OneToMany является то, что целевые объекты нельзя получать или сохранять напрямую независимо от их родительского объекта. Отсутствует политика каскадирования, целевые объекты всегда сохраняются, изменяются и удаляются вместе со своимм родителями.  
 
+Рассмотрим на примере.  
 Создаем класс `Phone` и помечаем его аннотацией `@Embeddable`:  
 ```java
 @Embeddable
@@ -88,7 +89,30 @@ public class Phone {
     private List<Phone> phones;
 ```
 
-Как было написано выше, при любом изменении родителя - целевой встроенный объект также будет изменен. Попробуем его удалить:  
+Для коллекции можно указать и базовый тип, например:  
+```java
+    @ElementCollection
+    @CollectionTable(name = "tb_phone", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "phone_number")
+    private List<String> phones;
+```
+В данном примере этот код будет работать аналогично предыдущему, с коллекцией типа `Person`.  
+
+Как было написано выше, при любом изменении родителя - целевой встроенный объект также будет изменен.  
+Попробуем создать сущность, которая будет являтся родителем для встроенного класса:  
+```java
+        User user = new User();
+        user.setName("Sarah");
+        user.setPhones(Collections.singletonList(new Phone("88002004322")));
+        entityManager.persist(user);
+
+/* Логи Hibernate:
+Hibernate: insert into tb_user (last_updated, username, role) values (?, ?, ?)
+Hibernate: insert into tb_phone (user_id, phone_number) values (?, ?)
+*/
+```
+
+Попробуем удалить сущность:  
 ```java
         User user = entityManager.find(User.class, 3L);
         entityManager.remove(user);
@@ -96,9 +120,10 @@ public class Phone {
 /* Логи Hibernate:
 Hibernate: select user0_.id as id1_2_0_, user0_.last_updated as last_upd2_2_0_, user0_.username as username3_2_0_, user0_.role as role4_2_0_ from tb_user user0_ where user0_.id=?
 Hibernate: delete from tb_phone where user_id=?
-Hibernate: delete from tb_user where id=? */
+Hibernate: delete from tb_user where id=? 
+*/
 ```
-Как видно по логам Hibernate, была удалена не только сущность `User`, но и ее встроенный объект `Phone`.  
+Как видно по логам Hibernate, при любых изменениях сущности (родительского объекта) `User`, меняется и ее встроенный объект `Phone`.  
 
 ## Configuration
 Для работы с JPA нам нужна непосредственно ее реализация, а также база данных, с объектами которой мы будем работать.  
