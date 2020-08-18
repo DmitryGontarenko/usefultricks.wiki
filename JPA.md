@@ -25,7 +25,9 @@ create table tb_user (
   id serial primary key,
   username varchar(255),
   role varchar(255),
-  last_updated timestamp
+  last_updated timestamp,
+  first_name varchar(50),
+  last_name varchar(50)
 );
 
 create table tb_phone (
@@ -40,17 +42,26 @@ create table tb_phone (
 **@Temporal**  
 С помощью аннотации `@Temporal` можно описать ожидаемую временную точность в базе данных. Временная точность представлена в трех типах - _TIME_, _DATE_ и _TIMESTAMP_ (т.е. время, дата или и то, и другое).  
 Данная аннотация может быть указана для полей типа `Date` или `Calendar`.  
-Пример:  
+
+Создадим в сущности `User` поле с временным типом:  
 ```java
     @Column(name = "last_updated")
     @Temporal(TemporalType.DATE)
     private Date lastUpdated;
 ```
-В данном случае в базу данных будет записана только дата, без времени.  
+Теперь сохраним сущность в БД:  
+```java
+        User user = new User();
+        user.setName("sarah.mc");
+        user.setLastUpdated(new Date());
+        entityManager.persist(user);
+```
+Так как в качестве аргумента мы указали тип `TemporalType.DATE`, в БД будет сохранена только дата, без времени - `"2020-08-18 00:00:00"`.  
 
 **@Enumerated**  
 С помощью аннотации `@Enumerated` можно сохранять значения перечислений в базе данных.  
-Данная аннотация имеет обязательный параметр типа - _EnumType.ORDINAL_ (по умолчанию) или _EnumType.STRING_. В случае типа ORDINAL - в БД будет записан номер элемента в Enum (начиная с 0), а в случе STRING - будет записано само значение элемента.  
+Данная аннотация имеет обязательный параметр типа - _EnumType.ORDINAL_ (по умолчанию) или _EnumType.STRING_.  
+В случае типа ORDINAL - в БД будет записан номер элемента из Enum (начиная с 0), а в случе STRING - будет записано само значение элемента.  
 
 Рассмотрим на примере. Создадим перечисление:  
 ```java
@@ -58,12 +69,19 @@ public enum Role {
     ADMIN, MOREDATOR, GUEST
 }
 ```
-Теперь создадим в сущности поле с типом созданного перечисления:  
+Создадим в сущности `User` поле с типом созданного перечисления:  
 ```java
     @Enumerated(EnumType.STRING)
     private Role role;
 ```
-В данном случае в базе данных будут сохранены наименование элементов, а не их порядковый номер.  
+Теперь сохраним сущность в БД:  
+```java
+        User user = new User();
+        user.setName("sarah.mc");
+        user.setRole(Role.ADMIN);
+        entityManager.persist(user);
+```
+В данном случае, в БД будет сохранено наименование элемента перечисления - _ADMIN_, а не его порядковый номер.  
 
 **@ElementCollection, @CollectionTable**  
 Аннотация `@ElementCollection` позволяет отображать в сущности несколько нестандартных коллекций. Ее можно использовать для определения отношения 1:М с коллекцией Embeddable-объектов или коллекцией базовых значений (String, Integer и т.д.)  
@@ -124,6 +142,45 @@ Hibernate: delete from tb_user where id=?
 */
 ```
 Как видно по логам Hibernate, при любых изменениях сущности (родительского объекта) `User`, меняется и ее встроенный объект `Phone`.  
+
+**@Embeddable, @Embedded**  
+С помощью аннотации `@Embeddable` класс можно объявить встроенным и использовать в какой-либо сущности.  
+Для указания в сущности поля, которое имеет встроенный тип, применяется аннотация `@Embedded`.  
+Встраиваемые объекты имеют другие требования по сравнению с объектами Entity. Встраиваемый объект нельзя получить или сохранить напрямую независимо от родительского объекта. Встраиваемый объект не имеет идентификатора или таблицы.  
+_Встраиваемые объекты, имеющие наследования, поддерживаются в зависимости от версии JPA и ORM._  
+
+Рассмотрим на примере.  
+У нас в таблице содержатся столбцы - `first_name` и `last_name`, а в сущности `User` поля - `fistName` и `lastName`. Давайте создадим отдельный объект `UserInfo` и вынесем туда поля, которые относятся к персональной информации пользователя:  
+```java
+@Embeddable
+public class UserInfo {
+    @Column(name = "first_name")
+    private String firstName;
+    @Column(name = "last_name")
+    private String lastName;
+}
+```
+Аннотация `@Embeddable` используется, что бы указать, что класс является/может быть встроенным.  
+
+Теперь добавим в нашу сущность `User` объект типа `UserInfo`:  
+```java
+    @Embedded
+    private UserInfo userInfo;
+```
+Аннотация `@Embedded` используется, чтобы указать, что поле сущности является встроенным типом.  
+
+Сохраним сущность:  
+```java
+        User user = new User();
+        user.setName("sarah.mc");
+        user.setUserInfo(new UserInfo("Sarah", "Mcdaniel"));
+        entityManager.persist(user);
+
+/* Логи Hibernate:
+Hibernate: insert into tb_user (last_updated, username, role, first_name, last_name) values (?, ?, ?, ?, ?)
+*/
+```
+Как видно по логам Hibernate, данные сущности `User`, а также встроенного объекта `UserInfo`, успешно сохранились в одной записи.  
 
 ## Configuration
 Для работы с JPA нам нужна непосредственно ее реализация, а также база данных, с объектами которой мы будем работать.  
