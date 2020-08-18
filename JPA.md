@@ -14,173 +14,10 @@ JPA (Java Persistence API) – спецификация, которая пред
   + [ManyToOne](#ManyToOne)
   + [ManyToMany](#ManyToMany)
 + [JPQL](#JPQL)
++ [Annotations](#Annotations)
 + [Criteria API](#criteria-api)
   + [Metamodel](#Metamodel)
 + [Sources](#Sources)
-
-## Annotations
-Создадим таблицы в БД для тестовых примеров с помощью данного SQL скрипта:  
-```sql
-create table tb_user (
-  id serial primary key,
-  username varchar(255),
-  role varchar(255),
-  last_updated timestamp,
-  first_name varchar(50),
-  last_name varchar(50)
-);
-
-create table tb_phone (
-  id serial primary key,
-  phone_number varchar(50),
-  user_id bigint,
-
-  constraint fk_phone_user foreign key (user_id) references tb_user (id)
-);
-```
-
-**@Temporal**  
-С помощью аннотации `@Temporal` можно описать ожидаемую временную точность в базе данных. Временная точность представлена в трех типах - _TIME_, _DATE_ и _TIMESTAMP_ (т.е. время, дата или и то, и другое).  
-Данная аннотация может быть указана для полей типа `Date` или `Calendar`.  
-
-Создадим в сущности `User` поле с временным типом:  
-```java
-    @Column(name = "last_updated")
-    @Temporal(TemporalType.DATE)
-    private Date lastUpdated;
-```
-Теперь сохраним сущность в БД:  
-```java
-        User user = new User();
-        user.setName("sarah.mc");
-        user.setLastUpdated(new Date());
-        entityManager.persist(user);
-```
-Так как в качестве аргумента мы указали тип `TemporalType.DATE`, в БД будет сохранена только дата, без времени - `"2020-08-18 00:00:00"`.  
-
-**@Enumerated**  
-С помощью аннотации `@Enumerated` можно сохранять значения перечислений в базе данных.  
-Данная аннотация имеет обязательный параметр типа - _EnumType.ORDINAL_ (по умолчанию) или _EnumType.STRING_.  
-В случае типа ORDINAL - в БД будет записан номер элемента из Enum (начиная с 0), а в случе STRING - будет записано само значение элемента.  
-
-Рассмотрим на примере. Создадим перечисление:  
-```java
-public enum Role {
-    ADMIN, MOREDATOR, GUEST
-}
-```
-Создадим в сущности `User` поле с типом созданного перечисления:  
-```java
-    @Enumerated(EnumType.STRING)
-    private Role role;
-```
-Теперь сохраним сущность в БД:  
-```java
-        User user = new User();
-        user.setName("sarah.mc");
-        user.setRole(Role.ADMIN);
-        entityManager.persist(user);
-```
-В данном случае, в БД будет сохранено наименование элемента перечисления - _ADMIN_, а не его порядковый номер.  
-
-**@ElementCollection, @CollectionTable**  
-Аннотация `@ElementCollection` позволяет отображать в сущности несколько нестандартных коллекций. Ее можно использовать для определения отношения 1:М с коллекцией Embeddable-объектов или коллекцией базовых значений (String, Integer и т.д.)  
-Значения ElementCollection всегда хранятся в отдельной таблице, которая определяетсяс помощью аннотации `@CollectionTable`.  
-
-Описание встроенных объектов для сущности похоже на описание связи в аннотации `@OneToMany`, за исключением того, что целевая таблица является Embeddable-объектом, а не сущностью. Это позволяет проще определять коллекцию базовых типов, не требуя от них определяния обратного сопоставления (как в аннотации `@ManyToOne`).  
-Еще одним отличием ElementCollection от OneToMany является то, что целевые объекты нельзя получать или сохранять напрямую независимо от их родительского объекта. Отсутствует политика каскадирования, целевые объекты всегда сохраняются, изменяются и удаляются вместе со своимм родителями.  
-
-Рассмотрим на примере.  
-Создаем класс `Phone` и помечаем его аннотацией `@Embeddable`:  
-```java
-@Embeddable
-public class Phone {
-    @Column(name = "phone_number")
-    private String phoneNumber;
-}
-```
-
-Добавляем в нашу сущность `User` коллекцию типа `Phone`:  
-```java
-    @ElementCollection
-    @CollectionTable(name = "tb_phone", joinColumns = @JoinColumn(name = "user_id"))
-    private List<Phone> phones;
-```
-
-Для коллекции можно указать и базовый тип, например:  
-```java
-    @ElementCollection
-    @CollectionTable(name = "tb_phone", joinColumns = @JoinColumn(name = "user_id"))
-    @Column(name = "phone_number")
-    private List<String> phones;
-```
-Данный пример аналогичен предыдущему, за исключением аннотации `@Column` - именно она будет указывать, какой столбец внешней таблицы будет содержаться в коллекции.  
-
-Как было написано выше, при любом изменении родителя - целевой встроенный объект также будет изменен.  
-Попробуем создать сущность, которая будет являтся родителем для встроенного класса:  
-```java
-        User user = new User();
-        user.setName("Sarah");
-        user.setPhones(Collections.singletonList(new Phone("88002004322")));
-        entityManager.persist(user);
-
-/* Логи Hibernate:
-Hibernate: insert into tb_user (last_updated, username, role) values (?, ?, ?)
-Hibernate: insert into tb_phone (user_id, phone_number) values (?, ?)
-*/
-```
-
-Попробуем удалить сущность:  
-```java
-        User user = entityManager.find(User.class, 3L);
-        entityManager.remove(user);
-
-/* Логи Hibernate:
-Hibernate: select user0_.id as id1_2_0_, user0_.last_updated as last_upd2_2_0_, user0_.username as username3_2_0_, user0_.role as role4_2_0_ from tb_user user0_ where user0_.id=?
-Hibernate: delete from tb_phone where user_id=?
-Hibernate: delete from tb_user where id=? 
-*/
-```
-Как видно по логам Hibernate, при любых изменениях сущности (родительского объекта) `User`, меняется и ее встроенный объект `Phone`.  
-
-**@Embeddable, @Embedded**  
-С помощью аннотации `@Embeddable` класс можно объявить встроенным и использовать в какой-либо сущности.  
-Для указания в сущности поля, которое имеет встроенный тип, применяется аннотация `@Embedded`.  
-Встраиваемые объекты имеют другие требования по сравнению с объектами Entity. Встраиваемый объект нельзя получить или сохранить напрямую независимо от родительского объекта. Встраиваемый объект не имеет идентификатора или таблицы.  
-_Встраиваемые объекты, имеющие наследования, поддерживаются в зависимости от версии JPA и ORM._  
-
-Рассмотрим на примере.  
-У нас в таблице содержатся столбцы - `first_name` и `last_name`, а в сущности `User` поля - `fistName` и `lastName`. Давайте создадим отдельный объект `UserInfo` и вынесем туда поля, которые относятся к персональной информации пользователя:  
-```java
-@Embeddable
-public class UserInfo {
-    @Column(name = "first_name")
-    private String firstName;
-    @Column(name = "last_name")
-    private String lastName;
-}
-```
-Аннотация `@Embeddable` используется, что бы указать, что класс является/может быть встроенным.  
-
-Теперь добавим в нашу сущность `User` объект типа `UserInfo`:  
-```java
-    @Embedded
-    private UserInfo userInfo;
-```
-Аннотация `@Embedded` используется, чтобы указать, что поле сущности является встроенным типом.  
-
-Сохраним сущность:  
-```java
-        User user = new User();
-        user.setName("sarah.mc");
-        user.setUserInfo(new UserInfo("Sarah", "Mcdaniel"));
-        entityManager.persist(user);
-
-/* Логи Hibernate:
-Hibernate: insert into tb_user (last_updated, username, role, first_name, last_name) values (?, ?, ?, ?, ?)
-*/
-```
-Как видно по логам Hibernate, данные сущности `User`, а также встроенного объекта `UserInfo`, успешно сохранились в одной записи.  
 
 ## Configuration
 Для работы с JPA нам нужна непосредственно ее реализация, а также база данных, с объектами которой мы будем работать.  
@@ -199,10 +36,13 @@ Hibernate: insert into tb_user (last_updated, username, role, first_name, last_n
 ```
 Создадим Java-сущность:  
 ```java
+@Entity
 public class Person {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private String age;
+    private int age;
 }
 ```
 Теперь нам необходимо сконфигурировать JPA.  
@@ -241,10 +81,45 @@ EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFacto
 ```
 В качестве параметра, который передается в метод `createEntityManagerFactory`, используется имя Persistence Unit, указанное в файле `persistence.xml`.  
 
-С помошью фабрики можно создавать объекты управления `EntityManager`, при помощи которых можно управлять сущностями:  
+С помошью фабрики можно создавать объекты управления `EntityManager`, благодоря которым можно управлять сущностями:  
 ```java
  EntityManager entityManager = entityManagerFactory.createEntityManager();
 ```
+
+При работе с JPA можно сохранять и получать объекты из базы данных.  
+Рассмотрим пример сохранения сущности в базу данных:  
+```java
+        // создаем фабрику и менеджер сущности
+        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("JpaExample");
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+
+        // создаем экземпляр сущности
+        Person person = new Person();
+        person.setName("John");
+        person.setAge(23);
+
+        // сохраням сущность в открытой транзакции
+        entityManager.getTransaction().begin(); // открываем транзакцию
+        entityManager.persist(person); // передаем сущностью менеджеру для управления
+        entityManager.getTransaction().commit(); // фиксируем изменения
+
+        // закрывам менеджер сущности
+        entityManager.close();
+```
+
+Попробуем получить объект из базы данных:  
+```java
+        entityManager.getTransaction().begin();
+        
+        Person personSix = entityManager.find(Person.class, 10L);
+        System.out.println(personSix); // Person{id=10, name='Sarah', age=18}
+        List<Person> fromPerson = entityManager.createQuery("from Person", Person.class).getResultList();
+        System.out.println(fromPerson); // [Person{id=10, name='Sarah', age=18}, Person{id=12, name='John', age=23} ... ]
+        
+        entityManager.getTransaction().commit();
+        entityManager.close();
+```
+Получить объект из базы данных можно как с помощью метода `find()`, который принимает в качестве аргумента тип сущности и ее идентификатор, так и с помощью специального языка запросов - JPQL.  
 
 ### Persistence Context
 EntityManager - это интерфейс, который позволяет нам взаимодействовать с Persistence Context. Всякий раз, когда мы используем EntityManager, мы фактически взаимодействуем с Persistence Context.  
@@ -695,6 +570,171 @@ public class Person {
 
 **Others**  
 Также JPQL поддерживает (LEFT) JOIN, Полиморфизм (ссылка на сущность будет содержать все ее подклассы) и Downcasting (с помощью оператора TREAT), Множество функций (математические функции, получение даты/времени, функции работы со строкой), Подзапросы (только с оператором WHERE) и Параметризацию параметров.  
+
+## Annotations
+Рассмотрим различные JPA аннотации.  
+Создадим таблицы в БД для тестовых примеров с помощью данного SQL скрипта:  
+```sql
+create table tb_user (
+  id serial primary key,
+  username varchar(255),
+  role varchar(255),
+  last_updated timestamp,
+  first_name varchar(50),
+  last_name varchar(50)
+);
+
+create table tb_phone (
+  id serial primary key,
+  phone_number varchar(50),
+  user_id bigint,
+
+  constraint fk_phone_user foreign key (user_id) references tb_user (id)
+);
+```
+
+**@Temporal**  
+С помощью аннотации `@Temporal` можно описать ожидаемую временную точность в базе данных. Временная точность представлена в трех типах - _TIME_, _DATE_ и _TIMESTAMP_ (т.е. время, дата или и то, и другое).  
+Данная аннотация может быть указана для полей типа `Date` или `Calendar`.  
+
+Создадим в сущности `User` поле с временным типом:  
+```java
+    @Column(name = "last_updated")
+    @Temporal(TemporalType.DATE)
+    private Date lastUpdated;
+```
+Теперь сохраним сущность в БД:  
+```java
+        User user = new User();
+        user.setName("sarah.mc");
+        user.setLastUpdated(new Date());
+        entityManager.persist(user);
+```
+Так как в качестве аргумента мы указали тип `TemporalType.DATE`, в БД будет сохранена только дата, без времени - `"2020-08-18 00:00:00"`.  
+
+**@Enumerated**  
+С помощью аннотации `@Enumerated` можно сохранять значения перечислений в базе данных.  
+Данная аннотация имеет обязательный параметр типа - _EnumType.ORDINAL_ (по умолчанию) или _EnumType.STRING_.  
+В случае типа ORDINAL - в БД будет записан номер элемента из Enum (начиная с 0), а в случе STRING - будет записано само значение элемента.  
+
+Рассмотрим на примере. Создадим перечисление:  
+```java
+public enum Role {
+    ADMIN, MOREDATOR, GUEST
+}
+```
+Создадим в сущности `User` поле с типом созданного перечисления:  
+```java
+    @Enumerated(EnumType.STRING)
+    private Role role;
+```
+Теперь сохраним сущность в БД:  
+```java
+        User user = new User();
+        user.setName("sarah.mc");
+        user.setRole(Role.ADMIN);
+        entityManager.persist(user);
+```
+В данном случае, в БД будет сохранено наименование элемента перечисления - _ADMIN_, а не его порядковый номер.  
+
+**@ElementCollection, @CollectionTable**  
+Аннотация `@ElementCollection` позволяет отображать в сущности несколько нестандартных коллекций. Ее можно использовать для определения отношения 1:М с коллекцией Embeddable-объектов или коллекцией базовых значений (String, Integer и т.д.)  
+Значения ElementCollection всегда хранятся в отдельной таблице, которая определяетсяс помощью аннотации `@CollectionTable`.  
+
+Описание встроенных объектов для сущности похоже на описание связи в аннотации `@OneToMany`, за исключением того, что целевая таблица является Embeddable-объектом, а не сущностью. Это позволяет проще определять коллекцию базовых типов, не требуя от них определяния обратного сопоставления (как в аннотации `@ManyToOne`).  
+Еще одним отличием ElementCollection от OneToMany является то, что целевые объекты нельзя получать или сохранять напрямую независимо от их родительского объекта. Отсутствует политика каскадирования, целевые объекты всегда сохраняются, изменяются и удаляются вместе со своимм родителями.  
+
+Рассмотрим на примере.  
+Создаем класс `Phone` и помечаем его аннотацией `@Embeddable`:  
+```java
+@Embeddable
+public class Phone {
+    @Column(name = "phone_number")
+    private String phoneNumber;
+}
+```
+
+Добавляем в нашу сущность `User` коллекцию типа `Phone`:  
+```java
+    @ElementCollection
+    @CollectionTable(name = "tb_phone", joinColumns = @JoinColumn(name = "user_id"))
+    private List<Phone> phones;
+```
+
+Для коллекции можно указать и базовый тип, например:  
+```java
+    @ElementCollection
+    @CollectionTable(name = "tb_phone", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "phone_number")
+    private List<String> phones;
+```
+Данный пример аналогичен предыдущему, за исключением аннотации `@Column` - именно она будет указывать, какой столбец внешней таблицы будет содержаться в коллекции.  
+
+Как было написано выше, при любом изменении родителя - целевой встроенный объект также будет изменен.  
+Попробуем создать сущность, которая будет являтся родителем для встроенного класса:  
+```java
+        User user = new User();
+        user.setName("Sarah");
+        user.setPhones(Collections.singletonList(new Phone("88002004322")));
+        entityManager.persist(user);
+
+/* Логи Hibernate:
+Hibernate: insert into tb_user (last_updated, username, role) values (?, ?, ?)
+Hibernate: insert into tb_phone (user_id, phone_number) values (?, ?)
+*/
+```
+
+Попробуем удалить сущность:  
+```java
+        User user = entityManager.find(User.class, 3L);
+        entityManager.remove(user);
+
+/* Логи Hibernate:
+Hibernate: select user0_.id as id1_2_0_, user0_.last_updated as last_upd2_2_0_, user0_.username as username3_2_0_, user0_.role as role4_2_0_ from tb_user user0_ where user0_.id=?
+Hibernate: delete from tb_phone where user_id=?
+Hibernate: delete from tb_user where id=? 
+*/
+```
+Как видно по логам Hibernate, при любых изменениях сущности (родительского объекта) `User`, меняется и ее встроенный объект `Phone`.  
+
+**@Embeddable, @Embedded**  
+С помощью аннотации `@Embeddable` класс можно объявить встроенным и использовать в какой-либо сущности.  
+Для указания в сущности поля, которое имеет встроенный тип, применяется аннотация `@Embedded`.  
+Встраиваемые объекты имеют другие требования по сравнению с объектами Entity. Встраиваемый объект нельзя получить или сохранить напрямую независимо от родительского объекта. Встраиваемый объект не имеет идентификатора или таблицы.  
+_Встраиваемые объекты, имеющие наследования, поддерживаются в зависимости от версии JPA и ORM._  
+
+Рассмотрим на примере.  
+У нас в таблице содержатся столбцы - `first_name` и `last_name`, а в сущности `User` поля - `fistName` и `lastName`. Давайте создадим отдельный объект `UserInfo` и вынесем туда поля, которые относятся к персональной информации пользователя:  
+```java
+@Embeddable
+public class UserInfo {
+    @Column(name = "first_name")
+    private String firstName;
+    @Column(name = "last_name")
+    private String lastName;
+}
+```
+Аннотация `@Embeddable` используется, что бы указать, что класс является/может быть встроенным.  
+
+Теперь добавим в нашу сущность `User` объект типа `UserInfo`:  
+```java
+    @Embedded
+    private UserInfo userInfo;
+```
+Аннотация `@Embedded` используется, чтобы указать, что поле сущности является встроенным типом.  
+
+Сохраним сущность:  
+```java
+        User user = new User();
+        user.setName("sarah.mc");
+        user.setUserInfo(new UserInfo("Sarah", "Mcdaniel"));
+        entityManager.persist(user);
+
+/* Логи Hibernate:
+Hibernate: insert into tb_user (last_updated, username, role, first_name, last_name) values (?, ?, ?, ?, ?)
+*/
+```
+Как видно по логам Hibernate, данные сущности `User`, а также встроенного объекта `UserInfo`, успешно сохранились в одной записи.  
 
 ## Criteria API
 Criteria API - JPA инструмент для динамического построения запросов. Эти запросы являются типобезопасными.  
