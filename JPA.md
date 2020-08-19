@@ -8,6 +8,7 @@ JPA (Java Persistence API) – спецификация, которая пред
 **Это может отразится на тех или иных примерах.**  
 
 + [Configuration](#Configuration)
++ [Entity Lifecycle](#Entity-Lifecycle)
 + [Identifier](#Identifier)
 + [Relationship](#Relationship)
   + [OneToOne](#OneToOne)
@@ -121,11 +122,7 @@ EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFacto
 ```
 Получить объект из базы данных можно как с помощью метода `find()`, который принимает в качестве аргумента тип сущности и ее идентификатор, так и с помощью специального языка запросов - JPQL.  
 
-### Persistence Context
-EntityManager - это интерфейс, который позволяет нам взаимодействовать с Persistence Context. Всякий раз, когда мы используем EntityManager, мы фактически взаимодействуем с Persistence Context.  
-https://www.baeldung.com/jpa-hibernate-persistence-context
-
-### Entity Lifecycle
+## Entity Lifecycle
 Любая сущность под управлением `EntityManager` имеет строго определенное состояние и строго определенные правила перехода из одного состояния в другое. Экземпляр сущности можно охарактеризовать как new, managed, detached или removed.  
 
 Рассмотрим операции `EntityManager` для управления сущностями подробнее:  
@@ -147,7 +144,7 @@ https://www.baeldung.com/jpa-hibernate-persistence-context
         Person person = new Person("Sarah", 18);
         entityManager.persist(person);
 ```
-3. Сущность находится в состоянии **detached**, когда теряет связь с `EntityManager` и соответственно с Persistence Context. Следовательно пропадет и синхронизация с БД.  
+3. Сущность находится в состоянии **detached**, когда теряет связь с `EntityManager`. Следовательно пропадет и синхронизация с БД.  
 Переход в это состояние может произойти: при явном вызове метода - `entityManager.detach(person)`, при закрытии объекта управления - `entityManager.close()`, сброса контекста управления `entityManager.clear()`.  
 4. Сущность может быть удалена и получить состояние **removed**. Что бы удалить обект из базы данных, он должен быть с начало получен, а затем удален в активной транзакции:  
 ```java
