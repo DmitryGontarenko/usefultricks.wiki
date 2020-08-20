@@ -1,5 +1,7 @@
 RestTemplate - это клиент, с помощью которого можно делать простые HTTP запросы.  
+Для совершения таких запросов RestTemplate имеет несколько методов.  
 
+Рассмотрим несколько из них на примере.  
 Контроллер:  
 ```java
 @RestController
@@ -14,7 +16,6 @@ public class Controller {
 }
 ```
 
-Для совершения таких запросов RestTemplate имеет несколько методов.  
 Метод `getForObject` - позволяет получить новый объект указанного типа.  
 ```java
         String forObject = restTemplate.getForObject("http://localhost:8085/hello", String.class);
@@ -33,7 +34,7 @@ public class Controller {
         assertThat(responseEntity.getBody(), notNullValue());
 ```
 
-
+Рассмотрим еще один пример.  
 Контроллер:  
 ```java
 @RestController
@@ -61,6 +62,7 @@ public class Controller {
 
 Получаем и сохраняем данные с помощью `exchange`:  
 ```java
+        // GET
         ResponseEntity<List<String>> getAll = restTemplate.exchange(
                 "http://localhost:8085",
                 HttpMethod.GET,
@@ -70,6 +72,7 @@ public class Controller {
         assertThat(getAll.getStatusCode(), is(HttpStatus.OK));
         assertThat(getAll.getBody(), notNullValue());
 
+        // POST
         ResponseEntity<List<String>> postFerrari = restTemplate.exchange(
                 "http://localhost:8085",
                 HttpMethod.POST,
