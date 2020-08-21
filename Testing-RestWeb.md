@@ -1,3 +1,4 @@
+## RestTemplate
 RestTemplate - это клиент, с помощью которого можно делать простые HTTP запросы.  
 Для совершения таких запросов RestTemplate имеет несколько методов.  
 
@@ -84,4 +85,91 @@ public class Controller {
         assertThat(postFerrari.getStatusCode(), is(HttpStatus.OK));
         assertThat(body, notNullValue());
         assertThat(body.get(body.size() - 1), is("Ferrari"));
+```
+
+## WireMock
+WireMock - эмулятор HTTP запросов. Он позволяет создавать и тестировать различные API.  
+
+Подключение зависимости:  
+```xml
+<dependency>
+ <groupId>com.github.tomakehurst</groupId>
+ <artifactId>wiremock</artifactId>
+ <version>2.23.2</version>
+ <scope>compile</scope>
+</dependency>
+```
+
+Создадим начальную конфигурацию:  
+```java
+class MockApplicationTests {
+	private static final int PORT = 8089;
+	private static final String HOST = "localhost";
+
+	private RestTemplate restTemplate;
+	private static WireMockServer server = new WireMockServer(PORT);
+
+	@BeforeEach
+	void setUp() {
+		server.start();
+		configureFor(HOST, PORT);
+
+		restTemplate = new RestTemplate();
+	}
+
+	@AfterEach
+	void tearDown() {
+		server.shutdownServer();
+	}
+
+        // ...
+}
+```
+
+Теперь приступим к созданию методов с использованием заглушек.  
+Создадим заглушку для GET-метода, которая возвращает заданную строку со статусом _200 OK_.  
+```java
+	@Test
+	public void getTest() {
+		String mockResponse = "MockResponse";
+		
+		stubFor(get(urlEqualTo("/test"))
+				.willReturn(aResponse()
+						.withStatus(HttpStatus.OK.value())
+						.withBody(mockResponse)));
+
+		String forObject = restTemplate.getForObject("http://localhost:8089/test", String.class);
+		assertThat(forObject, is(mockResponse));
+	}
+```
+Создадим заглушку для POST-метода, которая возвращает заданный JSON, статус и заголовок:  
+```java
+@Test
+	public void postTest() {
+		Map<String, Object> userJson = new HashMap<>();
+		userJson.put("username", "admin");
+		userJson.put("password", randomAlphabetic(10));
+
+		String responseBody;
+		try {
+			responseBody = new ObjectMapper().writeValueAsString(userJson);
+		} catch (JsonProcessingException e) {
+			throw new RuntimeException(e);
+		}
+
+		stubFor(post(urlEqualTo("/save"))
+				.willReturn(aResponse()
+						.withStatus(HttpStatus.CREATED.value())
+						.withHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+						.withBody(responseBody)));
+
+		ResponseEntity<String> exchange = restTemplate.exchange(
+				"http://localhost:8089/save",
+				HttpMethod.POST,
+				HttpEntity.EMPTY,
+				String.class
+		);
+		assertThat(exchange.getStatusCode(), is(HttpStatus.CREATED));
+		assertThat(exchange.getBody(), is(responseBody));
+	}
 ```
