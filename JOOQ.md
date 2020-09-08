@@ -123,16 +123,35 @@ public class ExceptionTranslator extends DefaultExecuteListener {
 ```
 
 Рассмотрим примеры запросов.  
-_SELECT_ запросы:  
+Создадим мапперы:  
 ```java
     private static final RecordMapper<Record, Book> BOOK_MAPPER =
-            record -> {
-                Book book = new Book();
-                book.setId(record.getValue(BOOK.ID));
-                book.setTitle(record.getValue(BOOK.TITLE));
+            new RecordMapper<Record, Book>() {
+                @Override
+                public Book map(Record record) {
+                    Book book = new Book();
+                    book.setId(record.getValue(BOOK.ID));
+                    book.setTitle(record.getValue(BOOK.TITLE));
 
-                return book;
+                    return book;
+                }
             };
+
+    private static final RecordMapper<Record, Author> AUTHOR_MAPPER =
+            record -> {
+                Author author = new Author();
+                author.setId(record.getValue(AUTHOR.ID));
+                author.setFirstName(record.getValue(AUTHOR.FIRST_NAME));
+                author.setLastName(record.getValue(AUTHOR.LAST_NAME));
+
+                return author;
+            };
+```
+_`RecordMapper` является функциональным интерфейссом (т.е. содержит только один метод), поэтому мы можем воспользоваться лямбда-выражением и заменить запись на более короткую._  
+
+_SELECT_ запросы:  
+```java
+
 
     public List<Book> getBooks() {
         return dslContext.select(
