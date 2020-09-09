@@ -1,5 +1,11 @@
+## About
 JOOQ - библиотека, предназначенная для решения задач объектно-реляционного отображения (ORM).  
 
++ [Configuration](#Configuration)
++ [Queries](#Queries)
++ [Sources](#Sources) 
+
+## Configuration
 Рассмотрим подключение и работу JOOQ вместе со Spring Boot.  
 
 Подключаем зависимость:  
@@ -116,6 +122,8 @@ public class ExceptionTranslator extends DefaultExecuteListener {
 }
 ```
 Конфигурирование JOOQ законечно, можно приступать к неспосредственной работе с БД.  
+
+## Queries
 Для этого в DAO-слое необоходимо вндерить зависимость:  
 ```java
     @Autowired
@@ -161,7 +169,7 @@ _SELECT_ запросы:
                 .fetch(BOOK_MAPPER);
     }
 
-    private Book getBookById(Long id) {
+    private Book getBookRussianById(Long id) {
         return dslContext.select(
                 BOOK.ID,
                 BOOK.TITLE)
@@ -205,7 +213,7 @@ _UPDATE_ запросы:
     }
 ```
 
-DELETE запросы:  
+_DELETE_ запросы:  
 ```java
     public void deleteBookById(Long id) {
         dslContext.delete(BOOK)
@@ -215,6 +223,6 @@ DELETE запросы:
 ```
 
 
-# Sources
+## Sources
 [Baeldung. Spring Boot Support for jOOQ](https://www.baeldung.com/spring-boot-support-for-jooq)  
 [Baeldung. Introduction to Jooq with Spring](https://www.baeldung.com/jooq-with-spring)  
