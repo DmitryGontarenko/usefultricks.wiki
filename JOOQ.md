@@ -166,7 +166,7 @@ _SELECT_ запросы:
                 BOOK.ID,
                 BOOK.TITLE)
                 .from(BOOK)
-                .where(BOOK.ID.eq(id))
+                .where(BOOK.ID.eq(id).and(BOOK.LANGUAGE.eq(Language.RUSSIAN.toString())))
                 .fetchOne(BOOK_MAPPER);
     }
 
@@ -194,6 +194,26 @@ _INSERT_ запросы:
                 .execute();
     }
 ```
+
+_UPDATE_ запросы:  
+```java
+    public void updateBookById(Long id, String newBook) {
+        dslContext.update(BOOK)
+                .set(BOOK.TITLE, newBook)
+                .where(BOOK.ID.eq(id))
+                .execute();
+    }
+```
+
+DELETE запросы:  
+```java
+    public void deleteBookById(Long id) {
+        dslContext.delete(BOOK)
+                .where(BOOK.ID.eq(id))
+                .execute();
+    }
+```
+
 
 # Sources
 [Baeldung. Spring Boot Support for jOOQ](https://www.baeldung.com/spring-boot-support-for-jooq)  
