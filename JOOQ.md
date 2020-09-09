@@ -124,7 +124,7 @@ public class ExceptionTranslator extends DefaultExecuteListener {
 Конфигурирование JOOQ законечно, можно приступать к неспосредственной работе с БД.  
 
 ## Queries
-Для этого в DAO-слое необоходимо вндерить зависимость:  
+Для работы с БД в DAO-слое необоходимо вндерить зависимость:  
 ```java
     @Autowired
     private DSLContext dslContext;
