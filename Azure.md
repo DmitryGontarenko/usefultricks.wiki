@@ -181,4 +181,4 @@ Office 365, Azure IoT Central - SaaS
 
 ## Sources
 [On Premise vs. Cloud: Key Differences, Benefits and Risks](https://www.cleo.com/blog/knowledge-base-on-premise-vs-cloud)  
-[Выбор службы вычислений Azure для приложения](https://docs.microsoft.com/ru-ru/azure/architecture/guide/technology-choices/compute-decision-tree)  
+[Выбор службы вычислений (Compute) Azure для приложения](https://docs.microsoft.com/ru-ru/azure/architecture/guide/technology-choices/compute-decision-tree)  
