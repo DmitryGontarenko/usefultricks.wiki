@@ -41,7 +41,7 @@ PL/SQL procedure successfully completed.
 Строка `set serveroutput on` объявляется перед началом сеанса и говорит о том, что в консоль надо выводить все значения из `dbms_output`.  
 Символ `/` запускает скрипт на исполнение.  
 
-### DECLARE
+## DECLARE
 Рассмотрим пример с блоком `declare`:  
 ```sql
 declare
@@ -114,7 +114,7 @@ end;
 
 ### SUBTYPE
 В PS/SQL можно создавать подтипы, то есть типы, основанные на других. Такие типы, например, как integer и decimal основаны на типе number.  
-Определения подтипа имеет вид `subtype new_type is type`.  
+Определение подтипа имеет вид `subtype new_type is type`.  
 Рассмотрим это на примере:  
 ```sql
 declare
