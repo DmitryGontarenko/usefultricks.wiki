@@ -1,3 +1,6 @@
+PL/SQL явялется расширением стандартного SQL.  
+В PL/SQL можно использовать только DML операторы - это SELECT, INSERT, UPDATE, DELETE.  
+
 В PL/SQL все символы приводятся к верхнему регистру, поэтому объявленные переменные в примере ниже - будут идентичны.  
 ```sql
 a varchar2(255);
@@ -117,3 +120,68 @@ end;
     operation varchar2(1) := '&Operation';
 ```
 Теперь, каждый раз при запуске программы - будет появляется окно, с просьбой инициализировать операцию (Enter value for **Operation**).  
+
+### LOOP
+PL/SQL имеет три вида циклов:  
++ Безусловные циклы (выполняемые бесконечно);  
++ Интерактивные циклы (FOR);  
++ Условные циклы (WHILE).  
+
+Для выхода из цикла используются три оператора:  
++ EXIT - Безусловный выход из цикла. Можно использовать с условным оператором IF;  
++ EXIT WHEN - Выход при выполнении условия;  
++ GOTO - Выход из цикла во внешний контекст.  
+
+Для начала рассмотрим безусловный цикл:  
+```sql
+declare
+    i integer := 0;
+begin
+    loop
+        i := i + 1;
+        dbms_output.put_line(TO_CHAR(i)); -- 1 2 3 4 5
+        if (i >= 5) then
+            exit; -- используем безусловный выход из цикла
+        end if;
+    end loop;
+
+    loop
+        i := i + 1;
+        dbms_output.put_line(TO_CHAR(i)); -- 6 7 8 9 10
+        exit when (i >= 10); -- используем выход из цикла с условием
+    end loop;
+end;
+/
+```
+
+Условный цикл `while`:  
+```sql
+declare
+    i integer := 0;
+begin
+    while (i < 5) loop
+        i := i + 1;
+        dbms_output.put_line(TO_CHAR(i)); -- 1 2 3 4 5
+    end loop;
+end;
+/
+```
+
+Интерактивный цикл `for`:  
+```sql
+declare
+    i integer := 0;
+begin
+    for i in 1..5 loop
+        dbms_output.put_line(TO_CHAR(i)); -- 1 2 3 4 5
+    end loop;
+end;
+/
+```
+
+С помощью оператора `reverse`, в цикле `for` можно задать обратный порядок:  
+```sql
+    for i in reverse 1..5 loop
+        dbms_output.put_line(TO_CHAR(i)); -- 5 4 3 2 1
+    end loop;
+```
