@@ -86,6 +86,48 @@ end;
 /
 ```
 
+Также для переменных в PL/SQL можно устанавливать тип поля таблицы.  
+Например, у нас есть таблица `Developer`, которая содержит поле `name varchar2(15)`.  
+Мы хотим использовать значения этого поля в теле функции, для этого мы должны создать переменную, такого же типа, что и поле.  
+```sql
+declare
+    d_name varchar2(15);
+begin
+    select name into d_name from developer where name = 'Sarah';
+    dbms_output.put_line(d_name); -- Sarah
+end;
+/
+```
+Но! если тип поля `name` в исходной таблице изменится, например станет `name varchar(50)`, мы уже не сможем присваивать значения этого поля для нашей переменной `d_name`, т.к. количество допустимых символов будет различаться.  
+В этом случае нам поможет конструкция `%type`, она имеет вид `variable table.field%type`.  
+Применим ее для нашего скрипта:  
+```sql
+declare
+    d_name developer.name%type;
+begin
+    select name into d_name from developer where name = 'Sarah';
+    dbms_output.put_line(d_name); -- Sarah
+end;
+/
+```
+Теперь тип нашей переменной `d_name` будет всегда привязан к типу поля `name`.  
+
+### SUBTYPE
+В PS/SQL можно создавать подтипы, то есть типы, основанные на других. Такие типы, например, как integer и decimal основаны на типе number.  
+Определения подтипа имеет вид `subtype new_type is type`.  
+Рассмотрим это на примере:  
+```sql
+declare
+    subtype name_type is developer.name%type; -- создали новый тип name_type на основе типа name
+    d_name name_type(15); -- создали переменную на основе нового типа и ограничили количество допустимых символов
+begin
+    select name into d_name from developer where name = 'Sarah';
+    dbms_output.put_line(TO_CHAR(d_name));
+end;
+/
+```
+Стоит заметить, что при создании подтипа - нельзя ограничивать масштаб, точность или диапазон значений. Но это можно делать потом, при создании переменных, как показано в примере выше.  
+
 ### IF-THEN-ELSE
 Рассмотрим условные операторы `if-then-else`.  
 Они имеют общий вид:   
