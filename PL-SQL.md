@@ -227,3 +227,89 @@ end;
         dbms_output.put_line(TO_CHAR(i)); -- 5 4 3 2 1
     end loop;
 ```
+
+## CURSOR
+Курсор - это ссылка на конкретную область памяти, в которой хранится информация о результирующем наборе оператора SELECT или другого DML оператора (INSERT, UPDATE, DELETE, MERGE).  
+
+Курсоры бывают:
++ явными - запрос объявляется как явный курсор (обычно в разделе declare). После этого такой курсор можно открыть и выбирать нужные из него данные;    
++ неявными - команда `select .. into` считывает одну строку данных и присваивает ее в качества значения локальной переменной программы.    
+
+Основные методы работы с курсором:  
++ Объявить курсор - `cursor get_data is select * from table;`  
++ Открыть курсор - `open get_data;`  
++ Выбрать данные - `fetch get_data into variable;`  
++ Закрыть курсор - `close get_data;`  
+
+Пример:  
+```sql
+declare
+    v_code developer.code%type;
+    cursor get_code is select code from developer; -- создаем курсор
+begin
+    open get_code; -- открываем курсор
+    fetch get_code into v_code; -- инициализируем переменную данными из курсора
+    dbms_output.put_line(v_code);
+    close get_code; -- закрываем курсор
+end;
+/
+```
+Курсорс может содержать больее одного результата запроса, но `fetch` будет возвращать только одну запись, при этом каждый вызов `fetch` будет возвращать новую запись, скажем так "двигать указатель".  
+Что бы решить эту проблему и не вызывать множество раз `fetch` - нужно использовать циклы.  
+
+Используем безусловный цикл:  
+```sql
+declare
+    cursor get_developer is select * from developer; -- создаем курсор
+    v_developer get_developer%rowtype;
+begin
+    open get_developer; -- открываем курсор
+    
+    loop
+        exit when get_developer%notfound; -- проверяем курсор на наличие значений
+        fetch get_developer into v_developer; -- инициализируем переменную данными из курсора
+        dbms_output.put_line(v_developer.code||' - '||v_developer.name);
+    end loop;
+    close get_developer; -- закрываем курсор
+end;
+/
+```
+В этом использован атрибут `%rowtype` - он позволяет хранить все типы полей конкретной таблицы в переменной.  
+
+Используем параметризированный цикл `for`:  
+```sql
+declare
+    cursor get_developer_for_name(d_name varchar2) is 
+        select name from developer where name = d_name; -- создаем курсор
+begin
+    for i in get_developer_for_name('Sarah') loop
+        dbms_output.put_line('Developer`s name ' ||i.name);
+    end loop;
+end;
+/
+```
+
+При использовании цикла `for` необязательно создвать курсор, можно сразу использовать результирующий набор`select`:  
+```sql
+begin
+    for i in (select name from developer where name = 'Sarah') loop
+        dbms_output.put_line('Developer`s name ' ||i.name);
+    end loop;
+end;
+/
+```
+
+**Атрибуты курсора.**  
+Курсоры могут содержать некоторые атрибуты:  
++ %rowtype - применяется для типизирования переменных (рассмотрен в примере выше);
++ %rowcount - возвращает число строк считанных курсором.  
+
+Возвращают логическое значение:  
++ %found - проверяет, может ли fetch вернуть какие-либо данные;  
++ %notfound - противоположная %found команда (рассмотрен в примере выше);  
++ %isopen - проверяет, открыт ли курсор.  
+
+# SOURCES
+[Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
+[Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
+[PL/SQL в Oracle](https://www.firststeps.ru/sql/oracle/oracle2.html)  
