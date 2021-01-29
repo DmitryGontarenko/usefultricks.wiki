@@ -309,6 +309,39 @@ end;
 + %notfound - противоположная %found команда (рассмотрен в примере выше);  
 + %isopen - проверяет, открыт ли курсор.  
 
+## RECORD
+RECORD - составной тип данных.  
+Синтаксис объявления составного типа:  
+```sql
+type [name] is record (
+   [field_1] [type] [not null] [:= data],
+   [field_2] [type] [not null] [:= data],
+   [field_n] [type] [not null] [:= data]
+);
+```
+
+Рассмотрим на примере:  
+```sql
+declare
+    type record_address is record ( -- составной тип
+        country varchar2(255) not null := 'Russia',
+        city varchar2(255)
+    );
+    v_address record_address; -- переменная типа record_address
+begin
+    v_address.city := 'st. Petersburg'; -- инициализируем один из элементов составного типа
+    dbms_output.put_line(v_address.country||' - '||v_address.city); -- Russia - st. Petersburg
+end;
+/
+```
+Присваивать значения для данных типа `record` можно как и при объявлении самого составного типа, так и в теле функции.  
+Например, присвоить значения можно также через оператор `select`, сделав запрос из реальной таблицы:  
+```sql
+    select country, city 
+    into v_address 
+    from address where name = 'John';
+```
+
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
 [Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
