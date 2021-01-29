@@ -337,10 +337,51 @@ end;
 Присваивать значения для данных типа `record` можно как и при объявлении самого составного типа, так и в теле функции.  
 Например, присвоить значения можно также через оператор `select`, сделав запрос из реальной таблицы:  
 ```sql
+declare
+    type record_address is record ( -- составной тип
+        country address.country%type,
+        city  address.city%type
+    );
+    v_address record_address; -- переменная типа record_address
+begin
     select country, city 
     into v_address 
     from address where name = 'John';
+end;
+/
 ```
+
+## TABLE
+TABLE в PS/SQL - это упорядоченный набор элементов одного типа. Каждый элемент имеет уникальный порядковый номер, который определяет его позицию в упорядоченной коллекции.  
+Синтаксис - `type [name] is table of [type] index by binary_integer;`.  
+
+Рассмотрим на примере:
+```sql
+declare
+    type table_address is table of varchar2(255) -- таблица типа varchar2
+        index by binary_integer;
+    
+    type table_developer is table of developer%rowtype -- таблица типа developer
+        index by binary_integer;
+    
+    v_address table_address; -- переменная типа table_address
+    v_developer table_developer;  -- переменная типа table_developer
+begin
+    v_address(1) := 'London'; -- задаем значение элементу с индексом 1
+    select * into v_developer(5) from developer where name = 'Kate';  -- задаем значение элементу с индексом 5
+    
+    dbms_output.put_line(v_address(1)); -- London
+    dbms_output.put_line(v_developer(5).name||' - '||v_developer(5).age); -- Kate - 28
+end;
+/
+```
+
+Также `table` может содержать разные атрибуты:  
++ count - возвращает число строк таблицы - `table.count`;
++ delete(n, m) - удаляет строки в таблицы - `table.delete(1)`;
++ exists(n) - возвращает true, если указанный элемент находится в таблице - `table.exists(1)`;
++ first и last - возвращает индекс первой или последний строки - `table.last`;
++ next(n) и prior(n) - возвращают индекс строки таблицы, которая следует или предшествует строке - `table.next(1)`.  
 
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
