@@ -1,5 +1,5 @@
-PL/SQL явялется расширением стандартного SQL.  
-В PL/SQL можно использовать только DML операторы - это SELECT, INSERT, UPDATE, DELETE.  
+### ABOUT
+PL/SQL - это процедурный язык, разработанный компанией Oracle, который явялется расширением стандартного SQL.  
 
 В PL/SQL все символы приводятся к верхнему регистру, поэтому объявленные переменные в примере ниже - будут идентичны.  
 ```sql
@@ -12,7 +12,7 @@ A varchar2(255);
 `:=` - присвоение;  
 `||` - конкатенация строк;  
 
-Блок PL/SQL имеет три раздела - Declaration (объявления), Body (тело) и Exception (исключения). Но использовать их всегда вместе - необязательно.  
+Базовой единицей языка PL/SQL является блок и он имеет три раздела - Declaration (объявления), Body (тело) и Exception (исключения). Но использовать их всегда вместе - необязательно.  
 ```sql
 declare
 	-- объявления
@@ -401,6 +401,28 @@ end;
 + exists(n) - возвращает true, если указанный элемент находится в таблице - `table.exists(1)`;
 + first и last - возвращает индекс первой или последний строки - `table.last`;
 + next(n) и prior(n) - возвращают индекс строки таблицы, которая следует или предшествует строке - `table.next(1)`.  
+
+## FUNCTIONS
+В PL/SQL используется множество разных функций, с полным списком которых можно ознакомиться в [официальной документации](https://docs.oracle.com/cd/B19306_01/server.102/b14200/functions001.htm).  
+Рассмотрим основные из них:  
+```sql
+    -- функции строки
+    dbms_output.put_line(lower('Hello world')); -- hello world
+    dbms_output.put_line(upper('Hello world')); -- HELLO WORLD
+    dbms_output.put_line(replace('Hello world', 'world')); -- Hello
+    dbms_output.put_line(replace('Hello world', 'world', 'everyone')); -- Hello everyone
+    dbms_output.put_line(substr('Hello world', 0, 5)); -- Hello
+    dbms_output.put_line(length('Hello world')); -- 11
+    
+    -- функции даты
+    dbms_output.put_line(add_months('09-02-2021', 5)); -- 09.07.21
+    dbms_output.put_line(last_day('29-01-2015')); -- 31.01.15 
+    dbms_output.put_line(months_between('25-04-2015', '16-03-2015')); -- 1,2
+    dbms_output.put_line(next_day('29-01-2021', 'Суббота')); -- 30.01.21
+    dbms_output.put_line(sysdate); -- 29.01.21, возвращает текущую дату
+    dbms_output.put_line(to_char(sysdate, 'DD.MM.YY HH24:MI:SS')); -- 29.01.21 14:29:13
+    dbms_output.put_line(to_char(to_date('29.01.21', 'DD.MM.YY'), 'DD Month YYYY')); -- 29 Январь   2021
+```
 
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
