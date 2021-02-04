@@ -526,6 +526,43 @@ end;
 Как видно из примера, процедура с начала считала значение `Kate` из переданной переменной, а потом переписала ее значение на результат запроса - `123`.  
 Важно отметить, что в данном случае, при передачи обычного литерала, например `my_proc('Kate')`, процедура не сработала бы, т.к. литерал не хранится в памяти после использования и туда нельзя записать выходное значение.  
 
+### BOUND OF TYPE
+Еще один важный момент - накладывать ограничения на параметры функций в PL/SQL запрещено.  
+Т.е. такой код приведет к ошибке компиляции:  
+```sql
+create or replace procedure my_proc(io_param IN OUT varchar2(50)) as ...
+```
+Мы попытались установить ограничение в 50 симолов для строкового типа.  
+
+Но возможна еще одна ошибка:  
+```sql
+create or replace procedure my_proc(in_param IN OUT varchar2, io_param IN OUT number) as
+begin
+    in_param := 'abs';
+    io_param := 15.5;
+end my_proc;
+/
+```
+Когда в теле процедуры мы инициализировали параметры, для них неявно задался тип: in_param varchar2(3) и io_param number(3,1).  
+Теперь попробуем вызвать эту процедуру в анонимном блоке, передава ей переменные с типом varchar(1) и number(3, 2):  
+```sql
+set SERVEROUTPUT ON
+declare 
+    v_str varchar2(1);
+    v_num number(3,2);
+begin
+    my_proc(v_str, v_num);
+end;
+/
+```
+Мы получим ошибки, для строковой переменной это - _буфер символьных строк слишком маленький ошибка числа или значения_, а для числовой - _точность числа слишком большая ошибка числа или значения_.  
+
+Cпособом избежать таких ошибок - является использование оператора `%type`, а также документирование всех налагаемых на процедуру ограничений.    
+```sql
+    create or replace procedure my_proc(in_param IN OUT employees.name%type) as ... -- при создании процедуры
+    v_str employees.name%type; -- при создании переменных
+```
+
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
 [Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
