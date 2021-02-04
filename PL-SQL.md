@@ -563,6 +563,51 @@ create or replace procedure my_proc(in_param IN OUT employees.name%type) -- пр
  v_str employees.name%type; -- при создании переменных
 ```
 
+### NAMED ARGUMENTS
+Именованные аргументы позволяют изменить порядок следования параметров и вызывать их в любой последовательности.  
+
+Рассмотрим на примере:
+```sql
+-- создаем процедуру
+create or replace procedure my_proc(
+        in_1 IN number,
+        in_2 IN varchar2,
+        in_3 IN number) as
+begin
+    null;
+end my_proc;
+/
+
+-- вызываем процедуру
+set SERVEROUTPUT ON
+declare 
+    v_1 number;
+    v_2 varchar2(50);
+    v_3 number;
+begin
+    my_proc(in_2 => v_2, in_1 => v_1, in_3 => v_3); -- используем именованные аргументы
+end;
+/
+```
+
+### DEFAULT ARGUMENTS
+Параметры процедуры могут иметь значения по умолчанию. В это случае, значение параметру передавать необязательно. Если же параметр будет передан - он перепишет значение по умолчанию.  
+
+Пример:
+```sql
+create or replace procedure my_proc(
+        in_1 IN varchar2,
+        in_2 IN varchar2 default 'world!') as
+begin
+    dbms_output.put_line(in_1 || ' ' || in_2);
+end my_proc;
+/
+
+set SERVEROUTPUT ON
+exec my_proc('Hello'); -- Hello world!
+```
+При вызове процедуры мы указали только один параметр.  
+
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
 [Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
