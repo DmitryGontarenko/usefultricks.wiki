@@ -424,6 +424,108 @@ end;
     dbms_output.put_line(to_char(to_date('29.01.21', 'DD.MM.YY'), 'DD Month YYYY')); -- 29 Январь   2021
 ```
 
+## PROCEDURE
+Базовая единица PL/SQL блок - является по сути анонимным и компилируется каждый раз при выполнении. Он не хранится в базе данных и не может быть вызван из другого блока (ввиду отсутствия какого-либо имени/идентификатора).  
+Для таких случаев используются именованные блоки - процедуры и функции. Такие блоки хранятся в БД и могут быть использованы повторно.  
+
+Синтаксиси создания процедуры - `create [or replace] procedure my_procedure[(param)] as ...`  
+Можно использовать как ключевое слово `as`, так и `is` - они являются синонимами.  
+Удаление процедуры - `drop procedure my_proc;`  
+
+Тело процедуры содержит собственный исполняемой код и распологается между ключевыми словами `begin` и `exception` (который можно опустить), после него идет закрывающий `end`.  
+Раздел объявления переменных (аналог `declare`) располагается между операторами `as` или `is`.  
+
+Рассмотрим пример:
+```sql
+create or replace procedure my_proc as -- создаем процедуру
+begin
+   dbms_output.put_line('Hello!');
+end my_proc;
+/
+
+-- вызваем процедуру
+set SERVEROUTPUT ON -- разрешаем вывод в консоль
+exec my_proc; -- Hello!
+```
+Данный пример показывает, что созданная процедура теперь хранится в БД и может быть вызвана любое количество раз, даже, например, в анонимном блоке:  
+```sql
+set SERVEROUTPUT ON
+begin
+   my_proc;
+end;
+/
+```
+
+### PARAMETERS
+Процедура может содержать ряд аргументов.  
+
+Рассмотрим выходной параметр:  
+```sql
+create or replace procedure my_proc(in_name IN varchar2) as
+v_code_by_name varchar(50);
+begin
+    select code into v_code_by_name 
+    from employees where employees .name = in_name;
+
+    dbms_output.put_line('Kate`s code: ' || v_code_by_name);
+end my_proc;
+/
+
+-- вызываем процедуру
+set SERVEROUTPUT ON
+exec my_proc('Kate'); -- Kate`s code: 123
+```
+Ключевое слово `IN` при определении параметров процедуры обозначает, что параметр является входным, т.е. значения для него должно быть установлено при вызове процедуры.  
+
+Теперь рассмотрим выходной параметр:  
+```sql
+-- создаем процедуру
+create or replace procedure my_proc(in_name IN varchar2, out_code OUT number) as
+begin
+    select code into out_code 
+    from employees where employees.name = in_name;
+end my_proc;
+/
+
+-- вызываем процедуру в блоке pl/sql
+set SERVEROUTPUT ON
+declare 
+    v_code number; -- создаем переменную
+begin
+    my_proc('Kate', v_code); -- передаем имя и созданную переменную
+    dbms_output.put_line('Kate`s code: ' || v_code); -- Kate`s code: 123
+end;
+/
+```
+Ключевое слово `OUT` при определении параметров процедуры рассматривается как параметр только для записи, это так называемый выходной тип.  
+
+Суммируя вышесказанное, IN-параметр можно только считывать, но не изменить (мы работаем только с его содержимым, т.е. передаем параметр по значению, а не по ссылке);  
+А в OUT-параметр мы можем только записывать, но не считывать с него (т.е. даже при передаче не-пустого параметра мы не сможем его считать и его значение просто перепишется на новое).  
+
+Существует еще и параметр IN OUT - этот тип представляет собой комбинацию видов IN и OUT. Внутри процедуры значение параметра может быть считано и в него же можем быть записано значение.  
+```sql
+-- создаем процедуру
+create or replace procedure my_proc(io_param IN OUT varchar2) as
+begin
+    select code into io_param 
+    from employees where employees .name = io_param;
+end my_proc;
+/
+
+-- вызываем процедуру в анонимном блоке
+set SERVEROUTPUT ON
+declare 
+    v_code_by_name varchar2(50); -- создаем переменную
+begin
+    v_code_by_name := 'Kate'; -- инициализируем переменную
+    my_proc(v_code_by_name); -- передаем созданную и проинициализированную переменную в процедуру
+    dbms_output.put_line('Kate`s code: ' || v_code_by_name); -- Kate`s code: 123
+end;
+/
+```
+Как видно из примера, процедура с начала считала значение `Kate` из переданной переменной, а потом переписала ее значение на результат запроса - `123`.  
+Важно отметить, что в данном случае, при передачи обычного литерала, например `my_proc('Kate')`, процедура не сработала бы, т.к. литерал не хранится в памяти после использования и туда нельзя записать выходное значение.  
+
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
 [Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
