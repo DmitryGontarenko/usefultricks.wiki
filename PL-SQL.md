@@ -559,8 +559,8 @@ end;
 
 Cпособом избежать таких ошибок - является использование оператора `%type`, а также документирование всех налагаемых на процедуру ограничений.    
 ```sql
-    create or replace procedure my_proc(in_param IN OUT employees.name%type) as ... -- при создании процедуры
-    v_str employees.name%type; -- при создании переменных
+create or replace procedure my_proc(in_param IN OUT employees.name%type) -- при создании процедуры
+ v_str employees.name%type; -- при создании переменных
 ```
 
 # SOURCES
