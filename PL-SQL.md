@@ -608,6 +608,37 @@ exec my_proc('Hello'); -- Hello world!
 ```
 При вызове процедуры мы указали только один параметр.  
 
+### FUNCTION
+Функция имеет похожие свойства с процедурой, но дополнительно может возвращать значения (как метод в программировании).  
+Синтаксиси создания функции также схож с созданием процедуры, но добавляется оператор `return`.  
+
+Рассмотрим пример, создав функцию преобразования типа boolean к типу varchar2:  
+```sql
+-- создаем функцию
+create or replace function boolean_to_char(in_boolean IN boolean) return varchar2
+is
+    out_string varchar2(5);
+begin
+    if (in_boolean) then out_string := 'true';
+    elsif (not in_boolean) then out_string := 'false';
+    else out_string := 'null';
+    end if;
+    
+    return(out_string);
+end boolean_to_char;
+/
+
+-- вызываем функцию и передаем туда параметры
+set SERVEROUTPUT ON
+begin
+  dbms_output.put_line(boolean_to_char(TRUE)); -- true
+  dbms_output.put_line(boolean_to_char(FALSE)); -- false
+  dbms_output.put_line(boolean_to_char(NULL)); -- null
+end;
+/
+```
+В данном примере, при создании функции, используется два оператора `return`, один показывает возвращаемый тип функции, другой же использован для непосредственного возврата значения, которое будет приведено к типу возвращаемого значения.  
+
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
 [Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
