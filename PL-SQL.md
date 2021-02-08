@@ -639,6 +639,90 @@ end;
 ```
 В данном примере, при создании функции, используется два оператора `return`, один показывает возвращаемый тип функции, другой же использован для непосредственного возврата значения, которое будет приведено к типу возвращаемого значения.  
 
+## TRIGGER
+Триггер - наименованый блок PL/SQL (наряду с процедурой и функцией), который хранится как объект БД. Но он не может быть вызван вручную и соответствено принять какие то параметры. Данный блок срабатывает только при заранее определенных событиях, а именно до или после операций INSERT, UPDATE или DELETER.  
+
+Синтаксиси создания триггера:  
+```sql
+create [or replace] trigger <name> 
+    before|after -- момент времени срабатывания
+    insert -- определяет, какой DML оператор вызывает активацию триггера
+    on <table>
+    [for each row] -- определяет, активируется ли триггер на каждую строку или один раз до или после оператора
+    [where (condition)] -- ограничения
+begin
+    <body>
+end <name>;
+/
+```
+
+Рассмотрим на примере.  
+Для начала создадим две таблицы - `developers` и `developers_audit`:  
+```sql
+create table developers (id int, name varchar2(50), age int);
+create sequence DEVELOPERS_SEQ;
+
+create table developers_audit (user_name varchar2(50), last_date date);
+```
+
+Теперь создадим два триггера:  
+триггер `dev_dml_check` каждый раз, при использовании dml-операций с таблицой `developers`, будет оставлять запись таблице аудита `developers_audit`:  
+```sql
+create or replace trigger dev_dml_check after 
+    insert or delete or update on developers
+begin
+    insert into developers_audit(user_name, last_date) values(USER, SYSDATE);
+end dev_dml_check;
+/
+```
+
+триггер`dev_id_gen` каждый раз, при вставке значений в таблицу `developers`, будет генерировать идентификатор записи.
+```sql
+create or replace trigger dev_id_gen before
+    insert on developers
+    for each row
+begin
+    select DEVELOPERS_SEQ.nextval into :new.id from dual;
+end dev_id_gen;
+/
+```
+
+### Pseudorecords
+При создании строковых триггеров можно использовать специальные операторы - `:old` и `:new`, которые называются псевдозаписями.  
+Благодоря им, внутри триггера можно обращаться к обрабатываемой в данный момент времени строке.  
+Ниже представлена таблица, в которой продемонстрированы значения псевдозаписей в конкретный момент времени:  
+
+| Активизирующий оператор | :old | :new | 
+| ------------- | ------------- | ------------- |
+| insert | Значение не определено - null  | Значения, которые будут введены после выполнения опреатора |
+| update | Исходные значения, содержащиеся в строке перед обновлением | Новые значения, которые будут введены после выполнения |
+| delete | Исходные значения, содержащиеся в строке перед удалением | Значение не определено - null |
+
+Рассмотрим на примере.  
+Создадим триггер, который будет записывать в специальную таблицу аудита старые и новые значения после обновления таблицы `developers`:
+```sql
+-- таблица для аудита
+create table developers_update_audit(last_date date, old_value varchar2(50), new_value varchar2(50));
+
+-- создаем триггер
+create or replace trigger dev_update_check after
+    update on developers
+    for each row
+begin
+    insert into developers_update_audit(last_date, old_value, new_value) values (SYSDATE, :new.name, :old.name);
+end dev_update_check;
+/
+```
+
+Важно отметить, что при использовании псевдосимволов с оператором `where`, двоеточие не ставится!
+```sql
+create or replace trigger dev_update_check after
+    update on developers
+    for each row
+    where (new.age > 18)
+...
+```
+
 # SOURCES
 [Курсоры (CURSOR) в PL/SQL](https://oracle-patches.com/db/sql/3560-%D0%BA%D1%83%D1%80%D1%81%D0%BE%D1%80%D1%8B-%D0%B2-pl-sql-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)  
 [Youtube. PL SQL](https://www.youtube.com/playlist?list=PLtz_yutonf6tiGwYpxDm-0aXYVkZBzAsW)  
