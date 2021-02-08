@@ -646,10 +646,11 @@ end;
 ```sql
 create [or replace] trigger <name> 
     before|after -- момент времени срабатывания
-    insert -- определяет, какой DML оператор вызывает активацию триггера
+    insert [of column] -- определяет, какой DML оператор вызывает активацию триггера (можно указать конкретное поле)
     on <table>
     [for each row] -- определяет, активируется ли триггер на каждую строку или один раз до или после оператора
     [where (condition)] -- ограничения
+[declate] -- блок создания переменных можно опустить
 begin
     <body>
 end <name>;
@@ -721,6 +722,45 @@ create or replace trigger dev_update_check after
     for each row
     where (new.age > 18)
 ...
+```
+
+### PREDICATES
+В триггерах можно применять логические операторы - предикаты. При выполнении условия они возвращают `true`, в противном случае - `false`.   
+Их всего несколько:  
+| Предикат | Условие | 
+| ------------- | ------------- |
+| inserting | Оператор INSERT активировал триггер |
+| updating | Оператор UPDATE активировал  триггер |
+| updating('column') | Оператор UPDATE, для конкретного столбца, активировал триггер |
+| deleting | Оператор DELETE активировал триггер |
+
+Рассмотрим на примере:  
+```sql
+create or replace trigger dev_trigger before
+    insert OR 
+    update OF age, name OR 
+    delete
+    on developers
+begin
+    case
+        when inserting then
+            dbms_output.put_line('inserting');
+        when updating('name') then
+            dbms_output.put_line('updating name');
+        when updating('age') then
+            dbms_output.put_line('updating age');
+        when deleting then
+            dbms_output.put_line('deleting');
+    end case;
+end;
+/
+```
+
+Теперь, при dml-операциях с таблицей `developers`, на консоль будут выводиться соответствующие записи.  
+```sql
+insert into test_developers (name, age) values ('Kate', 24); -- inserting
+update test_developers set age = 25 where name = 'Kate'; -- updating age
+delete from test_developers where name = 'Kate'; -- deleting
 ```
 
 # SOURCES
