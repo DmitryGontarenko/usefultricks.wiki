@@ -33,6 +33,8 @@
       + [collect](#collect)
       + [sum](#sum)
       + [average](#average)
+      + [max](#max)
+      + [min](#min)
       + [orElse](#orElse)
 + [Map methods](#Map-methods)  
 + [Data/Time API](#DataTimeAPI)
@@ -537,6 +539,35 @@ Stream API предлагает два вида методов:
                 .sorted()
                 .forEach((e) -> System.out.println(e)); // 1, 2, 3, 4, 5
 ```
+
+Сортировка объекта по полям `age` и `name`:  
+```java
+        List<Model> list = new ArrayList<Model>() {{
+            add(new Model((short) 12, "Jame"));
+            add(new Model((short) 5, "Kate"));
+            add(new Model((short) 4, "Kate"));
+            add(new Model((short) 30, "Lex"));
+        }};
+
+        // создаем свой компаратор
+        Comparator<Model> compare = Comparator
+                .comparingInt(Model::getAge)
+                .thenComparing(Model::getName);
+
+        // передаем созданный компаратор и сортируем
+        List<Model> collect = list.stream()
+                .sorted(compare)
+                .collect(Collectors.toList());
+
+        /*
+        Output:
+          4 Kate
+          5 Kate
+          12 Jame
+          30 Lex
+         */
+```
+
 ### filter
 `filter()` - это метод, который позволяет фильтровать данные по каком-либо значению, в качестве аргумента он принимает лямбда-выражение, известное как Предикат.   
 
@@ -688,6 +719,38 @@ Stream API предлагает два вида методов:
         OptionalDouble intAverage = IntStream.of(1, 2, 3).average(); // 2.0
         OptionalDouble doubleAverage = DoubleStream.of(1.3, 4.7, 8.2).average(); // 4.7
         OptionalDouble LongAverage = LongStream.of(1, 2, 5).average(); // 2.6
+```
+
+### max
+`max()` - терминальная операция, которая возвращает максимальных элемент потока на основе представленного компаратора.  
+
+```java
+        // Получить максимальное значение
+        List<Integer> list = Arrays.asList(-9, -18, 0, 25, 4);
+        Integer i = list.stream().max(Integer::compare).orElse(null); // 25
+
+        // Получить наименьшее значение (но логичнее было бы использовать функцию min)
+        List<Integer> list = Arrays.asList(-9, -18, 0, 25, 4);
+        Integer i = list.stream().max(Comparator.reverseOrder()).orElse(null); // -18
+```
+
+Вернуть объект с самой последней датой:  
+```java
+        List<Model> modelList = Arrays.asList(
+                new Model(new Date()),
+                new Model(new GregorianCalendar(2024, Calendar.FEBRUARY, 11, 15, 30).getTime())
+        );
+        Model result = modelList.stream()
+                .max(Comparator.comparing(Model::getDate))
+                .orElse(null);
+```
+
+### min
+`min()` - терминальная операция, которая возвращает минимальный элемент потока на основе представленного компаратора.  
+```java
+        // Получить минимальное значение
+        List<Integer> list = Arrays.asList(-9, -18, 0, 25, 4);
+        Integer i = list.stream().min(Integer::compare).orElse(null); // -18
 ```
 
 ### orElse
