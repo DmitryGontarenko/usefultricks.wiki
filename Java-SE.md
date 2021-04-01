@@ -488,10 +488,10 @@ public enum CalcEnum {
             return x + y;
         }
     };
-    abstract int calculate(int x, int y);
+    abstract int calculate(int x, int y); // метод обязателен для реализации
 }
 
-System.out.println(CalcEnum.MULTIPLY.calculate(5, 5)); // 25
+System.out.println(CalcEnum.SUM.calculate(5, 5)); // 10
 ```
 
 Свойства Enum:  
