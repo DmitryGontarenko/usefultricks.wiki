@@ -6,9 +6,6 @@ _Что бы упростить запуск, можно добавить пут
 4. Для авторизации выбираем метод Token, а сам токен копируем из консоли (он будет выделен цветом).  
 _Так как сервер запущен в developer-моде, после его остановки - все данные исчезнут._  
 
-# Examples
-В разделе Vault - secret создадим новые секреты с наименованием application и vk.  
-
 ## Vault with Spring-boot
 Подключаем Мaven-зависимость:  
 ```xml
@@ -27,7 +24,7 @@ spring.cloud.vault.kv.enabled=true
 ```
 По умолчанию, значения будут браться из "секрета" с именем application (подробнее в [документации](https://cloud.spring.io/spring-cloud-vault/reference/html/#vault.config.backends)).  
 
-Создаем конфигурационный pojo-файл, который с помощью аннотации `@Value` будет принимать значения наших данных:  
+Создаем конфигурационный pojo-файл, который с помощью аннотации `@Value` будет принимать значения данных секрета:  
 ```java
 @Configuration
 public class VaultConfiguration {
@@ -41,6 +38,13 @@ public class VaultConfiguration {
 ```
 
 Все готово, теперь при обращении к полям бина `VaultConfiguration` - можно будет получить значения "секретов" Vault.  
+
+### Application name
+По умолчанию, значения берутся из "секрета" с именем application, что бы изменить это - необходимо добавить имя приложения в конфигурационный файл `bootstrap`, например:   
+```properties
+spring.cloud.vault.kv.application-name=vk
+```
+
 
 # Sources
 [YouTube. Vault Installation - Windows Host Machine](https://www.youtube.com/watch?v=xyx9K_j_HXg)  
