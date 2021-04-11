@@ -1,4 +1,8 @@
-Установка  
+# About
+**Vault** - это инструмент для хранения и безопасного доступа к секретным данным. В качестве секрета могут выступать ключи API, пароли или сертификаты. Vault предоставляет единый интерфейс для любых секретов.  
+**Spring Vault** - предоставляет абстракцию для работы с Vault.  
+
+# Installation 
 1. Скачиваем дистрибутив **Valut** с [официального сайта](https://www.vaultproject.io/downloads).  
 2. Переходим в скаченную папку с исполняемым файлом vault, открываем консоль (Shift + ПКМ для PowerShell) и запускаем программу - `.\vault.exe server -dev`.  
 _Что бы упростить запуск, можно добавить путь до файла в переменную среды (PATH), для этого нужно прописать в консоли - `setx PATH "C:\Downloads\vault_1.7.0_windows_amd64"`. Теперь можно запускать vault с любого "места" в системе._  
@@ -6,7 +10,7 @@ _Что бы упростить запуск, можно добавить пут
 4. Для авторизации выбираем метод Token, а сам токен копируем из консоли (он будет выделен цветом).  
 _Так как сервер запущен в developer-моде, после его остановки - все данные исчезнут._  
 
-## Vault with Spring-boot
+# Vault with Spring-boot
 Подключаем Мaven-зависимость:  
 ```xml
         <dependency>
@@ -45,6 +49,12 @@ public class VaultConfiguration {
 spring.cloud.vault.kv.application-name=vk
 ```
 
+### Secrets Engines
+По умолчанию, используется раздел secret, что бы изменить это - необходимо добавить в конфигурационный файл `bootstrap` наименования собственного раздела и контекста по умолчанию, например:  
+```properties
+spring.cloud.vault.generic.backend=messangers
+spring.cloud.vault.generic.default-context=vk
+```
 
 # Sources
 [YouTube. Vault Installation - Windows Host Machine](https://www.youtube.com/watch?v=xyx9K_j_HXg)  
