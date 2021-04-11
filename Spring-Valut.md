@@ -1,11 +1,46 @@
 Установка  
-Скачиваем дистрибутив Valut с [официального сайта](https://www.vaultproject.io/downloads).  
-Переходим в скаченную папку с исполняемым файлом vault и открываем консоль (Shift + ПКМ для PowerShell).  
-Для запуска прописать - `.\vault.exe server -dev`.  
-Что бы упростить запуск, можно добавить путь до файла в переменную среды (PATH), для этого нужно прописать в консоли - `setx PATH "C:\Downloads\vault_1.7.0_windows_amd64"`. Теперь можно запускать vault с любого "места" в системе.  
-После запуска сервера vault, можно зайти на UI и проверить его работоспособность - http://localhost:8200/ui/vault/auth?with=token.  
-Для авторизации выбираем метод Token, а сам токен копируем из консоли (он будет выделен другим цветом).  
+1. Скачиваем дистрибутив **Valut** с [официального сайта](https://www.vaultproject.io/downloads).  
+2. Переходим в скаченную папку с исполняемым файлом vault, открываем консоль (Shift + ПКМ для PowerShell) и запускаем программу - `.\vault.exe server -dev`.  
+_Что бы упростить запуск, можно добавить путь до файла в переменную среды (PATH), для этого нужно прописать в консоли - `setx PATH "C:\Downloads\vault_1.7.0_windows_amd64"`. Теперь можно запускать vault с любого "места" в системе._  
+3. После запуска сервера vault, можно зайти в веб-интерфейс и проверить его работоспособность - http://localhost:8200/ui/vault/auth?with=token.  
+4. Для авторизации выбираем метод Token, а сам токен копируем из консоли (он будет выделен цветом).  
 _Так как сервер запущен в developer-моде, после его остановки - все данные исчезнут._  
+
+# Examples
+В разделе Vault - secret создадим новые секреты с наименованием application и vk.  
+
+## Vault with Spring-boot
+Подключаем Мaven-зависимость:  
+```xml
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-vault-config</artifactId>
+            <version>2.1.0.RELEASE</version>
+        </dependency>
+```
+
+Создаем в `src/main/resources` файл `bootstrap.properties`:  
+```properties
+spring.cloud.vault.uri=http://localhost:8200
+spring.cloud.vault.token=s.b5gtjxOIIkbl5yST6KXvPgVM
+spring.cloud.vault.kv.enabled=true
+```
+По умолчанию, значения будут браться из "секрета" с именем application (подробнее в [документации](https://cloud.spring.io/spring-cloud-vault/reference/html/#vault.config.backends)).  
+
+Создаем конфигурационный pojo-файл, который с помощью аннотации `@Value` будет принимать значения наших данных:  
+```java
+@Configuration
+public class VaultConfiguration {
+    @Value("${login}")
+    private String login;
+    @Value("${password}")
+    private String password;
+
+    // ... getter, toString()
+}
+```
+
+Все готово, теперь при обращении к полям бина `VaultConfiguration` - можно будет получить значения "секретов" Vault.  
 
 # Sources
 [YouTube. Vault Installation - Windows Host Machine](https://www.youtube.com/watch?v=xyx9K_j_HXg)  
