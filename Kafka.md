@@ -32,3 +32,4 @@ _Для того, что бы при запуске избежать ошибк�
 ### Sources
 [TAR - архивирование данных в Windows 10](https://ab57.ru/cmdlist/tar.html)  
 [Install Apache Kafka on Windows](https://www.goavega.com/install-apache-kafka-on-windows/)  
+[Habr. Apache Kafka для чайников](https://m.habr.com/ru/post/496182/)  
