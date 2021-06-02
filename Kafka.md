@@ -18,14 +18,14 @@ _`-f` < filename > - путь и имя файла архива._
 **Kafka** - распределенный программный брокер сообщений.  
 
 **Установка Windows:**  
-1. Скачиваем - https://kafka.apache.org/downloads  
+1. Скачиваем - https://kafka.apache.org/downloads (binary дистрибутив)  
 _Для того, что бы при запуске избежать ошибки the input line is too long, следует разместить скаченную папку прямо на диске C и сократить ее наименование, например с kafka_2.12-2.7.0 на kafka-2.7.0._  
 2. Создаем в корне папку _data_, а в ней две подпапки - _zookeeper_ и _kafka-logs_.  
 3. В файле _config/zookeeper.properties_ находим и изменяем строку на _dataDir=C:\kafka-2.7.0\data\zookeeper_  
 4. В файле _config/server.properties_ находим и изменяем строку на _log.dirs=C:\kafka-2.7.0\data\kafka-logs_  
 4. Открываем cmd в папке _bin\windows_ и запускаем zookeeper:  
 `zookeeper-server-start.bat ../../congif/zookeeper.properties`  
-далее запускаем kafka:  
+далее в новом окне запускаем kafka:  
 `kafka-server-start.bat ../../congif/server.properties`  
 
 
