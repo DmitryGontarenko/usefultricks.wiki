@@ -28,6 +28,53 @@ _Для того, что бы при запуске избежать ошибк�
 далее в новом окне запускаем kafka:  
 `kafka-server-start.bat ../../congif/server.properties`  
 
+### Example
+Создадим минимальный пример Продюсера и Консюмера:  
+С помощью spring-init создаем проект, добавляя `spring-boot-starter-web` и `spring-kafka`  
+Создаем контроллер для отправки сообщений:  
+```java
+@RestController
+@RequestMapping("msg")
+public class MsgController {
+
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
+
+    @PostMapping
+    public void sendMsg(String msgId, String msg){
+        kafkaTemplate.send("my_topic", msgId, msg);
+    }
+}
+```
+Объект `KafkaTemplate<K, V>` нужен для отправки сообщений. Первый параметр - это тип ключа, второй - самого сообщения.  
+Первым параметром метода `send()` является топик/тема, в которую будет отправляться сообщение, и на которую могут подписаться консьюмеры, чтобы их получать. Если топик, указанный в методе `send()` не существует, он будет создан автоматически.  
+
+Создаем слушателя:  
+```java
+@EnableKafka
+@SpringBootApplication
+public class KafkaApplication {
+
+	@KafkaListener(topics="my_topic")
+	public void msgListener(String msg){
+		System.out.println(msg); // выводим полученное сообщение
+	}
+
+	public static void main(String[] args) {
+		SpringApplication.run(KafkaApplication.class, args);
+	}
+}
+```
+Класс, в котором будет создаваться консьюмер, необходимо пометить аннотацией `@EnableKafka`.  
+
+В файле настроек _application.property_ необходимо указать параметр консьюмера _groupe-id_:  
+```properties
+spring.kafka.consumer.group-id=app.1
+```
+
+Настройка завершена. Теперь можно попробовать отправить POST-запрос через Postmen.  
+Указать URL `http://localhost:8080/msg`, а в теле запроса добавить параметры `msgId:1` и `msg:Hello world!`  
+В случае успеха, в консоли должно отобразиться отправленное сообщение - `Hello world!`.  
 
 ### Sources
 [TAR - архивирование данных в Windows 10](https://ab57.ru/cmdlist/tar.html)  
