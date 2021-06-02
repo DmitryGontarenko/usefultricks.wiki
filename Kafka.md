@@ -67,14 +67,27 @@ public class KafkaApplication {
 ```
 Класс, в котором будет создаваться консьюмер, необходимо пометить аннотацией `@EnableKafka`.  
 
-В файле настроек _application.property_ необходимо указать параметр консьюмера _groupe-id_:  
+В файле настроек _application.property_ необходимо указать идентификатор консьюмера параметром _groupe-id_:  
 ```properties
-spring.kafka.consumer.group-id=app.1
+spring.kafka.consumer.group-id=kafka_test_app
 ```
 
 Настройка завершена. Теперь можно попробовать отправить POST-запрос через Postmen.  
 Указать URL `http://localhost:8080/msg`, а в теле запроса добавить параметры `msgId:1` и `msg:Hello world!`  
 В случае успеха, в консоли должно отобразиться отправленное сообщение - `Hello world!`.  
+
+### Kafkatool
+**Kafkatool (или Offset Explorer)** - это графический интерфейс Kafka.  
+
+**Установка**  
+1. Скачать дистрибутив https://www.kafkatool.com/download.html  
+2. После установки создать новое подключение.  
+Параметр _Cluster name_ может быть любым;  
+Параметр _Kafka Cluster Version_ устанавливаем в зависимости от версии Kafka.  
+
+После успешного подключения нам доступна информация о всех брокерах, консьюмерах и топиках.  
+Например, можно зайти в созданный в примере выше топик _my_topic_ и во вкладке _Data_ посмотреть все отправленные продюсером сообщения (_предварительно нажав кнопку Retrieve Messages_).  
+
 
 ### Sources
 [TAR - архивирование данных в Windows 10](https://ab57.ru/cmdlist/tar.html)  
