@@ -72,3 +72,38 @@ public class OrderProcessorWithPreAndPostProcessing extends OrderProcessor {
     }
 }
 ```
+
+## _Принцип подстановки Барбары Лисков (LSP)_
+Принцип гласит, что **объекты в программе можно заменить их наследниками без изменения свойств программы**.  
+Это означает, что класс, разработанный путем расширения на основании базового класса, должен переопределять его методы так, чтобы не нарушалась функциональность с точки зрения ожидаемого поведения.  
+
+Рассмотрим на примере. Представим, что у нас есть класс, который отвечает за валидацию заказа и проверяет, все ли из товаров заказа находятся на складке:  
+```java
+public class OrderStockValidator {
+    public boolean isValid(Order order) {
+        for (Item item : order.getItems()) {
+            if (!item.isInStock()) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+```
+Теперь предположим, что помимо наличия товара на складке, нужно проверять и все ли товары упакованы:  
+```java
+public class OrderStockAndPackValidator extends OrderStockValidator {
+    @Override
+    public boolean isValid(Order order) {
+        for (Item item : order.getItems()) {
+            if (!item.isInStock() && !item.isPacked()){
+                throw new IllegalStateException(
+                     String.format("Order %d is not valid", order.getId())
+                );
+            }
+        }
+        return true;
+    }
+}
+```
+В данной реализации будет нарушен принцип LSP, так как после добавления функционала вместо того, чтобы вернуть _false_, если заказ не прошел валидацию, метод начал бросать исключение `IllegalStateException` - это будет считаться нарушением контракта для метода `isValid()`.  
