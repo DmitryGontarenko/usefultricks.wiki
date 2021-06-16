@@ -24,9 +24,9 @@ _Для того, что бы при запуске избежать ошибк�
 3. В файле _config/zookeeper.properties_ находим и изменяем строку на _dataDir=C:\kafka-2.7.0\data\zookeeper_  
 4. В файле _config/server.properties_ находим и изменяем строку на _log.dirs=C:\kafka-2.7.0\data\kafka-logs_  
 4. Открываем cmd в папке _bin\windows_ и запускаем zookeeper:  
-`zookeeper-server-start.bat ../../congif/zookeeper.properties`  
+`zookeeper-server-start.bat ../../config/zookeeper.properties`  
 далее в новом окне запускаем kafka:  
-`kafka-server-start.bat ../../congif/server.properties`  
+`kafka-server-start.bat ../../config/server.properties`  
 
 ### Example
 Создадим минимальный пример Продюсера и Консюмера:  
