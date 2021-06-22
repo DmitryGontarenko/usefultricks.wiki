@@ -639,6 +639,46 @@ JOIN book b ON ab.book_id = b.id;
 -- выводим результат
 SELECT * FROM author_books 
 ```
+
+# PARTITIONS
+### Партицирование (partition)
+### Композитное партицирования (Subpartition)  
+При партицировании большой таблицы сами партиции могут оказаться достаточно крупными.  
+Такие партиции также могут партицироваться, причем использовать при этом и другие методы партицирования. Такое двухуровневое партицирование называется **композитным**. Допускается только два уровня партицирования - партиция и субпартиция.  
+![Subpartiotion](https://user-images.githubusercontent.com/44118088/122918036-5a98fd00-d367-11eb-83e9-3b5dcc78f5b0.png)
+
+Пример:  
+```sql
+create table EMPLOYEES (
+    ID number(10,0),
+    SUBID number(2,0),
+    BIRTHDAY date,
+    BIO varchar (100 byte)
+)
+partition by rande(BIRTHDAY)
+subpartition by hash(SUBID) subpartitions 2
+(
+    partition FIRST_PART values less then ('01-apr-2000'),
+    partition SECOND_PART values less then ('01-apr-2020'),
+    partition THIRD_PART values less then (MAXVALUE)
+);
+```
+В данном случае у нас есть 3 партиции (разделенных по дате), каждая из которых "делится" на две портиции по хэшу (рассчитаном на основе поля SUBID).  
+
+В случае использования субпартиций - партиции носят логический (объединительный) харакетр, как и сама таблица. Возникает несколько уровней вложенности - таблица, партиция, субпартиция.  
+
+При создании суб/партиций без указания имени, оно генирируется автоматически в формате SYS_######.  
+Для отображения партиций и субпартицей можно обратиться к ним по наименованию:  
+```sql
+select * from TABLE_NAME partition (PARTITION_NAME);
+select * from TABLE_NAME subpartition (SUBPARTITION_NAME);
+```
+
+Удаление партиций:  
+```sql
+alter table TABLE_NAME drop partition PARTITION_NAME;
+```
+
 Источники:  
 [Представления](https://www.sql.ru/docs/sql/u_sql/ch20.shtml)
 
