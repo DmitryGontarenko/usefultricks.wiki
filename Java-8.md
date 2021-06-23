@@ -24,6 +24,7 @@
       + [filter](#filter)
     + [Терминальные операции](#Терминальные-операции)
       + [count](#count)
+      + [reduce](#reduce)
       + [anyMatch](#anyMatch)
       + [noneMatch](#noneMatch)
       + [allMatch](#allMatch)
@@ -597,6 +598,21 @@ Stream API предлагает два вида методов:
                 .count();
         System.out.println(count); // 5
 ```
+
+### reduce
+`reduce()` - этот метод принимает начальное значение (identity) и лямбда выражение (аккумулятор), с помощью котрого можно задать метод "аккумулирования" значений.  
+```java
+        List<Integer> listOfNumbers = Arrays.asList(1, 2, 3, 4);
+        Optional<Integer> result = listOfNumbers.stream().reduce((x, y) -> x + y); // 1 + 2 + 3 + 4
+        System.out.println(result); // 10
+
+        int sum = listOfNumbers.parallelStream().reduce(5, Integer::sum); // (5 + 1) + (5 + 2) + (5 + 3) + (5 + 4)
+        System.out.println(sum); // 30
+
+        Integer reduce = listOfNumbers.stream().reduce(5, (x, y) -> x + y); // identity как начальное значение, 5 + 1 + 2 + 3 + 4
+        System.out.println(reduce); // 15
+```
+
 ### anyMatch
 `anyMatch()` - этот метод принимает Предикат и возвращает true, если условие выполняется хотя бы для одного элемента:  
 ```java
