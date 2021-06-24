@@ -318,3 +318,82 @@ public class SpringConfig {
 AnnotationConfigApplicationContext context = new  
  AnnotationConfigApplicationContext(SpringConfig.class);
 ```
+
+# BeanPostProcessors
+Интерфейс `BeanPostProcessor` позволяет реализовать методы перед инициализацией и после уничтожения экземпляра бина.  
+ApplicationContext автоматически обнаруживает любые бины, которые реализуют `BeanPostProcessor` и регистрируют их как _post-processors_ для того, чтобы создать их определённым способом.  
+
+```java
+/**
+ * Модель
+ */
+public class MessageDto {
+    private String message;
+
+    public String getMessage() {
+        return "Your message: " + message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public void init() {
+        System.out.println("bean init method");
+    }
+
+    public void destroy() {
+        System.out.println("bean destroy method");
+    }
+}
+
+/**
+ * Реализация BeanPostProcessor
+ */
+public class BeanPostProcessorImpl implements BeanPostProcessor {
+
+    public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
+        System.out.println("Before Initialization " + beanName);
+        return bean;
+    }
+
+    public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+        System.out.println("After Initialization " + beanName);
+        return bean;
+    }
+}
+
+public class BppApplication {
+    public static void main(String[] args) {
+        AbstractApplicationContext context = new ClassPathXmlApplicationContext("spring-context.xml");
+
+        MessageDto message = (MessageDto) context.getBean("messageDto");
+        System.out.println(message.getMessage());
+        context.registerShutdownHook();
+    }
+}
+```
+
+Спринг конфигурация:  
+```xml
+<?xml version = "1.0" encoding = "UTF-8"?>
+<beans xmlns = "http://www.springframework.org/schema/beans"
+       xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation = "http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+    <bean id = "messageDto" class = "com.home.bpp.MessageDto"
+          init-method = "init" destroy-method = "destroy">
+        <property name = "message" value = "Hello World!"/>
+    </bean>
+
+    <bean class = "com.home.bpp.BeanPostProcessorImpl" />
+</beans>
+```
+
+Результат выполнения программы:  
+> Before Initialization messageDto  
+> bean init method  
+> After Initialization messageDto  
+> Your message: Hello World!  
+> bean destroy method  
