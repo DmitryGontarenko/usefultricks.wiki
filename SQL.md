@@ -566,7 +566,7 @@ name varchar(50)
 
 Ниже представлен пример создания процедуры в СУБД PostgreSQL. Мы возвращаем результат функции в виде строки.
 ```sql
-CREATE FUNCTION getProduct(int) tb_products AS $$
+CREATE FUNCTION getProduct(int) returns tb_products AS $$
   SELECT * FROM tb_products WHERE id = $1;
 $$ LANGUAGE SQL;
 
