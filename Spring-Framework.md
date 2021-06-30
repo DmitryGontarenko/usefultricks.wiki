@@ -323,6 +323,13 @@ AnnotationConfigApplicationContext context = new
 Интерфейс `BeanPostProcessor` позволяет реализовать методы перед инициализацией и после уничтожения экземпляра бина.  
 ApplicationContext автоматически обнаруживает любые бины, которые реализуют `BeanPostProcessor` и регистрируют их как _post-processors_ для того, чтобы создать их определённым способом.  
 
+```xml
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>5.2.6.RELEASE</version>
+        </dependency>
+```
 ```java
 /**
  * Модель
