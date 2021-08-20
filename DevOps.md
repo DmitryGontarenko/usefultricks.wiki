@@ -32,3 +32,6 @@ DevSecOps может включаться в себя следующие важ�
 
 # Sources
 [Mellarius. Разработка и эксплуатация](https://mellarius.ru/devops)  
+[Microfocus. What is SAST?](https://www.microfocus.com/en-us/what-is/sast)  
+[Microfocus. What is DevSecOps?](https://www.microfocus.com/en-us/what-is/devsecops)  
+[Microfocus. What is OWASP Top 10?](https://www.microfocus.com/en-us/what-is/owasp-top-10)  
