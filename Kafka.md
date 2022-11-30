@@ -77,7 +77,8 @@ _`-x` - извлечь файлы из архива;_
 _`-v` - подробный режим вывода информации на экран;_  
 _`-f` < filename > - путь и имя файла архива._  
 4. Копируем файл _conf/zoo_sample.cfg_ и меняем название на _zoo.cfg_  
-5. В файле _zoo.cfg_ прописываем путь до директории - _dataDir=C:\Users\[username]\Downloads\apache-zookeeper-3.7.0_  
+5. В файле _zoo.cfg_ прописываем путь до директории, например:  
+_dataDir=E:\\\Java\\\Kafka\\\apache-zookeeper-3.8.0-bin, обратите внимание на формат записи!_
 6. Создаем системную переменную _ZOOKEEPER_HOME_, прописываем путь до директории - _"...\apache-zookeeper-3.7.0"_ и добавляем в Path - _"%ZOOKEEPER_HOME%\bin"_.  
 _Проверить корректность созданных переменных можно с помощью команд "echo %ZOOKEEPER_HOME%" и "echo %Path%"_  
 7. Запускаем в командной строке командой `zkserver` или вручную, файлом _zkServer.cmd_  
@@ -88,8 +89,9 @@ _Проверить корректность созданных переменн
 **Установка Windows:**  
 1. Скачиваем - https://kafka.apache.org/downloads (binary дистрибутив)  
 2. Создаем в корне папку _data_, а в ней две подпапки - _zookeeper_ и _kafka-logs_.  
-3. В файле _config/zookeeper.properties_ находим и изменяем строку на _dataDir=C:\kafka-2.7.0\data\zookeeper_  
-4. В файле _config/server.properties_ находим и изменяем строку на _log.dirs=C:\kafka-2.7.0\data\kafka-logs_  
+3. В файле _config/zookeeper.properties_ находим и изменяем строку на _dataDir=C:/kafka-2.7.0/data/zookeeper_  
+4. В файле _config/server.properties_ находим и изменяем строку на _log.dirs=C:/kafka-2.7.0/data/kafka-logs_   
+_Обратите внимание на формат записи в этих двух файлах, должна быть правая косая черта!_  
 5. Открываем cmd в папке _bin\windows_ и запускаем zookeeper:  
 `zookeeper-server-start.bat ../../config/zookeeper.properties`  
 далее в новом окне запускаем kafka:  
@@ -98,6 +100,12 @@ _Проверить корректность созданных переменн
 Возможные ошибки:
 1. _the input line is too long_ - следует разместить дистрибутив диске C и сократить наименование, например kafka_2.12-2.7.0 > kafka-2.7.0;  
 2. _Classpath is empty. Please build the project first e.g. by running 'gradlew jarAll'_ - нужно скачать binary дистрибутив, а не source. 
+
+### Работа в командной строке
+После запуска zookeeper и kafka можно взаимодействовать с ними с помощью командой строки.  
+Следующие команды работают для Windows и Kafka 3.2.3, предварительно открыв cmd в _bin\windows_  
+Создание топика: `kafka-topics --create --topic test-topic --bootstrap-server localhost:9092 --replication-factor 1 --partitions 4`  
+Показать список топиков: `kafka-topics.bat --bootstrap-server localhost:9092 --list`  
 
 ### Example
 Создадим минимальный пример Продюсера и Консюмера:  
