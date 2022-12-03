@@ -224,4 +224,4 @@ spring.kafka.consumer.group-id=kafka_test_app
 [Habr. Настройки и требования Kafka](https://habr.com/ru/company/piter/blog/421519/)  
 
 [Habr. Практический взгляд на хранение в Kafka](https://habr.com/ru/company/southbridge/blog/535374/)  
-[https://habr.com/ru/post/537846/](Harb. Григорий Кошелев – А вы Кафку пробовали)  
+[Harb. Григорий Кошелев – А вы Кафку пробовали](https://habr.com/ru/post/537846/)  
