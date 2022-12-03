@@ -2,6 +2,7 @@
 реплика
 acknowledgement
 broadcast
+отличие от других mb
 
 ### Основные термины  
 
@@ -223,5 +224,6 @@ spring.kafka.consumer.group-id=kafka_test_app
 [GUI for Apache Kafka](https://medium.com/enfuse-io/gui-for-apache-kafka-e52698b00c42)  
 [Habr. Настройки и требования Kafka](https://habr.com/ru/company/piter/blog/421519/)  
 
+[Habr. Apache Kafka: основы технологии](https://habr.com/ru/company/southbridge/blog/550934/)  
 [Habr. Практический взгляд на хранение в Kafka](https://habr.com/ru/company/southbridge/blog/535374/)  
 [Harb. Григорий Кошелев – А вы Кафку пробовали](https://habr.com/ru/post/537846/)  
