@@ -1,5 +1,5 @@
-Установка на Windows
-Все инструкции актуальны для версии OpenVPN 2.5.6
+### Установка сервера OpenVPN на Windows  
+Все инструкции актуальны для версии OpenVPN 2.5.6  
 
 Создаем инфраструктуру публичных ключей (Public Key Infrastructure, PKI)  
 `./easyrsa init-pki`
@@ -54,7 +54,9 @@ ifconfig-pool-persist ipp.txt
 При сохранении файла нужно убедиться, что выбран правильный формат конца строк (CR LF).  
 В Notepad++ "Правка > Форматы конца строк > Преобразовать в Windows CR LF"  
 
-Создание клиента  
+ПКМ по OpenVPN GUI > Подключиться
+
+### Создание клиента  
 Создаем запрос на сертификат и приватный ключ для клиента  
 `./easyrsa gen-req client nopass`  
 Будет создан файл запроса client.req и приватный ключ client.key  
@@ -69,7 +71,7 @@ client
 dev tun
 proto udp
 ;proto tcp-client
-remote 176.120.178.241 1194
+remote 180.120.150.240 1194
 resolv-retry infinite
 nobind
 persist-key
