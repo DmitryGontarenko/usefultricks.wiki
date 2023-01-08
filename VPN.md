@@ -70,7 +70,6 @@ ifconfig-pool-persist ipp.txt
 client
 dev tun
 proto udp
-;proto tcp-client
 remote 180.120.150.240 1194
 resolv-retry infinite
 nobind
@@ -111,3 +110,20 @@ asdasdasdlkasd
 
 key-direction 1
 ```
+
+Для работы клиента на понадобятся следующие файлы:  
+ca.crt, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\ca.crt"  
+client.crt, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\issued\client.crt"  
+client.key, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\private\client.key"  
+dh.pem, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\dh.pem"  
+ta.key, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\ta.key"  
+
+Их можно добавить несколькими способами:  
+1) Положить в папке config рядом с client.ovpn и указать путь до каждого файла.  
+2) Как в примере выше, добавить содержимое каждого файла в соответствующих тег.  
+
+### Заметки
+Если хотите использовать не upd протокол, а tcp, необходимо на сервере прописать `proto tcp-server` или `proto tcp`  
+На клиенте `proto tcp-client` или `proto tcp`.  
+
+Если необходимо использовать openssl для Windows отдельно, можно установить Git. Открыть Переменные среды и добавить в Path: "C:\Program Files\Git\usr\bin\".  
