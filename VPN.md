@@ -1,28 +1,30 @@
 ### Установка сервера OpenVPN на Windows  
 Все инструкции актуальны для версии OpenVPN 2.5.6  
-
-Создаем инфраструктуру публичных ключей (Public Key Infrastructure, PKI)  
+Выбираем кастомную установку и отмечаем все компоненты
+1) Заходим в "C:\Program Files\OpenVPN\easy-rsa"
+2) Делаем копию "vars.example" > "vars"
+3) Открываем vars и изменяем строки следующим образом (не забыть раскомментировать):  
+    + 63 строка: set_var EASYRSA_OPENSSL	"C:/Program Files/OpenVPN/bin/openssl.exe"
+    + 76 строка: set_var EASYRSA_TEMP_DIR	"$EASYRSA_PKI/temp"
+4) Открываем cmd с правами администратора, переходим в "C:\Program Files\OpenVPN\easy-rsa"
+5) Открываем файл EasyRSA-Start.bat  
+_Это оболочка easyrsa, которая имеет встроенный openssl_ 
+6) Создаем инфраструктуру публичных ключей (Public Key Infrastructure, PKI)  
 `./easyrsa init-pki`
-
-Создаем удостоверяющий центр CA  
+7) Создаем удостоверяющий центр CA  
 `./easyrsa build-ca nopass`  
-Будет создан приватный ключ ca.key и публичный ключ ca.crt
-
-Создаем запрос на сертификат и приватный ключ для сервера  
+_Будет создан приватный ключ ca.key и публичный ключ ca.crt_
+8) Создаем запрос на сертификат и приватный ключ для сервера  
 `./easyrsa gen-req server nopass`  
-Будет создан файл запроса server.req и приватный ключ server.key
-
-Подписываем запрос на получение сертификата для сервера  
+_Будет создан файл запроса server.req и приватный ключ server.key_
+9) Подписываем запрос на получение сертификата для сервера  
 `./easyrsa sign-req server server`
-
-Генерируем файл Диффи-Хелмана  
+10) Генерируем файл Диффи-Хелмана  
 `./easyrsa gen-dh`
-
-Создаем статический ключ HMAC  
-`"C:\Program Files\OpenVPN\bin\openvpn" --genkey --secret ta.key`
+11) Создаем статический ключ HMAC  
+`"C:\Program Files\OpenVPN\bin\openvpn" --genkey --secret ta.key`  
 Копируем созданный файл в "C:\Program Files\OpenVPN\easy-rsa\pki"
-
-Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\server.ovpn" в "C:\Program Files\OpenVPN\config"  
+12) Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\server.ovpn" в "C:\Program Files\OpenVPN\config"  
 Заменяем все содержимое на:
 ```
 port 1194
@@ -57,14 +59,12 @@ ifconfig-pool-persist ipp.txt
 ПКМ по OpenVPN GUI > Подключиться
 
 ### Создание клиента  
-Создаем запрос на сертификат и приватный ключ для клиента  
+1) Создаем запрос на сертификат и приватный ключ для клиента  
 `./easyrsa gen-req client nopass`  
 Будет создан файл запроса client.req и приватный ключ client.key  
-
-Подписываем запрос на получение сертификата для сервера  
+2) Подписываем запрос на получение сертификата для сервера  
 `./easyrsa sign-req client client`  
-
-Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\client.ovpn" в "C:\Program Files\OpenVPN\config"  
+3) Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\client.ovpn" в "C:\Program Files\OpenVPN\config"  
 Заменяем все содержимое на:
 ```
 client
