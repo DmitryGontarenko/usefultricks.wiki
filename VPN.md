@@ -1,0 +1,111 @@
+Установка на Windows
+Все инструкции актуальны для версии OpenVPN 2.5.6
+
+Создаем инфраструктуру публичных ключей (Public Key Infrastructure, PKI)  
+`./easyrsa init-pki`
+
+Создаем удостоверяющий центр CA  
+`./easyrsa build-ca nopass`  
+Будет создан приватный ключ ca.key и публичный ключ ca.crt
+
+Создаем запрос на сертификат и приватный ключ для сервера  
+`./easyrsa gen-req server nopass`  
+Будет создан файл запроса server.req и приватный ключ server.key
+
+Подписываем запрос на получение сертификата для сервера  
+`./easyrsa sign-req server server`
+
+Генерируем файл Диффи-Хелмана  
+`./easyrsa gen-dh`
+
+Создаем статический ключ HMAC  
+`"C:\Program Files\OpenVPN\bin\openvpn" --genkey --secret ta.key`
+Копируем созданный файл в "C:\Program Files\OpenVPN\easy-rsa\pki"
+
+Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\server.ovpn" в "C:\Program Files\OpenVPN\config"  
+Заменяем все содержимое на:
+```
+port 1194
+proto udp
+dev tun
+topology subnet
+push "redirect-gateway def1"
+push "dhcp-option DNS 10.8.0.1"
+ca "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\ca.crt"
+cert "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\issued\\server.crt"
+key "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\private\\server.key"
+dh "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\dh.pem"
+server 10.8.0.0 255.255.255.0
+tls-auth "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\ta.key" 0
+cipher AES-256-GCM
+keepalive 20 60
+persist-key
+persist-tun
+client-to-client
+status "C:\\Program Files\\OpenVPN\\log\\status.log"
+log "C:\\Program Files\\OpenVPN\\log\\openvpn.log"
+verb 3
+mute 20
+windows-driver wintun
+user nobody
+group nogroup
+ifconfig-pool-persist ipp.txt
+```
+При сохранении файла нужно убедиться, что выбран правильный формат конца строк (CR LF).  
+В Notepad++ "Правка > Форматы конца строк > Преобразовать в Windows CR LF"  
+
+Создание клиента  
+Создаем запрос на сертификат и приватный ключ для клиента  
+`./easyrsa gen-req client nopass`  
+Будет создан файл запроса client.req и приватный ключ client.key  
+
+Подписываем запрос на получение сертификата для сервера  
+`./easyrsa sign-req client client`  
+
+Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\client.ovpn" в "C:\Program Files\OpenVPN\config"  
+Заменяем все содержимое на:
+```
+client
+dev tun
+proto udp
+;proto tcp-client
+remote 176.120.178.241 1194
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+;ca ca.crt
+;cert client.crt
+;key client.key
+remote-cert-tls server
+;tls-auth ta.key 1
+cipher AES-256-GCM
+connect-retry-max 25
+verb 3
+
+<ca>
+-----BEGIN CERTIFICATE-----
+fgdgdgdgdgf
+-----END CERTIFICATE-----
+</ca>
+
+<cert>
+-----BEGIN CERTIFICATE-----
+dsfwerrgefgd
+-----END CERTIFICATE-----
+</cert>
+
+<key>
+-----BEGIN PRIVATE KEY-----
+dgsdgdfwerwerwerw
+-----END PRIVATE KEY-----
+</key>
+
+<tls-auth>
+-----BEGIN OpenVPN Static key V1-----
+asdasdasdlkasd
+-----END OpenVPN Static key V1-----
+</tls-auth>
+
+key-direction 1
+```
