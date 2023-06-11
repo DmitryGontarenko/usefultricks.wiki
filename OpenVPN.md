@@ -131,6 +131,8 @@ asdasdasdlkasd
 key-direction 1
 ```
 
+Обязательно измените строку `remote 180.120.150.240 1194` в соответствии с вашим IP!  
+
 Для работы клиента на понадобятся следующие файлы:  
 ca.crt, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\ca.crt"  
 client.crt, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\issued\client.crt"  
@@ -166,12 +168,11 @@ ta.key, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\ta.key"
 cdm > `"C:\Program Files\OpenVPN\bin\openvpn" --help`
 
 ## Заметки
-Если хотите использовать не upd протокол, а tcp, необходимо на сервере прописать `proto tcp-server` или `proto tcp`  
-На клиенте `proto tcp-client` или `proto tcp`.  
-
-Если необходимо использовать openssl для Windows отдельно, можно установить Git. Открыть Переменные среды и добавить в Path: "C:\Program Files\Git\usr\bin\".  
-
-Для указания тегов-ключей в файле конфигурации можно использовать теги типа \<ca\> или {ca}. Для версии 2.5.6 используются кавычки типа <>.  
+* Если хотите использовать не upd протокол, а tcp, необходимо на сервере прописать `proto tcp-server` или `proto tcp`  
+* На клиенте `proto tcp-client` или `proto tcp`.  
+* Если необходимо использовать openssl для Windows отдельно, можно установить Git. Открыть Переменные среды и добавить в Path: "C:\Program Files\Git\usr\bin\".  
+* Для указания тегов-ключей в файле конфигурации можно использовать теги типа \<ca\> или {ca}. Для версии 2.5.6 используются кавычки типа <>.  
+* Для быстрого доступа с рабочего стола к Network Connections (Настройки адаптеров) можно сделать Shortcut: создаем Shortcut на рабочем столе, в качестве значения пишем `ncpa.cpl`
 
 ## Полезные ссылки
 [YouTube. OpenVPN Server Windows (установка и настройка OpenVPN)](https://youtu.be/UhI9L_yJGlw?list=PLs4EhBekRyRwA62tIT2H5ZNG-tdSUkYzE)  
