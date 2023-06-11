@@ -72,7 +72,9 @@ group nogroup
 ifconfig-pool-persist ipp.txt
 ```
 При сохранении файла нужно убедиться, что выбран правильный формат конца строк (CR LF).  
-В Notepad++ "Правка > Форматы конца строк > Преобразовать в Windows CR LF"  
+В Notepad:
+"Правка > Форматы конца строк > Преобразовать в Windows CR LF"  
+"Edit > EOL Conversion > Windows (CR LF)"  
 
 ПКМ по OpenVPN GUI > Подключиться
 
