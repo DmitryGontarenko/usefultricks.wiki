@@ -41,7 +41,7 @@ _Будет создан файл запроса server.req и приватны�
 `./easyrsa gen-dh`
 11) Создаем статический ключ HMAC  
 `"C:\Program Files\OpenVPN\bin\openvpn" --genkey --secret ta.key`  
-Копируем созданный файл в "C:\Program Files\OpenVPN\easy-rsa\pki"
+Копируем созданный файл `ta.key` в "C:\Program Files\OpenVPN\easy-rsa\pki"
 12) Копируем типовую конфигурацию из "C:\Program Files\OpenVPN\sample-config\server.ovpn" в "C:\Program Files\OpenVPN\config"  
 Заменяем все содержимое на:
 ```
