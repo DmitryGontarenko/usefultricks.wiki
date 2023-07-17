@@ -167,6 +167,11 @@ ta.key, находится в "C:\Program Files\OpenVPN\easy-rsa\pki\ta.key"
 Полный список команд можно посмотреть в консоле  
 cdm > `"C:\Program Files\OpenVPN\bin\openvpn" --help`
 
+## Настройка адаптера
+1. Заходим в Настройки адаптеров Control Panel\Network and Internet\Network Connections
+2. Выбираем Ethernet (основной адаптер, используемый для интернета) - ПКМ - Properties - Sharing (tab)
+3. Включаем первую настройку Allow other networks..., в выпадающем меню выбераем адаптер, который используется для VPN (например, OpenVPN Wintun)
+
 ## Заметки
 * Если хотите использовать не upd протокол, а tcp, необходимо на сервере прописать `proto tcp-server` или `proto tcp`  
 * На клиенте `proto tcp-client` или `proto tcp`.  
